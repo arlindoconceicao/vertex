@@ -1,51 +1,54 @@
 # Teste de Verificação Criptográfica de DID Documents
 
-Este documento detalha o funcionamento e a execução do script de teste focado em validar a segurança e integridade criptográfica dos DID Documents (W3C) na plataforma, utilizando criptografia pós-quântica (PQC).
+> [!WARNING]
+> **AMBIENTE DE DESENVOLVIMENTO:** O script `lib/test-did-verify.ts` conecta-se diretamente ao PostgreSQL via Prisma (criando e removendo o usuário temporário `temp-requester@test.com`) e invoca handlers internos de API. Em **Produção**, arquivos de teste em `lib/` devem ser removidos, mantendo apenas `lib/ssi_pq_core.node`.
+
+Este documento detalha o funcionamento e a execução do script de teste focado em validar a segurança e a integridade criptográfica dos DID Documents (W3C / SSI-PQ) na plataforma, utilizando criptografia pós-quântica (PQC).
 
 **Caminho do arquivo:** `lib/test-did-verify.ts`
 
 ## Objetivo
 
-O objetivo deste teste é colocar à prova a função `verifyDidDocument` (e, por extensão, o módulo nativo `ssi_pq_core.node`) para garantir que qualquer documento adulterado seja sumariamente rejeitado pelas rotinas de validação criptográfica (ML-DSA).
+O objetivo deste teste é colocar à prova a função `verifyDidDocument` (`src/lib/ssi-pq.ts`) — que delega ao módulo nativo `lib/ssi_pq_core.node` as checagens `core.didVerify(didDocument)` e `core.didFingerprintMatchesKeys(didDocument)` — para garantir que qualquer documento adulterado seja rejeitado pelas rotinas de validação criptográfica pós-quântica (**ML-DSA-65** e verificação de fingerprint).
 
 O teste certifica que:
-1. Um documento gerado genuinamente pelo usuário passe na validação de assinatura e estrutura.
-2. Qualquer violação nas propriedades vitais quebre os vínculos do hash (impressão digital) ou invalide a prova matemática da assinatura, resultando na rejeição imediata do payload.
+1. Um DID Document genuíno gerado para o usuário passe na validação de assinatura e estrutura.
+2. Qualquer violação no identificador, nas chaves públicas ou na assinatura quebre os vínculos criptográficos (fingerprint ou prova matemática ML-DSA), resultando na rejeição imediata do documento.
 
 ## Como Executar
 
-Abra o seu terminal na raiz do projeto (`web-ssiaas`) e execute o script usando o `tsx`, fornecendo um endereço de e-mail registrado na base de dados de um usuário que já possua um DID válido.
+Abra o terminal na raiz do projeto e execute o script usando `tsx`, fornecendo o e-mail de um usuário cadastrado no banco que já possua um DID Document válido:
 
 ```bash
 npx tsx lib/test-did-verify.ts usuario@exemplo.com
 ```
 
-> **Atenção:** Certifique-se de que o arquivo `.env` está configurado corretamente na raiz do projeto (com as variáveis de banco de dados e segredos M2M), pois o teste simula uma requisição do Mobile App e interage com o banco de dados temporariamente.
+> **Atenção:** Certifique-se de que o arquivo `.env` está configurado na raiz do projeto (`DATABASE_URL` e `SIGNER_SECRETS` / `SIGNER_SECRET`), pois o script cria um usuário temporário no banco e invoca diretamente os handlers `POST` (`/api/dids/search/challenge`) e `GET` (`/api/dids/search`) via `NextRequest` em processo, autenticando-se via Bearer M2M (`generateSignerToken`) e Credencial Verificável PoP no cabeçalho `x-signer-auth-credential` (`action: "did_search_auth"`, `nonce` e `timestamp` emitidos via `core.createSchemaFromAttributes` e `core.issueCredentialFromSchema`).
 
 ## Cenários Cobertos no Teste
 
-O script simula o fluxo completo autenticando-se via endpoint M2M (`/api/dids/search`), baixando o documento e efetuando 5 checagens sequenciais.
+Após obter o `didDocument` do usuário alvo via rota de busca M2M (`/api/dids/search/challenge` e `/api/dids/search` com PoP em `x-signer-auth-credential`), o script executa 5 verificações sequenciais com `verifyDidDocument` (1 caminho feliz e 4 testes de mutação):
 
 ### 1. Caminho Feliz (Documento Íntegro)
-O DID Document buscado da base de dados é diretamente repassado ao `verifyDidDocument`.
-- **Resultado Esperado:** O pacote é validado com SUCESSO.
+O DID Document recuperado do banco de dados é repassado diretamente para `verifyDidDocument(didDocument)`.
+- **Resultado Esperado:** O documento é validado com SUCESSO (`true`).
 
-### 2. Teste A: Mutação no Identificador (ID)
-O identificador raiz do documento (`did:ssipq:...`) sofre a adição de um caractere.
-- **Resultado Esperado:** Rejeição. O identificador adulterado não corresponde à chave pública (Fingerprint/Hash quebrado).
+### 2. Teste A: Mutação no Identificador (`id`)
+O identificador raiz do documento (`did:ssipq:...`) sofre a adição do sufixo `"x"`.
+- **Resultado Esperado:** Rejeição (`false`). O identificador adulterado deixa de corresponder às chaves públicas (`didFingerprintMatchesKeys` / verificação estrutural falha).
 
-### 3. Teste B: Mutação na Chave de Assinatura (ML-DSA)
-O conteúdo em base58BTC/base64 da chave de assinatura (ML-DSA-65) é modificado.
-- **Resultado Esperado:** Rejeição. Como o identificador do DID deriva dessa chave, ao alterar a chave a correspondência matemática (Fingerprint) falha.
+### 3. Teste B: Mutação na Chave de Assinatura (`ML-DSA`)
+O campo `public_key_multibase` ou `publicKeyMultibase` da chave `ML-DSA-65` / `ML-DSA` recebe o sufixo `"a"`.
+- **Resultado Esperado:** Rejeição (`false`). A alteração da chave pública quebra o fingerprint do DID e a verificação matemática da assinatura.
 
-### 4. Teste C: Mutação na Chave de Cifragem (ML-KEM)
-O conteúdo da chave de acordo de chaves (ML-KEM-768) é levemente adulterado.
-- **Resultado Esperado:** Rejeição. Se aplicável através da prova de integridade ou do hash do documento inteiro, a adulteração será detectada.
+### 4. Teste C: Mutação na Chave de Encapsulamento (`ML-KEM`)
+O campo `public_key_multibase` ou `publicKeyMultibase` da chave `ML-KEM-768` / `ML-KEM` recebe o sufixo `"b"`.
+- **Resultado Esperado:** Rejeição (`false`). A adulteração na chave pública invalida a integridade criptográfica do DID Document.
 
-### 5. Teste D: Mutação na Assinatura do Documento (Proof/Signature)
-A assinatura digital base64url acoplada ao documento (`signature.value` ou `proof.proofValue`) é adulterada, mantendo seu tamanho original para forçar o motor matemático ML-DSA a rejeitar a assinatura.
-- **Resultado Esperado:** Rejeição (ou erro estourado na decodificação nativa). A prova matemática comprova que o payload não foi assinado com a chave do dono.
+### 5. Teste D: Mutação na Assinatura do Documento (`signature.value` / `proof`)
+Altera o último caractere (`'A'` $\leftrightarrow$ `'B'`) de `signature.value`, `proof.proofValue` ou `proof.signatureValue`, mantendo o comprimento original em Base64Url para testar o motor nativo ML-DSA.
+- **Resultado Esperado:** Rejeição (`false`) ou exceção capturada durante a decodificação estrutural da assinatura no módulo nativo.
 
 ## Limpeza (Cleanup)
 
-Para não poluir o banco de dados, o script cria e deleta de forma assíncrona um usuário fictício de "requisitante" que serve apenas para gerar os tokens de autenticação máquina-para-máquina (M2M) e recuperar os dados pela API protegida.
+No bloco `finally`, o script remove o usuário temporário `temp-requester@test.com` do PostgreSQL (apagando também seus registros em `did_search_challenges` por `onDelete: Cascade`) e encerra a conexão do Prisma (`prisma.$disconnect()`).

@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 1300" width="1560" height="1300" font-family="Noto Sans, Arial, sans-serif">
+  <rect x="0" y="0" width="1560" height="1300" fill="#FFFFFF"/>
+  <text x="780" y="42" fill="#1E293B" font-family="Liberation Serif, Georgia, serif" font-size="26" font-weight="bold" text-anchor="middle" text-decoration="underline">VeriFile Sequence Diagram</text>
+  <line x1="25" y1="60" x2="1535" y2="60" stroke="#94A3B8" stroke-width="1"/>
+  <circle cx="115" cy="78" r="9" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+  <line x1="115" y1="87" x2="115" y2="102" stroke="#64748B" stroke-width="2"/>
+  <line x1="101" y1="93" x2="129" y2="93" stroke="#64748B" stroke-width="2"/>
+  <line x1="115" y1="102" x2="104" y2="112" stroke="#64748B" stroke-width="2"/>
+  <line x1="115" y1="102" x2="126" y2="112" stroke="#64748B" stroke-width="2"/>
+  <rect x="50" y="115" width="130" height="45" fill="#E2E8F0" stroke="#64748B" stroke-width="1"/>
+  <text x="115" y="142" fill="#1E293B" font-size="13" font-weight="bold" text-anchor="middle">Issuer</text>
+  <line x1="115" y1="160" x2="115" y2="1275" stroke="#94A3B8" stroke-width="1" stroke-dasharray="9,6"/>
+  <rect x="281" y="115" width="178" height="45" fill="#E2E8F0" stroke="#64748B" stroke-width="1"/>
+  <text x="370" y="142" fill="#1E293B" font-size="13" font-weight="bold" text-anchor="middle">IM : Issuer Mobile</text>
+  <line x1="370" y1="160" x2="370" y2="1275" stroke="#94A3B8" stroke-width="1" stroke-dasharray="9,6"/>
+  <rect x="596" y="115" width="178" height="45" fill="#E2E8F0" stroke="#64748B" stroke-width="1"/>
+  <text x="685" y="142" fill="#1E293B" font-size="13" font-weight="bold" text-anchor="middle">VP : VeriFile Platform</text>
+  <line x1="685" y1="160" x2="685" y2="1275" stroke="#94A3B8" stroke-width="1" stroke-dasharray="9,6"/>
+  <rect x="911" y="115" width="178" height="45" fill="#E2E8F0" stroke="#64748B" stroke-width="1"/>
+  <text x="1000" y="142" fill="#1E293B" font-size="13" font-weight="bold" text-anchor="middle">HM : Holder Mobile</text>
+  <line x1="1000" y1="160" x2="1000" y2="1275" stroke="#94A3B8" stroke-width="1" stroke-dasharray="9,6"/>
+  <circle cx="1245" cy="78" r="9" fill="#E2E8F0" stroke="#64748B" stroke-width="2"/>
+  <line x1="1245" y1="87" x2="1245" y2="102" stroke="#64748B" stroke-width="2"/>
+  <line x1="1231" y1="93" x2="1259" y2="93" stroke="#64748B" stroke-width="2"/>
+  <line x1="1245" y1="102" x2="1234" y2="112" stroke="#64748B" stroke-width="2"/>
+  <line x1="1245" y1="102" x2="1256" y2="112" stroke="#64748B" stroke-width="2"/>
+  <rect x="1180" y="115" width="130" height="45" fill="#E2E8F0" stroke="#64748B" stroke-width="1"/>
+  <text x="1245" y="142" fill="#1E293B" font-size="13" font-weight="bold" text-anchor="middle">Holder</text>
+  <line x1="1245" y1="160" x2="1245" y2="1275" stroke="#94A3B8" stroke-width="1" stroke-dasharray="9,6"/>
+  <circle cx="1445" cy="89" r="21" fill="#60A5FA"/>
+  <rect x="1434" y="78" width="22" height="6" rx="2" fill="#FFFFFF"/>
+  <rect x="1434" y="86" width="22" height="6" rx="2" fill="#FFFFFF"/>
+  <rect x="1434" y="94" width="22" height="6" rx="2" fill="#FFFFFF"/>
+  <rect x="1356" y="115" width="178" height="45" fill="#E2E8F0" stroke="#64748B" stroke-width="1"/>
+  <text x="1445" y="142" fill="#1E293B" font-size="13" font-weight="bold" text-anchor="middle">DB : PostgreSQL / IPFS</text>
+  <line x1="1445" y1="160" x2="1445" y2="1275" stroke="#94A3B8" stroke-width="1" stroke-dasharray="9,6"/>
+  <rect x="55" y="572" width="1450" height="683" rx="6" fill="none" stroke="#475569" stroke-width="2"/>
+  <polygon points="55,572 111,572 111,590 103,598 55,598" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+  <text x="83" y="590" fill="#1E293B" font-size="13" font-weight="bold" text-anchor="middle">alt</text>
+  <text x="127" y="592" fill="#1E293B" font-size="12" font-weight="bold" text-decoration="underline">[if Holder accepts credential offer]</text>
+  <line x1="55" y1="1078" x2="1505" y2="1078" stroke="#475569" stroke-width="1.2"/>
+  <text x="75" y="1100" fill="#1E293B" font-size="12" font-weight="bold" text-decoration="underline">[if Holder rejects credential offer]</text>
+  <rect x="106" y="205" width="18" height="215" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <rect x="361" y="210" width="18" height="130" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <rect x="676" y="242" width="18" height="263" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <rect x="1436" y="275" width="18" height="50" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <rect x="1436" y="395" width="18" height="40" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <rect x="991" y="455" width="18" height="80" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <rect x="1236" y="495" width="18" height="50" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <rect x="1236" y="610" width="18" height="445" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <rect x="991" y="620" width="18" height="65" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <rect x="676" y="645" width="18" height="330" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <rect x="361" y="700" width="18" height="145" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <rect x="1436" y="840" width="18" height="40" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <rect x="991" y="885" width="18" height="165" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <rect x="1236" y="1110" width="18" height="120" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <rect x="991" y="1120" width="18" height="100" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <rect x="676" y="1140" width="18" height="65" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <rect x="1436" y="1160" width="18" height="30" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <line x1="124" y1="217" x2="351" y2="217" stroke="#E11D48" stroke-width="1.5"/>
+  <line x1="124" y1="219" x2="351" y2="219" stroke="#E11D48" stroke-width="1.5"/>
+  <polygon points="361,218 350,212 350,224" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.5"/>
+  <rect x="147.0" y="198" width="190.0" height="15" fill="#FFFFFF"/>
+  <text x="242" y="210" fill="#0F172A" font-size="12" text-anchor="middle">pair DID &amp; generate PQC keys</text>
+  <line x1="379" y1="251" x2="666" y2="251" stroke="#E11D48" stroke-width="1.5"/>
+  <line x1="379" y1="253" x2="666" y2="253" stroke="#E11D48" stroke-width="1.5"/>
+  <polygon points="676,252 665,246 665,258" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.5"/>
+  <rect x="376.8" y="232" width="300.5" height="15" fill="#FFFFFF"/>
+  <text x="527" y="244" fill="#0F172A" font-size="12" text-anchor="middle">register DID Document (ML-DSA-65, ML-KEM-768)</text>
+  <line x1="694" y1="284" x2="1426" y2="284" stroke="#E11D48" stroke-width="1.5"/>
+  <line x1="694" y1="286" x2="1426" y2="286" stroke="#E11D48" stroke-width="1.5"/>
+  <polygon points="1436,285 1425,279 1425,291" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.5"/>
+  <rect x="986.0" y="265" width="268.0" height="15" fill="#FFFFFF"/>
+  <text x="1120" y="277" fill="#0F172A" font-size="12" text-anchor="middle">save DIDs &amp; pin Schema / DID Doc to IPFS</text>
+  <line x1="1436" y1="318" x2="705" y2="318" stroke="#1E3A8A" stroke-width="4.5" stroke-dasharray="10,7"/>
+  <polygon points="694,318 706,312 706,324" fill="#1E3A8A"/>
+  <rect x="1034.8" y="298" width="170.5" height="15" fill="#FFFFFF"/>
+  <text x="1120" y="310" fill="#0F172A" font-size="12" text-anchor="middle">return immutable IPFS CID</text>
+  <line x1="676" y1="334" x2="390" y2="334" stroke="#1E3A8A" stroke-width="4.5" stroke-dasharray="10,7"/>
+  <polygon points="379,334 391,328 391,340" fill="#1E3A8A"/>
+  <rect x="409.2" y="314" width="235.5" height="15" fill="#FFFFFF"/>
+  <text x="527" y="326" fill="#0F172A" font-size="12" text-anchor="middle">pairing completed (M2M bearerToken)</text>
+  <line x1="124" y1="381" x2="666" y2="381" stroke="#E11D48" stroke-width="1.5"/>
+  <line x1="124" y1="383" x2="666" y2="383" stroke="#E11D48" stroke-width="1.5"/>
+  <polygon points="676,382 665,376 665,388" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.5"/>
+  <rect x="227.0" y="362" width="346.0" height="15" fill="#FFFFFF"/>
+  <text x="400" y="374" fill="#0F172A" font-size="12" text-anchor="middle">create credential offer (schema, holder, attributes)</text>
+  <line x1="694" y1="404" x2="1426" y2="404" stroke="#E11D48" stroke-width="1.5"/>
+  <line x1="694" y1="406" x2="1426" y2="406" stroke="#E11D48" stroke-width="1.5"/>
+  <polygon points="1436,405 1425,399 1425,411" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.5"/>
+  <rect x="989.2" y="385" width="261.5" height="15" fill="#FFFFFF"/>
+  <text x="1120" y="397" fill="#0F172A" font-size="12" text-anchor="middle">store provisional VC (status = OFFERED)</text>
+  <line x1="991" y1="464" x2="704" y2="464" stroke="#E11D48" stroke-width="1.5"/>
+  <line x1="991" y1="466" x2="704" y2="466" stroke="#E11D48" stroke-width="1.5"/>
+  <polygon points="694,465 705,459 705,471" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.5"/>
+  <rect x="704.8" y="445" width="274.5" height="15" fill="#FFFFFF"/>
+  <text x="842" y="457" fill="#0F172A" font-size="12" text-anchor="middle">poll offered VCs (Bearer + ML-DSA-65 PoP)</text>
+  <line x1="694" y1="495" x2="980" y2="495" stroke="#1E3A8A" stroke-width="4.5" stroke-dasharray="10,7"/>
+  <polygon points="991,495 979,489 979,501" fill="#1E3A8A"/>
+  <rect x="734.0" y="475" width="216.0" height="15" fill="#FFFFFF"/>
+  <text x="842" y="487" fill="#0F172A" font-size="12" text-anchor="middle">return unsigned credential offer</text>
+  <line x1="1009" y1="522" x2="1225" y2="522" stroke="#1E3A8A" stroke-width="4.5" stroke-dasharray="10,7"/>
+  <polygon points="1236,522 1224,516 1224,528" fill="#1E3A8A"/>
+  <rect x="1036.8" y="502" width="170.5" height="15" fill="#FFFFFF"/>
+  <text x="1122" y="514" fill="#0F172A" font-size="12" text-anchor="middle">display offer for consent</text>
+  <line x1="1236" y1="624" x2="1019" y2="624" stroke="#E11D48" stroke-width="1.5"/>
+  <line x1="1236" y1="626" x2="1019" y2="626" stroke="#E11D48" stroke-width="1.5"/>
+  <polygon points="1009,625 1020,619 1020,631" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.5"/>
+  <rect x="1043.2" y="605" width="157.5" height="15" fill="#FFFFFF"/>
+  <text x="1122" y="617" fill="#0F172A" font-size="12" text-anchor="middle">accept credential offer</text>
+  <line x1="991" y1="654" x2="704" y2="654" stroke="#E11D48" stroke-width="1.5"/>
+  <line x1="991" y1="656" x2="704" y2="656" stroke="#E11D48" stroke-width="1.5"/>
+  <polygon points="694,655 705,649 705,661" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.5"/>
+  <rect x="714.5" y="635" width="255.0" height="15" fill="#FFFFFF"/>
+  <text x="842" y="647" fill="#0F172A" font-size="12" text-anchor="middle">send PoP acceptance (status = PENDING)</text>
+  <line x1="379" y1="709" x2="666" y2="709" stroke="#E11D48" stroke-width="1.5"/>
+  <line x1="379" y1="711" x2="666" y2="711" stroke="#E11D48" stroke-width="1.5"/>
+  <polygon points="676,710 665,704 665,716" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.5"/>
+  <rect x="376.8" y="690" width="300.5" height="15" fill="#FFFFFF"/>
+  <text x="527" y="702" fill="#0F172A" font-size="12" text-anchor="middle">fetch PENDING request &amp; Holder ML-KEM-768 key</text>
+  <line x1="676" y1="742" x2="390" y2="742" stroke="#1E3A8A" stroke-width="4.5" stroke-dasharray="10,7"/>
+  <polygon points="379,742 391,736 391,748" fill="#1E3A8A"/>
+  <rect x="399.5" y="722" width="255.0" height="15" fill="#FFFFFF"/>
+  <text x="527" y="734" fill="#0F172A" font-size="12" text-anchor="middle">return unsigned VC &amp; Holder public key</text>
+  <line x1="379" y1="829" x2="666" y2="829" stroke="#E11D48" stroke-width="1.5"/>
+  <line x1="379" y1="831" x2="666" y2="831" stroke="#E11D48" stroke-width="1.5"/>
+  <polygon points="676,830 665,824 665,836" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.5"/>
+  <rect x="363.8" y="810" width="326.5" height="15" fill="#FFFFFF"/>
+  <text x="527" y="822" fill="#0F172A" font-size="12" text-anchor="middle">upload encrypted PDF (.pdf.enc) &amp; SHA-256 pdfHash</text>
+  <line x1="694" y1="849" x2="1426" y2="849" stroke="#E11D48" stroke-width="1.5"/>
+  <line x1="694" y1="851" x2="1426" y2="851" stroke="#E11D48" stroke-width="1.5"/>
+  <polygon points="1436,850 1425,844 1425,856" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.5"/>
+  <rect x="976.2" y="830" width="287.5" height="15" fill="#FFFFFF"/>
+  <text x="1120" y="842" fill="#0F172A" font-size="12" text-anchor="middle">save encrypted PDF &amp; hash (status = ACTIVE)</text>
+  <line x1="991" y1="891" x2="704" y2="891" stroke="#E11D48" stroke-width="1.5"/>
+  <line x1="991" y1="893" x2="704" y2="893" stroke="#E11D48" stroke-width="1.5"/>
+  <polygon points="694,892 705,886 705,898" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.5"/>
+  <rect x="730.8" y="872" width="222.5" height="15" fill="#FFFFFF"/>
+  <text x="842" y="884" fill="#0F172A" font-size="12" text-anchor="middle">download encrypted PDF (.pdf.enc)</text>
+  <line x1="694" y1="965" x2="980" y2="965" stroke="#1E3A8A" stroke-width="4.5" stroke-dasharray="10,7"/>
+  <polygon points="991,965 979,959 979,971" fill="#1E3A8A"/>
+  <rect x="743.8" y="945" width="196.5" height="15" fill="#FFFFFF"/>
+  <text x="842" y="957" fill="#0F172A" font-size="12" text-anchor="middle">stream encrypted PDF envelope</text>
+  <line x1="1009" y1="1040" x2="1225" y2="1040" stroke="#1E3A8A" stroke-width="4.5" stroke-dasharray="10,7"/>
+  <polygon points="1236,1040 1224,1034 1224,1046" fill="#1E3A8A"/>
+  <rect x="1017.2" y="1020" width="209.5" height="15" fill="#FFFFFF"/>
+  <text x="1122" y="1032" fill="#0F172A" font-size="12" text-anchor="middle">display verified PDF credential</text>
+  <line x1="1236" y1="1124" x2="1019" y2="1124" stroke="#E11D48" stroke-width="1.5"/>
+  <line x1="1236" y1="1126" x2="1019" y2="1126" stroke="#E11D48" stroke-width="1.5"/>
+  <polygon points="1009,1125 1020,1119 1020,1131" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.5"/>
+  <rect x="1043.2" y="1105" width="157.5" height="15" fill="#FFFFFF"/>
+  <text x="1122" y="1117" fill="#0F172A" font-size="12" text-anchor="middle">reject credential offer</text>
+  <line x1="991" y1="1147" x2="704" y2="1147" stroke="#E11D48" stroke-width="1.5"/>
+  <line x1="991" y1="1149" x2="704" y2="1149" stroke="#E11D48" stroke-width="1.5"/>
+  <polygon points="694,1148 705,1142 705,1154" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.5"/>
+  <rect x="714.5" y="1128" width="255.0" height="15" fill="#FFFFFF"/>
+  <text x="842" y="1140" fill="#0F172A" font-size="12" text-anchor="middle">send PoP rejection (status = REJECTED)</text>
+  <line x1="694" y1="1169" x2="1426" y2="1169" stroke="#E11D48" stroke-width="1.5"/>
+  <line x1="694" y1="1171" x2="1426" y2="1171" stroke="#E11D48" stroke-width="1.5"/>
+  <polygon points="1436,1170 1425,1164 1425,1176" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.5"/>
+  <rect x="1020.5" y="1150" width="229.0" height="15" fill="#FFFFFF"/>
+  <text x="1135" y="1162" fill="#0F172A" font-size="12" text-anchor="middle">mark status = REJECTED in database</text>
+  <line x1="694" y1="1200" x2="980" y2="1200" stroke="#1E3A8A" stroke-width="4.5" stroke-dasharray="10,7"/>
+  <polygon points="991,1200 979,1194 979,1206" fill="#1E3A8A"/>
+  <rect x="776.2" y="1180" width="131.5" height="15" fill="#FFFFFF"/>
+  <text x="842" y="1192" fill="#0F172A" font-size="12" text-anchor="middle">rejection confirmed</text>
+  <line x1="1009" y1="1215" x2="1225" y2="1215" stroke="#1E3A8A" stroke-width="4.5" stroke-dasharray="10,7"/>
+  <polygon points="1236,1215 1224,1209 1224,1221" fill="#1E3A8A"/>
+  <rect x="1040.0" y="1195" width="164.0" height="15" fill="#FFFFFF"/>
+  <text x="1122" y="1207" fill="#0F172A" font-size="12" text-anchor="middle">display rejection status</text>
+  <polyline points="379,764 413,764 413,802 386,802" fill="none" stroke="#16A34A" stroke-width="1.5"/>
+  <polygon points="379,802 387,798 387,806" fill="#16A34A"/>
+  <text x="421" y="772" fill="#0F172A" font-size="11">sign PDF (ML-DSA-65), embed manifest</text>
+  <text x="421" y="787" fill="#0F172A" font-size="11">&amp; encrypt (ML-KEM-768 + AES-256-GCM)</text>
+  <polyline points="694,906 728,906 728,936 701,936" fill="none" stroke="#16A34A" stroke-width="1.5"/>
+  <polygon points="694,936 702,932 702,940" fill="#16A34A"/>
+  <text x="736" y="914" fill="#0F172A" font-size="11">strip plaintext PII in DB</text>
+  <text x="736" y="929" fill="#0F172A" font-size="11">on 1st download</text>
+  <polyline points="1009,982 1043,982 1043,1018 1016,1018" fill="none" stroke="#16A34A" stroke-width="1.5"/>
+  <polygon points="1009,1018 1017,1014 1017,1022" fill="#16A34A"/>
+  <text x="1051" y="990" fill="#0F172A" font-size="11">decapsulate (ML-KEM-768) &amp; decrypt</text>
+  <text x="1051" y="1005" fill="#0F172A" font-size="11">AES-256-GCM locally in SQLCipher</text>
+</svg>

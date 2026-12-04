@@ -27,8 +27,8 @@
     <div class="info-bar">
       <strong>💻 Informações da Máquina:</strong>
       <ul>
-        <li><strong>Sistema Operacional:</strong> Linux 7.0.0-28-generic (x64)</li>
-        <li><strong>Processador:</strong> 12th Gen Intel(R) Core(TM) i5-12450H (12 cores, 871MHz)</li>
+        <li><strong>Sistema Operacional:</strong> Linux 7.0.0-42-generic (x64)</li>
+        <li><strong>Processador:</strong> 12th Gen Intel(R) Core(TM) i5-12450H (12 cores, 1105MHz)</li>
         <li><strong>Memória RAM:</strong> 15 GB</li>
       </ul>
       <hr style="border: 0; border-top: 1px solid #ccc; margin: 15px 0;">
@@ -52,47 +52,47 @@
       <tbody>
         <tr>
           <td class="col-header">1. Construir Esquema (createSchemaFromAttributes)</td>
-          <td>1.031 ± 0.190</td><td>1.017 ± 0.220</td><td>0.983 ± 0.172</td>
+          <td>1.102 ± 0.111</td><td>1.055 ± 0.342</td><td>1.000 ± 0.200</td>
         </tr>
         <tr>
           <td class="col-header">2. Emitir Credencial (walletIssueCredentialFromSchema)</td>
-          <td>1676.575 ± 217.171</td><td>1735.886 ± 220.848</td><td>1946.043 ± 255.856</td>
+          <td>1888.507 ± 308.425</td><td>1843.180 ± 198.727</td><td>2065.273 ± 295.892</td>
         </tr>
         <tr>
           <td class="col-header">3. Verificar Credencial JSON (verifySignedCredential)</td>
-          <td>129.349 ± 20.465</td><td>246.800 ± 26.585</td><td>427.732 ± 46.671</td>
+          <td>140.810 ± 27.725</td><td>261.039 ± 27.432</td><td>450.567 ± 76.892</td>
         </tr>
         <tr>
           <td class="col-header">4. Construir PDF Base (signedCredentialToPdf)</td>
-          <td>15.137 ± 3.020</td><td>18.881 ± 3.856</td><td>23.578 ± 4.826</td>
+          <td>16.931 ± 4.124</td><td>19.896 ± 2.948</td><td>25.372 ± 4.718</td>
         </tr>
         <tr>
           <td class="col-header">5. Embutir & Assinar PDF (walletEmbedSignedCredentialInPdf)</td>
-          <td>1814.889 ± 306.655</td><td>1861.776 ± 224.706</td><td>2118.585 ± 296.791</td>
+          <td>2031.831 ± 344.328</td><td>2013.489 ± 204.194</td><td>2237.748 ± 293.370</td>
         </tr>
         <tr>
           <td class="col-header">6. Encapsular Segredo (mlkemEncapsulate)</td>
-          <td>7.316 ± 9.547</td><td>8.010 ± 1.380</td><td>10.218 ± 2.068</td>
+          <td>8.085 ± 5.255</td><td>9.231 ± 3.115</td><td>11.944 ± 4.214</td>
         </tr>
         <tr>
           <td class="col-header">7. Cifrar PDF (aes256GcmEncrypt)</td>
-          <td>15.824 ± 3.913</td><td>19.750 ± 3.676</td><td>23.702 ± 5.376</td>
+          <td>21.238 ± 8.572</td><td>22.308 ± 5.180</td><td>26.087 ± 6.902</td>
         </tr>
         <tr>
           <td class="col-header">8. Decapsular Segredo (walletMlkemDecapsulate)</td>
-          <td>1612.396 ± 239.344</td><td>1534.923 ± 195.038</td><td>1524.180 ± 237.614</td>
+          <td>1854.453 ± 294.419</td><td>1630.033 ± 189.980</td><td>1652.578 ± 266.330</td>
         </tr>
         <tr>
           <td class="col-header">9. Decifrar Arquivo (aes256GcmDecrypt)</td>
-          <td>13.183 ± 2.586</td><td>15.426 ± 4.027</td><td>18.855 ± 5.009</td>
+          <td>14.777 ± 4.198</td><td>16.677 ± 3.610</td><td>20.476 ± 4.496</td>
         </tr>
         <tr>
           <td class="col-header">10. Verificar PDF Assinado (verifySignedCredentialPdf)</td>
-          <td>271.325 ± 38.248</td><td>513.071 ± 60.448</td><td>863.194 ± 91.162</td>
+          <td>303.055 ± 59.237</td><td>545.065 ± 51.310</td><td>933.625 ± 127.873</td>
         </tr>
         <tr>
           <td class="col-header">11. Extrair Manifesto do PDF (extractCredentialManifestFromPdf)</td>
-          <td>2.774 ± 0.915</td><td>3.035 ± 0.701</td><td>3.703 ± 0.647</td>
+          <td>3.068 ± 0.821</td><td>3.295 ± 0.608</td><td>3.916 ± 0.812</td>
         </tr>
       </tbody>
     </table>

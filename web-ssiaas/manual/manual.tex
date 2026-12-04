@@ -1,0 +1,1096 @@
+\documentclass[11pt,a4paper,oneside]{report}
+
+% ==============================================================================
+% Pacotes essenciais e codificação
+% ==============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% Layout e geometria
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm, headheight=24pt]{geometry}
+\usepackage{parskip}
+\usepackage{setspace}
+\onehalfspacing
+
+% Cores e elementos gráficos
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{graphicx}
+\usepackage{grffile}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, shadows}
+
+% Paleta institucional do VeriFile (Tema Esmeralda)
+\definecolor{VeriEmerald}{HTML}{059669}
+\definecolor{VeriEmeraldDark}{HTML}{064E3B}
+\definecolor{VeriEmeraldLight}{HTML}{ECFDF5}
+\definecolor{VeriSlate}{HTML}{1E293B}
+\definecolor{VeriMuted}{HTML}{475569}
+\definecolor{VeriBorder}{HTML}{CBD5E1}
+\definecolor{VeriBg}{HTML}{F8FAFC}
+\definecolor{VeriAmberBg}{HTML}{FFFBEB}
+\definecolor{VeriAmberBorder}{HTML}{D97706}
+\definecolor{VeriInfoBg}{HTML}{EFF6FF}
+\definecolor{VeriInfoBorder}{HTML}{2563EB}
+
+% Tabelas, listas e blocos de código
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+% Títulos e cabeçalhos
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+
+% Hiperlinks e metadados do PDF (carregar por último)
+\usepackage[
+  colorlinks=true,
+  linkcolor=VeriEmeraldDark,
+  urlcolor=VeriEmerald,
+  citecolor=VeriEmeraldDark,
+  linktoc=all,
+  pdftitle={VeriFile - Manual do Usuário},
+  pdfauthor={UNIFESP · Projeto VeriFile (FAPESP)},
+  pdfsubject={Documentação oficial da plataforma VeriFile (SSIaaS)}
+]{hyperref}
+
+% ==============================================================================
+% Configurações visuais
+% ==============================================================================
+\captionsetup{
+  font={small,sf},
+  labelfont={bf,color=VeriEmeraldDark},
+  textfont={color=VeriMuted},
+  justification=centering
+}
+
+% Estilo de cabeçalho e rodapé
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{VeriMuted}\textsf{VeriFile — Manual do Usuário}}
+\fancyhead[R]{\small\color{VeriMuted}\textsf{\nouppercase{\leftmark}}}
+\fancyfoot[L]{\small\color{VeriMuted}\textsf{UNIFESP · Financiado pela FAPESP}}
+\fancyfoot[R]{\small\color{VeriEmeraldDark}\textsf{Página \thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{VeriBorder}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{VeriBorder}\leaders\hrule height \footrulewidth\hfill}}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[L]{\small\color{VeriMuted}\textsf{UNIFESP · Financiado pela FAPESP}}
+  \fancyfoot[R]{\small\color{VeriEmeraldDark}\textsf{Página \thepage}}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+
+% Estilo de capítulos e seções
+\titleformat{\chapter}[display]
+  {\normalfont\sffamily\bfseries\color{VeriEmeraldDark}}
+  {\large\color{VeriEmerald}\MakeUppercase{\chaptertitlename}\ \thechapter}
+  {8pt}
+  {\Huge\color{VeriSlate}}
+  [\vspace{6pt}{\color{VeriEmerald}\titlerule[1.5pt]}]
+
+\titleformat{\section}
+  {\normalfont\sffamily\Large\bfseries\color{VeriSlate}}
+  {\color{VeriEmerald}\thesection}
+  {0.75em}
+  {}
+
+\titleformat{\subsection}
+  {\normalfont\sffamily\large\bfseries\color{VeriEmeraldDark}}
+  {\thesubsection}
+  {0.75em}
+  {}
+
+% Caixas de destaque
+\newtcolorbox{verinota}[1][Nota]{
+  enhanced,
+  colback=VeriInfoBg,
+  colframe=VeriInfoBorder,
+  coltitle=white,
+  fonttitle=\sffamily\bfseries\small,
+  title=#1,
+  arc=3pt,
+  boxrule=0.8pt,
+  left=10pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt
+}
+
+\newtcolorbox{veridica}[1][Dica]{
+  enhanced,
+  colback=VeriEmeraldLight,
+  colframe=VeriEmerald,
+  coltitle=white,
+  fonttitle=\sffamily\bfseries\small,
+  title=#1,
+  arc=3pt,
+  boxrule=0.8pt,
+  left=10pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt
+}
+
+\newtcolorbox{veriatencao}[1][Atenção e Privacidade]{
+  enhanced,
+  colback=VeriAmberBg,
+  colframe=VeriAmberBorder,
+  coltitle=white,
+  fonttitle=\sffamily\bfseries\small,
+  title=#1,
+  arc=3pt,
+  boxrule=0.8pt,
+  left=10pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt
+}
+
+% Macro auxiliar para inserir capturas de tela com moldura discreta
+\newcommand{\veriscreen}[3]{
+  \begin{figure}[H]
+    \centering
+    \begin{tcolorbox}[
+      colback=white,
+      colframe=VeriBorder,
+      boxrule=0.8pt,
+      arc=4pt,
+      left=4pt,
+      right=4pt,
+      top=4pt,
+      bottom=4pt,
+      width=0.96\textwidth
+    ]
+      \centering
+      \includegraphics[width=\linewidth]{\detokenize{#1}}
+    \end{tcolorbox}
+    \caption{#2}
+    \label{#3}
+  \end{figure}
+}
+
+% Configuração de listagens JSON/código
+\renewcommand{\lstlistingname}{Listagem}
+\lstset{
+  basicstyle=\ttfamily\footnotesize\color{VeriSlate},
+  backgroundcolor=\color{VeriBg},
+  frame=single,
+  rulecolor=\color{VeriBorder},
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=2,
+  xleftmargin=4pt,
+  xrightmargin=4pt,
+  literate={á}{{\'a}}1 {à}{{\`a}}1 {ã}{{\~a}}1 {â}{{\^a}}1
+           {é}{{\'e}}1 {ê}{{\^e}}1 {í}{{\'i}}1
+           {ó}{{\'o}}1 {ô}{{\^o}}1 {õ}{{\~o}}1
+           {ú}{{\'u}}1 {ç}{{\c{c}}}1
+           {Á}{{\'A}}1 {À}{{\`A}}1 {Ã}{{\~A}}1 {Â}{{\^A}}1
+           {É}{{\'E}}1 {Ê}{{\^E}}1 {Í}{{\'I}}1
+           {Ó}{{\'O}}1 {Ô}{{\^O}}1 {Õ}{{\~O}}1
+           {Ú}{{\'U}}1 {Ç}{{\c{C}}}1
+}
+
+% ==============================================================================
+% Início do Documento
+% ==============================================================================
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% 1. CAPA INICIAL
+% ------------------------------------------------------------------------------
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{tikzpicture}[remember picture, overlay]
+    % Faixa superior institucional
+    \fill[VeriEmeraldDark] (current page.north west) rectangle ([yshift=-1.6cm]current page.north east);
+    \fill[VeriEmerald] ([yshift=-1.6cm]current page.north west) rectangle ([yshift=-1.95cm]current page.north east);
+    % Faixa inferior discreta
+    \fill[VeriEmeraldLight] (current page.south west) rectangle ([yshift=2.2cm]current page.south east);
+    \draw[VeriEmerald, line width=1.2pt] ([yshift=2.2cm]current page.south west) -- ([yshift=2.2cm]current page.south east);
+  \end{tikzpicture}
+
+  \vspace*{1.6cm}
+
+  % Emblema vetorial inspirado no logotipo do VeriFile
+  \begin{center}
+    \begin{tikzpicture}
+      \node[
+        draw=VeriEmeraldDark,
+        fill=VeriEmerald,
+        rounded corners=12pt,
+        minimum width=2.2cm,
+        minimum height=2.2cm,
+        drop shadow={opacity=0.2, shadow xshift=2pt, shadow yshift=-2pt}
+      ] (badge) {};
+      % Escudo interno
+      \draw[white, line width=2pt, rounded corners=2pt]
+        (0,0.62) -- (0.52,0.40) -- (0.52,-0.06)
+        .. controls (0.52,-0.42) and (0.20,-0.62) .. (0,-0.72)
+        .. controls (-0.20,-0.62) and (-0.52,-0.42) .. (-0.52,-0.06)
+        -- (-0.52,0.40) -- cycle;
+      % Sinal de verificação
+      \draw[white, line width=2.2pt, line cap=round, line join=round]
+        (-0.22,-0.02) -- (-0.05,-0.20) -- (0.26,0.16);
+    \end{tikzpicture}
+
+    \vspace{1.0cm}
+
+    {\fontsize{40}{46}\selectfont\sffamily\bfseries\color{VeriSlate} VeriFile\par}
+    \vspace{0.4cm}
+    {\Large\sffamily\color{VeriEmeraldDark} Manual do Usuário e Guia da Plataforma\par}
+
+    \vspace{0.8cm}
+    {\color{VeriEmerald}\rule{8cm}{1.5pt}}
+    \vspace{0.8cm}
+
+    \begin{minipage}{0.82\textwidth}
+      \centering
+      \large\color{VeriMuted}
+      Documentação funcional e operacional da plataforma de Identidade Autossoberana como Serviço com criptografia pós-quântica para criação de esquemas, emissão, gestão e verificação de Credenciais Verificáveis em PDF.
+    \end{minipage}
+  \end{center}
+
+  \vfill
+
+  \begin{center}
+    \begin{tcolorbox}[
+      colback=VeriBg,
+      colframe=VeriBorder,
+      boxrule=0.6pt,
+      arc=4pt,
+      width=0.78\textwidth,
+      left=14pt,
+      right=14pt,
+      top=10pt,
+      bottom=10pt
+    ]
+      \centering\small\sffamily\color{VeriSlate}
+      \textbf{Versão do Manual:} 1.0 (Em elaboração contínua)\\[4pt]
+      \textbf{Módulos Documentados:} Login, Configurações, Esquemas, Credenciais e Formato PDF/JSON\\[4pt]
+      \textbf{Instituição:} Universidade Federal de São Paulo (UNIFESP) · Financiado pela FAPESP
+    \end{tcolorbox}
+  \end{center}
+
+  \vspace{0.8cm}
+  \begin{center}
+    \small\sffamily\color{VeriEmeraldDark}
+    Dezembro de 2026
+  \end{center}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+% ------------------------------------------------------------------------------
+% 2. INTRODUÇÃO
+% ------------------------------------------------------------------------------
+\chapter*{Introdução}
+\phantomsection
+\addcontentsline{toc}{chapter}{Introdução}
+\markboth{Introdução}{Introdução}
+
+O \textbf{VeriFile} é uma plataforma de código aberto de \textbf{Identidade Autossoberana como Serviço} (\textit{Self-Sovereign Identity as a Service} — SSIaaS), desenvolvida no âmbito de pesquisa acadêmica na \textbf{UNIFESP} com financiamento da \textbf{FAPESP}. Seu propósito é simplificar a criação, emissão, gestão e verificação de Identificadores Descentralizados (\textbf{DIDs}) e Credenciais Verificáveis (\textbf{VCs}) no padrão W3C, eliminando a complexidade técnica das operações criptográficas para usuários finais e instituições.
+
+Diferentemente de sistemas tradicionais de certificação digital centralizada, o VeriFile adota criptografia \textbf{pós-quântica} integrada a um aplicativo móvel assinador e ao módulo nativo \texttt{ssi\_pq\_core}. As credenciais emitidas são embutidas diretamente em documentos \textbf{PDF padrão}, assinadas digitalmente com \textbf{ML-DSA-65} e cifradas ponta a ponta para o destinatário com \textbf{ML-KEM-768 + AES-256-GCM}. Dessa forma, apenas o titular legítimo consegue decifrar o documento recebido, enquanto qualquer terceiro pode verificar publicamente a autenticidade e o status de revogação do documento sem depender de exposição permanente de dados pessoais (\textit{Privacy by Design}).
+
+\section*{Papéis na Plataforma}
+\phantomsection
+\addcontentsline{toc}{section}{Papéis na Plataforma}
+
+A operação do VeriFile organiza-se em torno dos três papéis fundamentais da arquitetura SSI:
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabularx}{\textwidth}{@{} >{\bfseries\color{VeriEmeraldDark}}l X @{}}
+    \toprule
+    \textbf{Papel} & \textbf{Responsabilidades Principais no VeriFile} \\
+    \midrule
+    Emissor (\textit{Issuer}) & Pareia seu DID pós-quântico via aplicativo móvel, define e publica esquemas de credenciais (\textit{Schemas}), emite credenciais individuais ou em lote (CSV), assina e cifra PDFs no app assinador e gerencia revogações. \\
+    Titular (\textit{Holder}) & Recebe ofertas de credenciais, aceita ou rejeita ofertas pela interface Web ou aplicativo móvel e realiza o download do PDF criptografado (acionando a remoção automática de dados pessoais em claro no servidor). \\
+    Verificador (\textit{Verifier}) & Valida credenciais publicamente na rota \texttt{/verify}, seja por upload do PDF decifrado (leitura do manifesto \texttt{\%SSI-PQ-MANIFEST-V1} e conferência de assinatura/revogação) ou por consulta do hash SHA-256 (\textit{Prova de Existência}). \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Papéis SSI suportados pela plataforma VeriFile.}
+  \label{tab:papeis-ssi}
+\end{table}
+
+\section*{Como este Manual está Organizado}
+\phantomsection
+\addcontentsline{toc}{section}{Como este Manual está Organizado}
+
+Este manual foi estruturado para documentar progressivamente todas as funcionalidades da interface Web e da estrutura técnica do VeriFile em português do Brasil. Os cinco primeiros capítulos cobrem desde a entrada do usuário até o formato interno do documento verificável:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Capítulo 1 — Acesso e Login:} entrada na plataforma via autenticação Google (OIDC) e conclusão obrigatória do cadastro com CPF no primeiro acesso.
+  \item \textbf{Capítulo 2 — Menu de Configurações:} gerenciamento do perfil, pareamento do DID com o aplicativo móvel, seleção de idioma, políticas de retenção de dados da plataforma e visualização/publicação do Documento DID no IPFS.
+  \item \textbf{Capítulo 3 — Esquemas de Credenciais (Schemas):} consulta, filtragem, criação de modelos de atributos, controle de visibilidade (público/privado) e publicação no IPFS.
+  \item \textbf{Capítulo 4 — Credenciais Verificáveis:} emissão individual ou em lote, recebimento e aceite de ofertas, assinatura pelo aplicativo móvel, download do PDF criptografado, privacidade pós-download e revogação.
+  \item \textbf{Capítulo 5 — Formato da Credencial PDF e JSON Interno:} anatomia da atualização incremental do arquivo PDF, extração do manifesto JSON via biblioteca \texttt{ssi\_pq\_core.node} e detalhamento dos campos criptográficos.
+  \item \textbf{Próximos capítulos planejados:} Verificação Pública de Documentos (\texttt{/verify}) e fluxos detalhados de emissão em lote via CSV.
+\end{itemize}
+
+\begin{verinota}[Pré-requisito de uso]
+Para utilizar recursos de emissão ou recebimento de credenciais no VeriFile, o usuário deve possuir cadastro completo (incluindo CPF válido) e concluir o emparelhamento de sua Identidade Descentralizada (DID) no menu de \textbf{Configurações}.
+\end{verinota}
+
+% ------------------------------------------------------------------------------
+% 3. MENU (SUMÁRIO)
+% ------------------------------------------------------------------------------
+\clearpage
+\renewcommand{\contentsname}{Menu do Manual (Sumário)}
+\tableofcontents
+\clearpage
+
+% ------------------------------------------------------------------------------
+% 4. CAPÍTULO 1 — ACESSO E LOGIN
+% ------------------------------------------------------------------------------
+\chapter{Acesso e Login}
+
+O acesso à área autenticada do \textbf{VeriFile} é realizado por meio da tela de login (\texttt{/login}). Quando um usuário não autenticado acessa a raiz da plataforma (\texttt{/}), o sistema redireciona automaticamente para essa tela, garantindo que apenas contas autenticadas via provedor de identidade confiável interajam com credenciais e esquemas.
+
+\section{Tela Inicial de Login}
+
+A Figura~\ref{fig:tela-login} apresenta a interface de entrada da plataforma no navegador.
+
+\veriscreen{login/01.png}{Tela de login do VeriFile (\texttt{/login}) com botão de autenticação via Google (exibida no tema escuro padrão e idioma inicial em inglês).}{fig:tela-login}
+
+\begin{verinota}[Idioma e tema na primeira visita]
+Antes do primeiro acesso autenticado — ou caso o navegador esteja configurado com o padrão inicial da aplicação — a tela de login pode ser exibida com o tema escuro e rótulos em inglês (\textit{``Sign in to VeriFile''}, \textit{``Sign in with Google''} e \textit{``Funded by FAPESP''}), correspondentes em português a \textbf{Entrar no VeriFile}, \textbf{Entrar com o Google} e \textbf{Financiado pela FAPESP}. Após entrar, o usuário pode ajustar livremente o idioma e o tema visual da plataforma.
+\end{verinota}
+
+Os elementos presentes na tela de login são:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Logotipo e cabeçalho:} exibe o emblema de escudo do \textbf{VeriFile}, o nome da plataforma e o convite de acesso (\textbf{Entrar no VeriFile} / \textit{Sign in to VeriFile}).
+  \item \textbf{Botão \textit{Entrar com o Google} (\textit{Sign in with Google}):} inicia o fluxo de autenticação federada via \textbf{Google OIDC} (gerenciado por \textit{Auth.js} com sessão persistida em banco de dados). Não é necessário criar ou memorizar uma senha exclusiva para o VeriFile.
+  \item \textbf{Rodapé institucional:} indica o fomento do projeto (\textbf{Financiado pela FAPESP} / \textit{Funded by FAPESP}).
+\end{itemize}
+
+\section{Fluxo Após a Autenticação}
+
+Ao clicar no botão de acesso com o Google e autorizar o login na sua conta, o VeriFile avalia automaticamente o estágio de cadastro do usuário e executa o redirecionamento adequado:
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Primeiro acesso (conta sem CPF cadastrado):} o usuário é direcionado para a tela de conclusão de cadastro (\texttt{/complete-registration}), com o título \textbf{Complete seu perfil}.
+  \item \textbf{Acessos seguintes (conta com cadastro completo):} o usuário é levado diretamente ao \textbf{Painel Principal} (\texttt{/dashboard}).
+\end{enumerate}
+
+\section{Conclusão de Cadastro (CPF Obrigatório)}
+
+No primeiro acesso, antes de liberar o painel principal ou as configurações da conta, o sistema solicita o preenchimento do \textbf{CPF} na página \texttt{/complete-registration}. Essa tela exibe:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Cartão da conta Google conectada:} foto de perfil, nome e endereço de e-mail obtidos durante o login.
+  \item \textbf{Campo \textit{Número do CPF}:} campo numérico com formatação automática no padrão \texttt{000.000.000-00}. O servidor valida os dígitos verificadores do CPF e assegura que ele ainda não esteja associado a outra conta na plataforma.
+  \item \textbf{Botão \textit{Concluir cadastro}:} habilitado assim que os 11 dígitos são informados; ao salvar, atualiza a sessão e redireciona o usuário para o Painel Principal.
+\end{itemize}
+
+\begin{veridica}[Por que o CPF é obrigatório?]
+O CPF atua como identificador cadastral único para localizar destinatários na emissão de credenciais e impedir duplicidade de perfis. Caso um usuário tente acessar páginas internas como \texttt{/dashboard} ou \texttt{/settings} sem ter concluído essa etapa, a plataforma redirecionará automaticamente para \texttt{/complete-registration}.
+\end{veridica}
+
+% ------------------------------------------------------------------------------
+% 5. CAPÍTULO 2 — MENU DE CONFIGURAÇÕES
+% ------------------------------------------------------------------------------
+\chapter{Menu de Configurações}
+
+O menu de \textbf{Configurações} (acessível pelo endereço \texttt{/settings} ou pelo link \textbf{Configurações} na barra superior da aplicação) centraliza o gerenciamento da identidade criptográfica do usuário, as preferências de idioma e aparência, as políticas de retenção de dados para privacidade e a consulta ou publicação do Documento Descentralizado (\textit{DID Document}).
+
+\section{Visão Geral da Tela e Barra Superior}
+
+Ao acessar a página de \textbf{Configurações}, o usuário encontra a barra de navegação superior fixa da plataforma e a área principal dividida em quatro abas:
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Perfil e identidade:} dados cadastrais, token de acesso mobile e status/pareamento do DID pós-quântico.
+  \item \textbf{Idioma e preferências:} escolha do idioma da interface, avisos e mensagens do sistema.
+  \item \textbf{Plataforma:} configuração dos prazos de retenção automática de PDFs, ofertas e rejeições.
+  \item \textbf{Documento DID:} visualização do JSON W3C completo do DID Document e publicação opcional no IPFS.
+\end{enumerate}
+
+Na barra superior (visível em todas as telas autenticadas), também estão disponíveis atalhos globais de navegação e personalização:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Logotipo VeriFile:} retorna rapidamente ao Painel Principal (\texttt{/dashboard}).
+  \item \textbf{Avatar e nome do usuário:} identifica a conta Google conectada na sessão atual.
+  \item \textbf{Configurações e Sair:} acesso direto a esta página ou encerramento seguro da sessão.
+  \item \textbf{Seletor de Tema:} menu suspenso com quatro paletas visuais — \textit{Escuro (Indigo)}, \textit{Claro (Indigo)}, \textit{Escuro (Esmeralda)} e \textit{Claro (Esmeralda)}.
+  \item \textbf{Indicador de Idioma:} etiqueta compacta (ex.: \texttt{PT}) mostrando o idioma ativo no momento.
+\end{itemize}
+
+\section{Aba Perfil e identidade}
+
+A aba \textbf{Perfil e identidade} é exibida por padrão ao abrir o menu de configurações. Ela reúne os dados de identificação da conta na plataforma e o painel de gerenciamento da Identidade Descentralizada (DID), conforme ilustrado na Figura~\ref{fig:config-perfil-topo}.
+
+\veriscreen{configurações/01.png}{Tela inicial do menu de Configurações com a aba \textbf{Perfil e identidade} ativa, exibindo as informações do perfil e o início da seção de DID.}{fig:config-perfil-topo}
+
+\subsection{Informações do perfil}
+
+O primeiro cartão apresenta os metadados de identificação da conta em modo somente leitura, garantindo transparência e facilitando diagnósticos ou integrações com o aplicativo móvel:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{ID do usuário:} identificador único interno atribuído à conta no banco de dados da plataforma (ex.: \texttt{cmw4ztfpj0000euxkal17yq2d}).
+  \item \textbf{E-mail:} endereço eletrônico proveniente da conta Google autenticada via OIDC.
+  \item \textbf{CPF:} documento vinculado na etapa de conclusão de cadastro, obrigatório para localizar destinatários e emitir ou receber credenciais verificáveis.
+  \item \textbf{Token de Acesso Mobile (HMAC Hex):} token criptográfico exibido quando a conta já possui um DID pareado. Esse token é utilizado na comunicação máquina a máquina (M2M) entre o aplicativo móvel assinador (\textit{App Mobile Signer}) e a API do VeriFile, sempre combinado com prova de posse criptográfica.
+\end{itemize}
+
+\begin{veriatencao}[Segurança do Token Mobile]
+O \textbf{Token de Acesso Mobile (HMAC Hex)} é uma credencial sensível vinculada ao seu DID. Evite compartilhá-lo publicamente ou expô-lo em capturas de tela fora de ambientes controlados.
+\end{veriatencao}
+
+\subsection{Identidade descentralizada (DID)}
+
+Logo abaixo das informações cadastrais encontra-se a seção \textbf{Identidade descentralizada (DID)}, acompanhada da descrição: \textit{``Seu DID é necessário para emitir e receber credenciais verificáveis. O emparelhamento é gerenciado pelo aplicativo móvel de assinatura.''}
+
+\subsubsection{Quando a conta ainda não está pareada}
+
+Caso o usuário ainda não tenha vinculado um aplicativo assinador, a seção exibe uma introdução explicando que o DID e o par de chaves pós-quânticas são gerados e armazenados com segurança no dispositivo móvel, juntamente com o botão \textbf{Iniciar emparelhamento do aplicativo}. Ao clicar nesse botão:
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item O servidor gera um desafio temporário de emparelhamento com validade de \textbf{10 minutos}.
+  \item A interface passa a exibir o status \textit{``Aguardando conexão do aplicativo móvel...''}, acompanhado de um \textbf{QR Code}, a \textbf{URL do endpoint de emparelhamento}, o \textbf{ID do emparelhamento} e o \textbf{Nonce}.
+  \item O usuário deve abrir o aplicativo móvel (autenticado com a mesma conta Google) e escanear o QR Code ou utilizar o botão \textbf{Copiar payload completo (JSON)} para concluir a vinculação das chaves.
+  \item Enquanto aguarda, a página verifica automaticamente a conclusão do pareamento em segundo plano e atualiza a tela assim que o aplicativo envia as chaves públicas. Caso o prazo expire, é possível clicar em \textbf{Reiniciar} para gerar um novo desafio.
+\end{enumerate}
+
+\subsubsection{Quando a conta já está pareada}
+
+Após a conclusão do emparelhamento, a interface substitui o fluxo do QR Code pelo resumo completo da identidade registrada, conforme mostrado na Figura~\ref{fig:config-perfil-did}.
+
+\veriscreen{configurações/02.png}{Continuação da aba \textbf{Perfil e identidade} exibindo o status de conta pareada, DID, Identificador do Emissor e chave pública de assinatura ML-DSA-65.}{fig:config-perfil-did}
+
+Os campos exibidos no estado pareado são:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Banner de status (\textit{Conta pareada com o App Mobile Signer}):} confirma visualmente em destaque verde que a conta Web está vinculada ao aplicativo móvel assinador.
+  \item \textbf{Identificador Descentralizado (DID):} identificador único da identidade na rede VeriFile, no formato \texttt{did:ssipq:...}, utilizado como referência de emissor e titular nas credenciais.
+  \item \textbf{Identificador do Emissor:} representação compacta em Base64 derivada do Documento DID pelo módulo criptográfico \texttt{ssi\_pq\_core}, empregada nos manifestos assinados em PDF.
+  \item \textbf{Chave pública de assinatura (ML-DSA-65):} chave pública pós-quântica destinada à verificação das assinaturas digitais produzidas pelo aplicativo móvel.
+  \item \textbf{Chave pública de cifragem (ML-KEM-768) e data de emparelhamento:} exibidos logo abaixo da chave de assinatura quando presentes no registro, informando respectivamente a chave pública usada para encapsular PDFs criptografados enviados a este titular e a data/hora em que o vínculo (\textit{Emparelhado em}) foi concluído.
+\end{itemize}
+
+\begin{verinota}[Imutabilidade do DID]
+O registro do DID é realizado uma única vez por conta. Após concluído o pareamento, o DID permanece vinculado de forma única e imutável àquela conta na plataforma.
+\end{verinota}
+
+\section{Aba Idioma e preferências}
+
+A segunda aba, \textbf{Idioma e preferências}, permite escolher o idioma utilizado em toda a interface Web, incluindo rótulos de menus, avisos informativos e mensagens de erro retornadas ao usuário (Figura~\ref{fig:config-idioma}).
+
+\veriscreen{configurações/03.png}{Aba \textbf{Idioma e preferências} exibindo os quatro idiomas disponíveis e o destaque visual do idioma atualmente selecionado.}{fig:config-idioma}
+
+Os idiomas nativamente disponíveis na plataforma são apresentados em cartões interativos:
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{@{} ll l @{}}
+    \toprule
+    \textbf{Idioma} & \textbf{Código} & \textbf{Observação} \\
+    \midrule
+    English & \texttt{EN} & Interface completa em inglês \\
+    Português (Brasil) & \texttt{PT} & Interface completa em português brasileiro \\
+    Español & \texttt{ES} & Interface completa em espanhol \\
+    Français & \texttt{FR} & Interface completa em francês \\
+    \bottomrule
+  \end{tabular}
+  \caption{Idiomas suportados na aba Idioma e preferências.}
+  \label{tab:idiomas}
+\end{table}
+
+Ao clicar sobre um dos cartões:
+\begin{itemize}[leftmargin=1.5em]
+  \item A seleção é persistida nas preferências do usuário autenticado e a interface é atualizada imediatamente.
+  \item O cartão correspondente passa a exibir o selo \textbf{Idioma atual} com borda e preenchimento na cor de destaque do tema ativo, bem como o código correspondente na barra superior.
+  \item Conforme informado na nota de rodapé da seção, os idiomas exibidos são detectados automaticamente a partir dos arquivos de localidade registrados no sistema.
+\end{itemize}
+
+\section{Aba Plataforma}
+
+A aba \textbf{Plataforma} concentra as configurações de \textbf{privacidade e retenção temporária de dados} aplicáveis às credenciais em que o usuário atua como emissor. Essa funcionalidade reflete o princípio de \textit{Privacy by Design} do VeriFile, evitando que arquivos criptografados ou registros transitórios permaneçam armazenados indefinidamente no servidor.
+
+As Figuras~\ref{fig:config-plataforma-1} e \ref{fig:config-plataforma-2} mostram os controles deslizantes disponíveis nesta aba.
+
+\veriscreen{configurações/04.png}{Aba \textbf{Plataforma} exibindo os controles deslizantes de \textbf{Retenção de PDFs} e \textbf{Retenção de Ofertas}.}{fig:config-plataforma-1}
+
+\veriscreen{configurações/05.png}{Continuação da aba \textbf{Plataforma} com os três parâmetros de retenção configurados e o botão \textbf{Salvar}.}{fig:config-plataforma-2}
+
+\subsection{Parâmetros configuráveis}
+
+Todos os três controles operam no intervalo de \textbf{1 a 15 dias}:
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabularx}{\textwidth}{@{} >{\bfseries\color{VeriEmeraldDark}}l c X @{}}
+    \toprule
+    \textbf{Configuração} & \textbf{Padrão} & \textbf{Comportamento na Plataforma} \\
+    \midrule
+    Retenção de PDFs & 7 dias & Define por quantos dias o arquivo PDF criptografado permanece disponível para download do destinatário após o primeiro download. Encerrado o prazo, o arquivo binário é excluído permanentemente, preservando-se apenas os metadados não pessoais (como hash SHA-256, DIDs e datas) para fins de verificação e auditoria. \\
+    Retenção de Ofertas & 15 dias & Define o tempo máximo que uma oferta de credencial (status \textit{Oferecida}) aguarda o aceite do titular antes de ser removida definitivamente do sistema. \\
+    Retenção de Rejeições & 15 dias & Define o prazo máximo em que o registro de uma credencial recusada pelo titular (status \textit{Rejeitada}) é mantido no histórico do sistema antes da exclusão definitiva. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Políticas de retenção configuráveis na aba Plataforma.}
+  \label{tab:retencao}
+\end{table}
+
+\subsection{Aplicação e salvamento}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item Ajuste os controles deslizantes desejados e clique no botão \textbf{Salvar} (habilitado automaticamente sempre que qualquer valor diferir da configuração atualmente salva).
+  \item Uma mensagem de confirmação verde exibirá \textit{``Configurações de retenção salvas com sucesso!''} após a atualização.
+  \item A retenção de PDFs é aplicada de maneira imediata na verificação de acesso ao arquivo (impedindo downloads após o prazo configurado) e acompanhada por rotinas de limpeza automática ao carregar o painel principal e em tarefas periódicas agendadas no servidor.
+\end{itemize}
+
+\begin{veridica}[Boas práticas de retenção]
+Se sua instituição emite documentos com alta rotatividade, prazos menores de \textbf{Retenção de PDFs} (entre 3 e 7 dias) reduzem o tempo de permanência dos binários no servidor, enquanto prazos maiores facilitam que o destinatário realize eventuais cópias adicionais no aplicativo móvel antes do expurgo.
+\end{veridica}
+
+\section{Aba Documento DID}
+
+A quarta aba, \textbf{Documento DID}, permite inspecionar o \textbf{Documento Descentralizado} completo no padrão W3C associado à sua conta e, opcionalmente, publicá-lo de forma pública e imutável na rede \textbf{IPFS} (via serviço Pinata), conforme ilustrado na Figura~\ref{fig:config-did-doc}.
+
+\veriscreen{configurações/06.png}{Aba \textbf{Documento DID} exibindo o JSON do documento W3C, o botão \textbf{Copiar JSON} e a opção \textbf{Publicar no IPFS}.}{fig:config-did-doc}
+
+\subsection{Estrutura do Documento DID}
+
+Caso a conta ainda não tenha sido pareada na aba \textbf{Perfil e identidade}, esta aba informará que nenhum documento DID foi encontrado. Após o pareamento, é exibido um bloco de código formatado em JSON contendo:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{\texttt{id}:} o identificador DID do usuário (ex.: \texttt{did:ssipq:...}).
+  \item \textbf{\texttt{keys}:} lista das chaves públicas associadas ao DID, incluindo a chave de assinatura pós-quântica (\texttt{id: "\#mldsa-1"}, \texttt{type: "ML-DSA-65"}, finalidades \texttt{authentication} e \texttt{assertionMethod} e valor em \texttt{public\_key\_multibase}), além de eventual chave de encapsulamento (\texttt{ML-KEM-768}) conforme gerada pelo aplicativo móvel.
+\end{itemize}
+
+\subsection{Ações disponíveis: Copiar JSON e Publicar no IPFS}
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Copiar JSON:} botão no canto superior direito que copia integralmente o conteúdo JSON do Documento DID para a área de transferência, exibindo temporariamente a confirmação \textit{``Copiado!''}.
+  \item \textbf{Publicar no IPFS:} botão exibido quando o documento ainda não foi publicado. Ao acioná-lo, o servidor do VeriFile envia o JSON do Documento DID para o IPFS por meio da integração configurada com o Pinata.
+\end{enumerate}
+
+Após a publicação bem-sucedida no IPFS, a interface é atualizada automaticamente e passa a apresentar:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item O selo \textbf{Publicado no IPFS} ao lado do título da seção.
+  \item O \textbf{Pinata File ID} e o \textbf{CID do IPFS} (identificador único baseado em conteúdo).
+  \item A data em que a publicação foi realizada (\textbf{Publicado em}).
+  \item O botão \textbf{Consultar IPFS}, que abre diretamente o documento publicado em uma nova aba por meio do gateway IPFS configurado.
+\end{itemize}
+
+\begin{veriatencao}[Privacidade na publicação em IPFS]
+Apenas artefatos públicos — \textbf{Documentos DID} (que contêm somente chaves públicas) e \textbf{Esquemas de Credenciais} — podem ser publicados no IPFS. Credenciais emitidas e dados pessoais (PII) dos usuários \textbf{nunca} são enviados ou armazenados no IPFS.
+\end{veriatencao}
+
+\section{Resumo Rápido das Abas de Configurações}
+
+Para consulta rápida durante a operação diária da plataforma, a Tabela~\ref{tab:resumo-config} sintetiza o objetivo de cada aba do menu de \textbf{Configurações}:
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabularx}{\textwidth}{@{} >{\bfseries\color{VeriEmeraldDark}}l X X @{}}
+    \toprule
+    \textbf{Aba} & \textbf{Finalidade Principal} & \textbf{Ações Disponíveis} \\
+    \midrule
+    Perfil e identidade & Consultar dados da conta e vincular o DID ao app móvel & Visualizar ID, e-mail, CPF e token HMAC; gerar QR Code/payload de pareamento; conferir chaves públicas \\
+    Idioma e preferências & Definir o idioma da plataforma & Alternar entre Inglês (\texttt{EN}), Português (\texttt{PT}), Espanhol (\texttt{ES}) e Francês (\texttt{FR}) \\
+    Plataforma & Controlar privacidade e expurgo automático & Ajustar retenção de PDFs, ofertas e rejeições (1 a 15 dias) e salvar \\
+    Documento DID & Inspecionar e tornar público o DID Document W3C & Copiar JSON, publicar no IPFS e consultar via gateway \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Resumo funcional do menu de Configurações do VeriFile.}
+  \label{tab:resumo-config}
+\end{table}
+
+% ------------------------------------------------------------------------------
+% 6. CAPÍTULO 3 — ESQUEMAS DE CREDENCIAIS (SCHEMAS)
+% ------------------------------------------------------------------------------
+\chapter{Esquemas de Credenciais (Schemas)}
+
+No \textbf{VeriFile}, um \textbf{Esquema} (\textit{Schema}) define a estrutura de dados — isto é, os nomes, tipos e obrigatoriedade dos campos — que será utilizada na emissão de Credenciais Verificáveis. Antes de emitir credenciais individuais ou gerar planilhas de emissão em lote (CSV), o emissor seleciona um esquema criado por ele próprio ou um modelo público compartilhado por outro usuário da plataforma.
+
+\section{Listagem e Busca de Esquemas}
+
+A página principal de esquemas é acessível pelo endereço \texttt{/schemas} ou pelo atalho \textbf{Ver Esquemas} no Painel Principal (Figura~\ref{fig:schemas-lista}). A listagem exibe todos os esquemas criados pelo usuário autenticado (públicos e privados), além dos esquemas marcados como \textbf{Públicos} por outros membros da comunidade.
+
+\veriscreen{schemas/01.png}{Tela de listagem de \textbf{Esquemas} (\texttt{/schemas}), exibindo filtros, campo de busca, cartão de esquema e barra de paginação.}{fig:schemas-lista}
+
+\subsection{Barra superior, filtros e pesquisa}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Navegação superior:} o link \textbf{< Painel} retorna ao Painel Principal (\texttt{/dashboard}), enquanto o botão verde \textbf{+ Novo esquema} abre o formulário de criação em \texttt{/schemas/new}.
+  \item \textbf{Filtro por escopo:} o menu suspenso permite restringir os cartões exibidos entre quatro opções:
+    \begin{itemize}
+      \item \textit{Todos os Esquemas} (seus esquemas e modelos públicos);
+      \item \textit{Meus Esquemas} (apenas os criados por você);
+      \item \textit{Esquemas Públicos} (todos os modelos públicos disponíveis na plataforma);
+      \item \textit{Meus Esquemas Privados} (somente seus esquemas restritos).
+    \end{itemize}
+  \item \textbf{Busca por nome ou ID:} o campo \textit{``Buscar esquemas por nome ou ID...''} filtra dinamicamente a grade à medida que o termo é digitado.
+\end{itemize}
+
+\subsection{Cartões e paginação}
+
+Cada cartão na grade resume as principais informações do modelo:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Nome e versão:} título do esquema e número da versão (ex.: \texttt{certificado}, \texttt{v1.0}).
+  \item \textbf{Selos de status:} indica a visibilidade (\textbf{Privado} ou \textbf{Público}) e, quando publicado na rede descentralizada, o selo \textbf{IPFS}.
+  \item \textbf{ID do Esquema:} identificador único em destaque monoespaçado (utilizado em integrações e auditoria).
+  \item \textbf{Autoria e data:} indica se foi \textit{``Criado por você''} ou o nome do autor, seguido da data de criação.
+\end{itemize}
+
+Na parte inferior da página, a barra de paginação permite ajustar a quantidade de \textbf{Itens por página} (\texttt{9}, \texttt{18}, \texttt{36} ou \texttt{72}), navegar com os botões \textbf{Anterior} e \textbf{Próximo}, ou saltar diretamente informando o número no campo \textbf{Ir para página}.
+
+\section{Criação de um Novo Esquema}
+
+Ao clicar em \textbf{+ Novo esquema} (ou em \textbf{Criar esquema} no Painel Principal), o usuário é direcionado à rota \texttt{/schemas/new}, ilustrada na Figura~\ref{fig:schemas-novo}.
+
+\veriscreen{schemas/02.png}{Formulário de criação de \textbf{Novo esquema} (\texttt{/schemas/new}) com campos dinâmicos e pré-visualização em JSON.}{fig:schemas-novo}
+
+Para cadastrar um novo modelo de credencial, preencha as seguintes seções:
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Nome do esquema:} título identificador do documento ou certificado (ex.: \textit{Diploma de Graduação}, \textit{certificado}).
+  \item \textbf{Descrição:} texto breve explicando o que a credencial gerada a partir desse esquema certifica.
+  \item \textbf{Campos da Credencial:} lista dinâmica de atributos que comporão a credencial. Clique em \textbf{+ Adicionar campo} para incluir novas linhas. Para cada campo, informe:
+    \begin{itemize}
+      \item \textbf{Nome do campo:} identificador do atributo (ex.: \texttt{curso}, \texttt{data\_conclusao}).
+      \item \textbf{Tipo do campo:} selecione entre os quatro tipos suportados na plataforma (Tabela~\ref{tab:tipos-campo-schema}).
+      \item \textbf{Obrigatório:} marque a caixa de seleção caso o preenchimento desse campo seja exigido durante a emissão da credencial.
+      \item \textbf{Remover (\texttt{×}):} disponível quando houver mais de um campo cadastrado, permitindo excluir atributos indesejados antes de salvar.
+    \end{itemize}
+  \item \textbf{Pré-visualização do esquema JSON:} painel atualizado em tempo real exibindo a estrutura JSON (\texttt{\{"fields": [...]\}}) correspondente aos campos configurados.
+  \item \textbf{Salvar e publicar esquema:} botão ao final do formulário que valida os dados (exigindo nome, descrição e ao menos um campo com nome preenchido), grava o esquema no banco de dados com versão inicial \texttt{v1.0} e visibilidade \textbf{Privado}, e redireciona para a página de detalhes do esquema criado.
+\end{enumerate}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\textwidth}{@{} >{\ttfamily\bfseries\color{VeriEmeraldDark}}l X @{}}
+    \toprule
+    \textbf{Tipo} & \textbf{Uso Recomendado nos Campos da Credencial} \\
+    \midrule
+    string & Textos em geral, como nomes, títulos de cursos, matrículas ou códigos alfanuméricos. \\
+    number & Valores numéricos, como carga horária, notas ou quantidades. \\
+    boolean & Valores lógicos (\textit{Verdadeiro} / \textit{Falso}) para confirmações ou aptidões. \\
+    date & Datas associadas ao fato certificado (ex.: data de conclusão ou colação de grau). \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Tipos de dados disponíveis para os campos de um Esquema.}
+  \label{tab:tipos-campo-schema}
+\end{table}
+
+\section{Detalhes do Esquema, Visibilidade e IPFS}
+
+Ao selecionar um esquema na listagem — ou logo após criá-lo — abre-se a tela de detalhes em \texttt{/schemas/[id]}, mostrada na Figura~\ref{fig:schemas-detalhes}. O link superior \textbf{< Todos os esquemas} retorna à listagem completa.
+
+\veriscreen{schemas/03.png}{Página de detalhes de um esquema (\texttt{/schemas/[id]}) já publicado no IPFS, exibindo visibilidade, metadados do Pinata/IPFS e lista de campos.}{fig:schemas-detalhes}
+
+\subsection{Metadados e ações do criador}
+
+No topo da página são apresentados os selos de visibilidade (\textbf{Privado} ou \textbf{Público}), o selo \textbf{Publicado no IPFS} (quando aplicável), a versão, o título, o \textbf{ID do Esquema}, a descrição, o autor e a data de criação. Quando o usuário autenticado é o criador do esquema, ficam disponíveis os botões de gerenciamento:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Tornar Público / Tornar Privado:} alterna a visibilidade do esquema. Modelos marcados como \textbf{Público} passam a ficar visíveis para todos os demais emissores da plataforma na tela de esquemas e no fluxo de emissão; modelos marcados como \textbf{Privado} permanecem acessíveis apenas ao criador.
+  \item \textbf{Publicar no IPFS:} exibido apenas enquanto o esquema ainda não foi publicado na rede IPFS. Ao acioná-lo, o backend envia o JSON do esquema para o IPFS via Pinata, registra os identificadores gerados e atualiza a página.
+\end{itemize}
+
+\subsection{Metadados do IPFS e inspeção dos campos}
+
+Quando o esquema já foi publicado no IPFS (como ocorre na Figura~\ref{fig:schemas-detalhes}), a página exibe um cartão dedicado com:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Pinata File ID:} identificador do arquivo registrado na integração Pinata.
+  \item \textbf{CID do IPFS:} identificador criptográfico único baseado no conteúdo do JSON publicado.
+  \item \textbf{Botão \textit{Consulta IPFS}:} abre diretamente o arquivo JSON publicado em uma nova aba por meio do gateway IPFS configurado, acompanhado da data em \textbf{Publicado em}.
+\end{itemize}
+
+Abaixo do cartão do IPFS encontram-se a seção \textbf{Campos da Credencial}, listando cada atributo com seu tipo e eventual etiqueta \textbf{obrigatório}, e a seção \textbf{JSON Schema Bruto}, que exibe integralmente a definição JSON armazenada para conferência técnica.
+
+\begin{veriatencao}[Privacidade na publicação de Schemas]
+Os esquemas publicados no IPFS contêm exclusivamente a definição estrutural dos campos (metadados do modelo), sem qualquer dado pessoal (PII) ou credencial emitida. Credenciais individuais de titulares nunca são enviadas ao IPFS.
+\end{veriatencao}
+
+% ------------------------------------------------------------------------------
+% 7. CAPÍTULO 4 — CREDENCIAIS VERIFICÁVEIS
+% ------------------------------------------------------------------------------
+\chapter{Credenciais Verificáveis}
+
+O ciclo completo de \textbf{Credenciais Verificáveis (VCs)} no \textbf{VeriFile} é gerenciado a partir do \textbf{Painel Principal} (\texttt{/dashboard}) e das páginas de emissão (\texttt{/credentials/issue}) e detalhamento (\texttt{/credentials/[id]}). O fluxo envolve a interação coordenada entre o \textbf{Emissor}, o \textbf{Titular} e o \textbf{Aplicativo Assinador Móvel}, garantindo consentimento explícito antes da assinatura digital e sigilo ponta a ponta na entrega do arquivo PDF.
+
+\section{Visão Geral do Painel e Ciclo de Vida}
+
+No topo do Painel Principal (\texttt{/dashboard}), quatro cartões resumem o estado das credenciais associadas à conta autenticada:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Recebidas:} total de credenciais em que o usuário atua como titular, destacando quantas estão \textit{ativas}.
+  \item \textbf{Emitidas:} total de credenciais emitidas pelo usuário, indicando quantas estão \textit{pendentes} de assinatura.
+  \item \textbf{Aguardando aprovação:} quantidade de ofertas ou pendências que aguardam ação.
+  \item \textbf{Revogadas:} total de credenciais revogadas no histórico.
+\end{itemize}
+
+Logo abaixo, o seletor de abas alterna entre \textbf{Credenciais recebidas} (visão do titular) e \textbf{Credenciais emitidas} (visão do emissor). Durante seu ciclo de vida, cada credencial transita pelos estados descritos na Tabela~\ref{tab:status-credencial}.
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabularx}{\textwidth}{@{} >{\bfseries\color{VeriEmeraldDark}}l X @{}}
+    \toprule
+    \textbf{Status} & \textbf{Significado no Ciclo de Vida} \\
+    \midrule
+    Oferecida & Oferta criada pelo emissor; aguarda o titular aceitar ou rejeitar a credencial. \\
+    Pendente & Oferta aceita pelo titular; aguarda a assinatura digital (\textbf{ML-DSA-65}) e o envio do PDF cifrado (\textbf{ML-KEM-768}) pelo aplicativo móvel do emissor. \\
+    Ativa & Credencial assinada e publicada na plataforma; o PDF criptografado está disponível para download pelo titular. \\
+    Revogada & Credencial invalidada de forma permanente pelo emissor; a revogação é acusada em qualquer verificação futura. \\
+    Rejeitada & Oferta recusada pelo titular antes da assinatura. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Estados do ciclo de vida de uma Credencial Verificável no VeriFile.}
+  \label{tab:status-credencial}
+\end{table}
+
+\section{Emissão e Oferta Inicial (Status Oferecida)}
+
+Na aba \textbf{Credenciais emitidas} (Figura~\ref{fig:cred-painel-oferecida}), o emissor dispõe dos botões \textbf{Ver Esquemas}, \textbf{Criar esquema} e \textbf{Emitir credencial}, além de uma barra de busca direta por \textbf{CPF} (\textit{``Pesquise um usuário para emitir uma credencial''}) para localizar rapidamente o destinatário e iniciar uma emissão já preenchida.
+
+\veriscreen{credenciais/01.png}{Painel Principal na aba \textbf{Credenciais emitidas} após a emissão de uma credencial individual, exibida com status \textbf{Oferecida}.}{fig:cred-painel-oferecida}
+
+Ao acessar \texttt{/credentials/issue}, o formulário oferece dois modos de operação:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Emissão Padrão (individual):} selecione o esquema desejado, informe o e-mail do titular, preencha os campos definidos no esquema e, opcionalmente, defina uma data de expiração.
+  \item \textbf{Emissão em Lote:} baixe o modelo CSV do esquema selecionado, preencha os dados dos destinatários (com a coluna \texttt{HolderEmail}) e faça o envio da planilha para criar várias ofertas simultâneas agrupadas por lote.
+\end{itemize}
+
+Após o envio do formulário, a credencial é criada no estado \textbf{Oferecida} e aparece no \textbf{Histórico de emissões}, que conta com filtro por status, busca por nome, e-mail, esquema ou ID, e paginação. Ao clicar no cartão da credencial oferecida, o emissor acessa a tela de detalhes em \texttt{/credentials/[id]?view=issued} (Figura~\ref{fig:cred-detalhe-oferecida}).
+
+\veriscreen{credenciais/02.png}{Tela de detalhes da credencial na visão do emissor enquanto está \textbf{Oferecida} e \textbf{Não assinada}.}{fig:cred-detalhe-oferecida}
+
+Nessa etapa inicial:
+\begin{itemize}[leftmargin=1.5em]
+  \item Os selos no topo indicam \textbf{Oferecida} e \textbf{Não assinada}.
+  \item Os cartões intermediários identificam as partes (\textbf{Emitida por (Você)} e \textbf{Emitida para}).
+  \item No bloco \textbf{Resumo da Credencial}, o campo \textbf{Hash SHA-256 do PDF Original} permanece como \texttt{N/A}, pois o documento ainda não foi assinado nem gerado em PDF.
+  \item O botão \textbf{Mostrar Dados} permite ao emissor visualizar os atributos provisórios informados na oferta, acompanhados das datas em \textbf{Emitida em} e \textbf{Expira em}.
+\end{itemize}
+
+\section{Recebimento e Aceite pelo Titular}
+
+Para que uma credencial passe à etapa de assinatura, é necessário o consentimento explícito do destinatário. Na aba \textbf{Credenciais recebidas} do Painel Principal (Figura~\ref{fig:cred-recebidas-oferecida}), o titular visualiza todas as ofertas endereçadas à sua conta.
+
+\veriscreen{credenciais/03.png}{Painel Principal na aba \textbf{Credenciais recebidas} exibindo a oferta com status \textbf{Oferecida} aguardando decisão do titular.}{fig:cred-recebidas-oferecida}
+
+Ao abrir a credencial oferecida, o titular visualiza os dados propostos pelo emissor e o painel \textbf{Ação Necessária: Aceite de Credencial}, com duas opções:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Aceitar Credencial:} confirma o interesse em receber a credencial e altera seu status para \textbf{Pendente}, liberando-a para assinatura pelo aplicativo móvel do emissor.
+  \item \textbf{Rejeitar:} recusa a oferta e altera seu status para \textbf{Rejeitada}, permanecendo no histórico pelo prazo configurado em \textbf{Retenção de Rejeições}.
+\end{itemize}
+
+\begin{verinota}[Aceite pelo aplicativo móvel]
+O aceite ou rejeição de ofertas também pode ser realizado diretamente pelo aplicativo móvel do titular, utilizando a fila de ofertas pendentes da sua identidade descentralizada (DID).
+\end{verinota}
+
+\section{Aguardando Assinatura do Emissor (Status Pendente)}
+
+Assim que o titular aceita a oferta, o painel do emissor passa a contabilizar a credencial no indicador \textbf{Aguardando aprovação} e atualiza o selo do cartão para \textbf{Pendente}, conforme ilustrado na Figura~\ref{fig:cred-painel-pendente}.
+
+\veriscreen{credenciais/04.png}{Painel Principal do emissor exibindo a credencial com status \textbf{Pendente} após o aceite do titular.}{fig:cred-painel-pendente}
+
+Ao abrir os detalhes da credencial pendente (Figura~\ref{fig:cred-detalhe-pendente}), o cabeçalho exibe o nome do tipo da credencial, o identificador do esquema utilizado e os selos \textbf{Pendente} e \textbf{Não assinada}. Na parte inferior da tela, o bloco \textbf{Metadados Brutos no Servidor} mostra o rascunho da estrutura JSON W3C (\texttt{type}, \texttt{issuer}, \texttt{@context}, \texttt{issuanceDate}, \texttt{credentialSchema} e \texttt{credentialSubject}) que será processado pelo aplicativo assinador do emissor.
+
+\veriscreen{credenciais/05.png}{Detalhes da credencial em status \textbf{Pendente} exibindo os metadados W3C provisórios antes da assinatura no aplicativo móvel.}{fig:cred-detalhe-pendente}
+
+\begin{veriatencao}[Visibilidade durante o estado Pendente]
+Enquanto a credencial aguarda assinatura do emissor (\textbf{Pendente}), ela permanece oculta na aba de recebidas do titular até que o aplicativo móvel conclua a assinatura pós-quântica (\textbf{ML-DSA-65}), gere o PDF com o manifesto embutido, cifre o arquivo com a chave pública do titular (\textbf{ML-KEM-768 + AES-256-GCM}) e envie o pacote criptografado para a plataforma.
+\end{veriatencao}
+
+\section{Credencial Ativa, Download Criptografado e Revogação}
+
+Quando o aplicativo móvel do emissor conclui a assinatura e o upload do PDF criptografado, a credencial assume automaticamente o status verde \textbf{Ativa} no Painel Principal (Figura~\ref{fig:cred-painel-ativa}).
+
+\veriscreen{credenciais/06.png}{Painel Principal exibindo a credencial com status \textbf{Ativa} após a assinatura e o envio pelo aplicativo móvel do emissor.}{fig:cred-painel-ativa}
+
+\subsection{Visão do Emissor e Revogação}
+
+Na tela de detalhes da credencial ativa sob a perspectiva do emissor (\texttt{?view=issued}, Figura~\ref{fig:cred-detalhe-ativa-emissor}), passam a ser exibidos:
+
+\veriscreen{credenciais/07.png}{Detalhes da credencial \textbf{Ativa} e \textbf{Assinada} na visão do emissor, com hash SHA-256 do PDF original, exibição de dados e opção de revogação.}{fig:cred-detalhe-ativa-emissor}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Selos \textit{Ativa} e \textit{Assinada}:} confirmam que a credencial possui assinatura pós-quântica válida e PDF disponível.
+  \item \textbf{Botão \textit{Revogar credencial}:} disponível exclusivamente para o emissor enquanto a credencial estiver ativa. Ao clicar, um diálogo modal exige confirmação explícita antes de marcar a credencial como \textbf{Revogada} de forma permanente e irreversível.
+  \item \textbf{Hash SHA-256 do PDF Original:} impressão digital criptográfica do PDF em claro gerada no momento da assinatura, permitindo comprovação de existência e verificação pública sem exposição do arquivo.
+  \item \textbf{Botão \textit{Mostrar Dados}:} exibe os atributos da credencial enquanto o titular ainda não tiver realizado o primeiro download do arquivo.
+\end{itemize}
+
+\subsection{Visão do Titular e Download Criptografado}
+
+Na perspectiva do titular (\texttt{?view=received}, Figura~\ref{fig:cred-detalhe-ativa-titular}), o bloco \textbf{Resumo da Credencial} disponibiliza o botão verde \textbf{Baixar PDF Criptografado}, acompanhado da orientação de que o arquivo somente pode ser lido pelo aplicativo móvel associado à sua identidade (utilizando sua chave privada \textbf{ML-KEM-768}).
+
+\veriscreen{credenciais/08.png}{Detalhes da credencial \textbf{Ativa} na visão do titular, exibindo o botão \textbf{Baixar PDF Criptografado} e os dados da credencial.}{fig:cred-detalhe-ativa-titular}
+
+\begin{veriatencao}[Eliminação automática de PII após o primeiro download]
+Assim que o titular efetua o primeiro download do PDF criptografado, o servidor registra a data de retirada e apaga automaticamente os atributos pessoais em claro armazenados no banco de dados (preservando apenas metadados técnicos não sensíveis, como DIDs, identificador do esquema, datas e o \textbf{Hash SHA-256} do PDF). O arquivo cifrado permanece disponível para download apenas durante o prazo definido pelo emissor em \textbf{Retenção de PDFs} (Capítulo 2).
+\end{veriatencao}
+
+% ------------------------------------------------------------------------------
+% 8. CAPÍTULO 5 — FORMATO DA CREDENCIAL PDF E JSON INTERNO
+% ------------------------------------------------------------------------------
+\chapter{Formato da Credencial PDF e JSON Interno}
+
+Após realizar o download na plataforma e decifrar o envelope pós-quântico (\textbf{ML-KEM-768 + AES-256-GCM}) utilizando a carteira do titular, o arquivo obtido é um documento \textbf{PDF padrão} (compatível com qualquer visualizador comum), mas que transporta internamente uma \textbf{credencial verificável assinada no formato JSON}.
+
+Para demonstrar na prática a anatomia desse arquivo, este capítulo analisa uma credencial real decifrada (\texttt{lib/decrypted\_cmx7i9vqy0000lbxkb1crqk1f.pdf}, com \textbf{30.432 bytes}), detalhando tanto a organização física dos objetos PDF quanto a estrutura do manifesto JSON extraído pela biblioteca criptográfica nativa do VeriFile.
+
+\section{Estrutura Física do Arquivo PDF}
+
+O PDF-credencial gerado pelo módulo nativo \texttt{ssi\_pq\_core.node} segue a especificação \textbf{PDF 1.4} combinada com o recurso de \textbf{atualização incremental} (\textit{incremental update}) e \textbf{arquivos associados} (\textit{EmbeddedFiles} / \texttt{/AF}). Essa arquitetura divide o arquivo em duas revisões consecutivas, conforme ilustrado na Figura~\ref{fig:estrutura-pdf}.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[font=\sffamily\small]
+    % Camada 1: PDF-base visual
+    \draw[fill=VeriBg, draw=VeriBorder, line width=0.8pt, rounded corners=4pt]
+      (0, 3.3) rectangle (15.4, 6.4);
+    \node[anchor=north west, font=\sffamily\bfseries\color{VeriEmeraldDark}] at (0.35, 6.18)
+      {Revisão 1 — PDF-Base Visual (Bytes 0 a 13.493 · 13.494 bytes)};
+    \node[anchor=north west, align=left, text width=14.7cm, font=\ttfamily\footnotesize\color{VeriSlate}] at (0.35, 5.55)
+      {\%PDF-1.4\\
+       \%SSI-PQ-RENDER-CREDENTIAL-SHA3-256 8ZurqC\_nar8BxKyoo98qphZ7i0j1n03Nuv-lCrjXjF0\\
+       1 0 obj..9 0 obj \textnormal{(Catalog, Pages [2 páginas A4], Fontes Type1, Conteúdo visual)}\\
+       xref · trailer << /Size 10 /Root 1 0 R >> · startxref 13227 · \%\%EOF};
+
+    % Seta de vínculo
+    \draw[->, line width=1.2pt, color=VeriEmerald] (7.7, 3.3) -- (7.7, 2.8);
+    \node[fill=VeriEmeraldLight, draw=VeriEmerald, rounded corners=3pt, font=\sffamily\scriptsize\bfseries\color{VeriEmeraldDark}, inner sep=3pt]
+      at (7.7, 3.05) {Atualização Incremental Anexada};
+
+    % Camada 2: Atualização incremental SSI-PQ
+    \draw[fill=VeriEmeraldLight, draw=VeriEmerald, line width=0.9pt, rounded corners=4pt]
+      (0, -0.5) rectangle (15.4, 2.75);
+    \node[anchor=north west, font=\sffamily\bfseries\color{VeriEmeraldDark}] at (0.35, 2.55)
+      {Revisão 2 — Manifesto SSI-PQ Embutido (Bytes 13.495 a 30.431 · Final)};
+    \node[anchor=north west, align=left, text width=14.7cm, font=\ttfamily\footnotesize\color{VeriSlate}] at (0.35, 1.92)
+      {\%SSI-PQ-MANIFEST-V1\\
+       1 0 obj \textnormal{(Catalog atualizado com /Names << /EmbeddedFiles 12 0 R >> e /AF [11 0 R])}\\
+       10 0 obj \textnormal{(/EmbeddedFile · /Subtype /application\#2Fjson · 16.248 bytes de JSON)}\\
+       11 0 obj (/Filespec: ssi-pq-credential-manifest.json) · 12 0 obj (/Names)\\
+       xref · trailer << /Size 13 /Root 1 0 R /Prev 13227 >> · startxref 30269 · \%\%EOF};
+  \end{tikzpicture}
+  \caption{Arquitetura em duas revisões do PDF-credencial no arquivo \nolinkurl{decrypted_cmx7i9vqy0000lbxkb1crqk1f.pdf}.}
+  \label{fig:estrutura-pdf}
+\end{figure}
+
+\subsection{Revisão 1: PDF-Base Visual}
+
+Os primeiros \textbf{13.494 bytes} do arquivo formam um documento PDF autônomo gerado pela função \texttt{signed\-Credential\-ToPdf}, contendo a representação legível para humanos em duas páginas A4 (\texttt{MediaBox [0 0 595 842]}):
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Comentário de vínculo no cabeçalho:} logo após \texttt{\%PDF-1.4}, o marcador \texttt{\%SSI-PQ-\allowbreak RENDER-\allowbreak CREDENTIAL-\allowbreak SHA3-256} registra o hash \textbf{SHA3-256} da credencial JSON assinada (\texttt{8ZurqC\_nar8...}).
+  \item \textbf{Conteúdo visual (objetos 1 a 9):} apresenta a credencial em quatro blocos visuais padronizados, ilustrados nas Figuras~\ref{fig:pdf-visual-1} a \ref{fig:pdf-visual-4}.
+\end{itemize}
+
+\veriscreen{pdf/01.png}{Camada visual do PDF — Cabeçalho \textbf{Credencial SSI-PQ} e seção \textbf{Resumo} com identificadores e datas de emissão/expiração.}{fig:pdf-visual-1}
+
+\veriscreen{pdf/02.png}{Camada visual do PDF — Seção \textbf{Atributos visíveis} com os dados revelados da credencial e início da seção \textbf{Assinatura criptográfica}.}{fig:pdf-visual-2}
+
+\veriscreen{pdf/03.png}{Camada visual do PDF — Bloco de \textbf{Assinatura criptográfica} exibindo algoritmo \textbf{ML-DSA-65}, chave \texttt{\#mldsa-1}, chave pública do assinante e estado.}{fig:pdf-visual-3}
+
+\veriscreen{pdf/04.png}{Camada visual do PDF — Seção \textbf{Integridade} exibindo o algoritmo de compromisso (\textbf{Merkle-SHA3-256}) e o \textbf{Merkle root}.}{fig:pdf-visual-4}
+
+\subsection{Revisão 2: Atualização Incremental e Manifesto JSON}
+
+A partir do marcador \nolinkurl{%SSI-PQ-MANIFEST-V1} (logo após o primeiro \texttt{\%\%EOF}), a função \texttt{wallet\-Embed\-Signed\-Credential\-InPdf} anexa a atualização incremental que embute o manifesto JSON como anexo oficial do PDF (\nolinkurl{ssi-pq-credential-manifest.json}):
+
+\begin{lstlisting}[caption={Estrutura real da atualização incremental no arquivo \texttt{decrypted\_cmx7i9vqy0000lbxkb1crqk1f.pdf}.},label={lst:pdf-incremental}]
+%SSI-PQ-MANIFEST-V1
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /Names << /EmbeddedFiles 12 0 R >> /AF [11 0 R] >>
+endobj
+10 0 obj
+<< /Type /EmbeddedFile /Subtype /application#2Fjson /Length 16248 /Params << /Size 16248 >> >>
+stream
+{ ... manifesto JSON assinado (16.248 bytes) ... }
+endstream
+endobj
+11 0 obj
+<< /Type /Filespec /F (ssi-pq-credential-manifest.json) /UF (ssi-pq-credential-manifest.json)
+   /Desc (SSI-PQ signed credential manifest) /AFRelationship /Data /EF << /F 10 0 R /UF 10 0 R >> >>
+endobj
+12 0 obj
+<< /Names [(ssi-pq-credential-manifest.json) 11 0 R] >>
+endobj
+xref
+1 1
+0000013515 00000 n
+10 3
+0000013612 00000 n
+0000029989 00000 n
+0000030197 00000 n
+trailer
+<< /Size 13 /Root 1 0 R /Prev 13227 >>
+startxref
+30269
+%%EOF
+\end{lstlisting}
+
+\begin{veriatencao}[Proteção contra adulterações pós-emissão]
+O campo \texttt{embedding\_policy} exige que o manifesto seja obrigatoriamente a \textbf{revisão final} do arquivo (\texttt{manifest\_is\_final\_revision}). Se qualquer alteração ou nova revisão incremental for anexada ao PDF após a assinatura, o cálculo do hash do PDF-base ou a verificação de revisão final falhará imediatamente.
+\end{veriatencao}
+
+\section{Extraindo o JSON com a Biblioteca Criptográfica}
+
+Para extrair diretamente o manifesto JSON embutido na atualização incremental do PDF (anexado como \nolinkurl{ssi-pq-credential-manifest.json}), a biblioteca nativa \texttt{lib/ssi\_pq\_core.node} disponibiliza a função \texttt{extract\-Credential\-Manifest\-FromPdf(\allowbreak pdfBytes)}. O comando abaixo lê o arquivo decifrado e imprime o manifesto JSON completo no terminal:
+
+\begin{lstlisting}[caption={Comando Node.js utilizando \texttt{ssi\_pq\_core.node} para extrair o JSON do PDF.},label={lst:extract-cmd}]
+node -e '
+  const fs = require("fs");
+  const core = require("./lib/ssi_pq_core.node");
+  const pdfBytes = fs.readFileSync("./lib/decrypted_cmx7i9vqy0000lbxkb1crqk1f.pdf");
+  const manifest = core.extractCredentialManifestFromPdf(pdfBytes);
+  console.log(JSON.stringify(manifest, null, 2));
+'
+\end{lstlisting}
+
+\begin{verinota}[Inspeção versus Verificação Criptográfica]
+A função \texttt{extractCredentialManifestFromPdf(pdfBytes)} realiza apenas a leitura e o \textit{parse} do JSON interno para fins de inspeção ou depuração. Para validar criptograficamente a autenticidade do documento contra o DID Document do emissor, utilize \texttt{verifySignedCredentialPdf(pdfBytes, issuerDidDocument)}, que verifica o hash do PDF-base, a assinatura \textbf{ML-DSA-65} da credencial, a assinatura do vínculo documento-credencial, as provas Merkle e a condição de revisão final.
+\end{verinota}
+
+\section{Estrutura do Manifesto JSON Extraído}
+
+O JSON retornado por \texttt{extractCredentialManifestFromPdf} (armazenado no arquivo interno \texttt{ssi-pq-credential-manifest.json}) organiza-se em quatro chaves de primeiro nível, resumidas na Tabela~\ref{tab:chaves-manifesto}.
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabularx}{\textwidth}{@{} >{\small\ttfamily\bfseries\color{VeriEmeraldDark}}l >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Chave Raiz} & \textbf{Papel na Estrutura do Manifesto} \\
+    \midrule
+    type & Identificador de formato do manifesto (\texttt{"ssi\_pdf\_signature\_v1"}). \\
+    document\_binding & Metadados que vinculam criptograficamente os bytes do PDF-base visual ao hash canônico da credencial assinada. \\
+    document\_binding\_signature & Assinatura digital \textbf{ML-DSA-65} aplicada pelo emissor sobre o objeto \texttt{document\_binding}. \\
+    signed\_credential & Credencial verificável assinada (\texttt{ssi\_signed\_credential\_v2}), contendo atributos revelados, compromisso Merkle e assinatura \textbf{ML-DSA-65} própria. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Blocos principais do manifesto JSON embutido no PDF.}
+  \label{tab:chaves-manifesto}
+\end{table}
+
+A Listagem~\ref{lst:json-extraido} apresenta a estrutura real extraída do arquivo \texttt{lib/\allowbreak decrypted\_\allowbreak cmx7i9vqy0000\-lbxkb1crqk1f.pdf} por meio do comando acima (com as sequências extensas da chave pública e das assinaturas abreviadas apenas para visualização):
+
+\begin{lstlisting}[caption={Estrutura JSON real extraída de \texttt{decrypted\_cmx7i9vqy0000lbxkb1crqk1f.pdf} via \texttt{extractCredentialManifestFromPdf}.},label={lst:json-extraido}]
+{
+  "type": "ssi_pdf_signature_v1",
+  "document_binding": {
+    "type": "ssi_pdf_binding_v1",
+    "binding_scope": "pdf_base_bytes_plus_signed_credential_hash",
+    "embedding_policy": "manifest_must_be_final_incremental_update",
+    "created_at": "2026-12-03T12:18:08Z",
+    "issuer_did": "did:ssipq:zERrY2Yh8DNiXU2rTwabB8ZvZM36APdFA9yM9dKEMDGAt",
+    "did_doc_cid": null,
+    "pdf_base_length": 13494,
+    "pdf_base_hash": "e5yymfUwFpNsfCKwDa9Q-q_FVY8uhgdA-x0LdsPJrN8",
+    "pdf_hash_alg": "SHA3-256",
+    "credential_hash": "8ZurqC_nar8BxKyoo98qphZ7i0j1n03Nuv-lCrjXjF0",
+    "credential_hash_alg": "SHA3-256",
+    "credential_hash_scope": "signed_credential_canonical_json",
+    "signing_key_id": "#mldsa-1",
+    "signing_key_fingerprint": "zH3FKunX6vkJttNencs1RcJjj2SvUKE4UgbxLoaNJ26WD",
+    "signing_public_key_multibase": "zCpWpUdctB6CXqB6iaYEU481... (2667 chars)"
+  },
+  "document_binding_signature": {
+    "alg": "ML-DSA-65",
+    "key_id": "#mldsa-1",
+    "signature": "eE03gsyE4-E1mmHvqCmsSyUQ02ve... (4412 chars)"
+  },
+  "signed_credential": {
+    "type": "ssi_signed_credential_v2",
+    "credential": {
+      "type": "ssi_credential_v1",
+      "credential_id": "cmx7i9vqy0000lbxkb1crqk1f",
+      "issuer_did": "did:ssipq:zERrY2Yh8DNiXU2rTwabB8ZvZM36APdFA9yM9dKEMDGAt",
+      "issuer_identifier": "CKhX7M4KRW1Qsx6cnuzSycyilBp307jnQEH/fXbndzU=",
+      "schema_id": "schema_zT6TqnChjbMs6WyMYiczTKHR5BCRvFTjr3gzHyDi8c6y",
+      "schema_hash": "xc2N1AddiVYnEzaQYgo3frrlpfvZQ9AxmRNtSsrrHZk=",
+      "issued_at": "2026-12-03T12:03:04.570Z",
+      "expires_at": null,
+      "status_ref": null,
+      "subject": {
+        "attribute_hashes": [
+          {
+            "path": "subject.curso",
+            "alg": "SHA3-256",
+            "hash": "2MbvBodo3oNko2FO_U2dcCaqz7avo7l1d1o7fEdjrSo"
+          },
+          {
+            "path": "subject.data_conclusao",
+            "alg": "SHA3-256",
+            "hash": "EDMVsPI3lQYX6QGjAVdi29Xdhm3d9bZsVph0GM0j1Dg"
+          }
+        ]
+      },
+      "attributes_commitment": {
+        "alg": "Merkle-SHA3-256",
+        "root": "L6KD19vbgZI6WeYIhHtog3z2BhdKiPxNtd72zzfMqPg"
+      }
+    },
+    "attribute_disclosures": [
+      {
+        "path": "subject.curso",
+        "type": "string",
+        "value": "1",
+        "salt": "jGbKK8lk59AZ5SrbINLLoo8ggWf5uzKIWRpjc-JySv0"
+      },
+      {
+        "path": "subject.data_conclusao",
+        "type": "string",
+        "value": "01/01/2025",
+        "salt": "GhRRpWlq0dILGPnOhU8gfL9zV0cadhIZ3dqGNv1KKMo"
+      }
+    ],
+    "attribute_multiproof": {
+      "alg": "Merkle-SHA3-256-Multiproof-V1",
+      "leaf_count": 2,
+      "proof_nodes": []
+    },
+    "credential_signature": {
+      "alg": "ML-DSA-65",
+      "key_id": "#mldsa-1",
+      "public_key_multibase": "zCpWpUdctB6CXqB6iaYEU481... (2667 chars)",
+      "signature": "EKwUv9PEBFOj2XMxQQwb6UP4GEMN... (4412 chars)"
+    }
+  }
+}
+\end{lstlisting}
+
+\subsection{Detalhamento do Vínculo (\texttt{document\_binding})}
+
+Esse bloco amarra a camada visual à credencial lógica:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{\texttt{pdf\_base\_length} e \texttt{pdf\_base\_hash}:} registram o tamanho exato em bytes (\texttt{13494}) e o resumo \textbf{SHA3-256} da Revisão 1 do PDF. Qualquer alteração de pixel, fonte ou texto na camada visual invalida esse hash.
+  \item \textbf{\texttt{credential\_hash}:} resumo \textbf{SHA3-256} calculado sobre o JSON canônico do objeto \texttt{signed\_\allowbreak credential}, garantindo que o manifesto visual e o objeto assinado correspondem à mesma credencial.
+  \item \textbf{\texttt{document\_binding\_signature}:} assinatura \textbf{ML-DSA-65} de 4.412 caracteres gerada pela chave \texttt{\#mldsa-1} do emissor sobre o vínculo, conferindo autenticidade ao conjunto completo do PDF.
+\end{itemize}
+
+\subsection{Detalhamento da Credencial Interna (\texttt{signed\_credential})}
+
+Esse bloco contém a credencial verificável independente da camada PDF:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{\texttt{credential}:} reúne os identificadores imutáveis da emissão (\texttt{credential\_id}, \texttt{issuer\_did}, \texttt{issuer\_identifier}, \texttt{schema\_id}, \texttt{schema\_hash} e \texttt{issued\_at}), os hashes individuais de cada atributo (\nolinkurl{subject.attribute_hashes}) e a raiz da árvore Merkle (\nolinkurl{attributes_commitment.root}).
+  \item \textbf{\texttt{attribute\_disclosures}:} lista os atributos efetivamente revelados no documento (\texttt{path}, \texttt{type}, \texttt{value}), acompanhados de um \texttt{salt} aleatório individual para proteger contra ataques de dicionário nos hashes das folhas Merkle.
+  \item \textbf{\texttt{attribute\_multiproof}:} estrutura \texttt{Merkle-SHA3-256-Multiproof-V1} que permite ao verificador comprovar matematicamente que os atributos revelados pertencem à raiz assinada em \texttt{attributes\_commitment}.
+  \item \textbf{\texttt{credential\_signature}:} assinatura pós-quântica \textbf{ML-DSA-65} sobre a credencial, possibilitando que o verificador em \texttt{/verify} ateste a autenticidade perante o DID Document do emissor.
+\end{itemize}
+
+\end{document}

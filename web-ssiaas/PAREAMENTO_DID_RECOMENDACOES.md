@@ -1,245 +1,103 @@
-# Recomendações para pareamento de DID com o aplicativo assinador
+# Pareamento de DID com o Aplicativo Assinador: Estado Implementado e Recomendações
 
-Este documento resume sugestões e precauções para aplicar o plano descrito em `Pareamento do aplicativo com a plataforma.pdf` nesta plataforma web. O objetivo é ligar a conta autenticada no Auth.js/Google a um aplicativo móvel que gera a DID, mantém a chave privada e assina credenciais.
+Este documento consolida o status real da arquitetura de pareamento pós-quântico de DIDs implementada na plataforma web (comparando-a ao plano original) e lista os ajustes e endurecimentos de segurança recomendados com base na auditoria direta do código-fonte.
 
-## Estado atual do projeto
+---
 
-- A identidade interna do usuário é `users.id`, gerada por `cuid()`.
-- `email`, `cpf` e `did` são campos únicos, mas não são chave primária.
-- A tela `/settings` hoje registra DID e chave pública diretamente via formulário.
-- O endpoint `POST /api/dids` também aceita `did` e `publicKey` diretamente, sem desafio criptográfico.
-- O fluxo de assinatura de credenciais já existe em `/api/signer/*`, mas usa `SIGNER_SECRET` máquina-a-máquina e ainda não está ligado a um pareamento individual por usuário/dispositivo.
+## 1. Estado Atual Implementado no Código-Fonte
 
-## Direção recomendada
+O fluxo de pareamento baseado em desafio criptográfico e vinculação a `users.id` já foi implementado em grande parte da plataforma:
 
-Tratar o pareamento como uma etapa anterior e obrigatória ao uso do assinador:
+### Modelo de Dados (`prisma/schema.prisma`)
+- **Identidade interna:** `User.id` (`cuid()`), mantendo `email`, `cpf` e `did` como campos `@unique`.
+- **Campos de identidade e chaves no `User`:**
+  - `did String? @unique`
+  - `didPublicKey String?` *(armazena a chave pública ML-DSA; marcado como `[DEPRECATED]` em favor de `didDocument`)*
+  - `didMlkemKey String?` *(chave pública ML-KEM-768 para encapsulamento/cifragem de PDFs)*
+  - `didDocument Json?` *(Documento DID W3C completo contendo chaves ML-DSA-65 e ML-KEM-768)*
+  - `didPairedAt DateTime?`
+  - `didIpfsCid String?`, `didPinataFileId String?`, `didPublishedAt DateTime?` *(publicação opcional no Pinata IPFS)*
+  - *(Observação: não existe coluna `didMldsaKey`; o schema atual utiliza `didPublicKey` + `didDocument`.)*
+- **Tabela `DidPairingChallenge` (`did_pairing_challenges`) e enum `DidPairingStatus`:**
+  - Estados: `PENDING`, `COMPLETED`, `EXPIRED`, `CANCELLED`.
+  - Campos: `id`, `userId` (FK com `onDelete: Cascade`), `cpf`, `email`, `pairingId` (`@unique`), `nonce`, `status`, `expiresAt`, `usedAt`, `createdAt`.
+  - Índices em `[userId, status]` e `[expiresAt]`.
 
-1. Usuário entra na web com Google e completa CPF.
-2. Usuário entra no app com a mesma conta Google.
-3. Plataforma cria um desafio de curta duração para aquele usuário.
-4. App gera DID e par de chaves.
-5. App assina o desafio incluindo DID e chaves públicas.
-6. Plataforma valida a assinatura e associa DID/chaves ao `users.id`.
-7. A partir daí, o app pode assinar credenciais apenas para aquela conta pareada.
+### Endpoints REST Implementados
+1. **`POST /api/v1/did-pairings`** (`src/app/api/v1/did-pairings/route.ts`):
+   - Exige sessão Auth.js (`session.user.id`), CPF cadastrado (`403` se ausente) e conta ainda sem `did` ou `didDocument` (`409` se já pareada).
+   - Cancela desafios `PENDING` anteriores do usuário em transação (`DidPairingStatus.CANCELLED`).
+   - Gera `pairingId` (`randomBytes(16).toString("hex")`, 128 bits), `nonce` (`randomBytes(32).toString("base64url")`, 256 bits) e expiração de **10 minutos**.
+   - Retorna HTTP `201`:
+     ```json
+     {
+       "id": "challenge_cuid",
+       "pairingId": "hex-32-chars",
+       "nonce": "base64url-32-bytes",
+       "expiresAt": "2026-07-22T12:05:00.000Z"
+     }
+     ```
+2. **`POST /api/v1/did-pairings/[pairingId]/complete`** (`src/app/api/v1/did-pairings/[pairingId]/complete/route.ts`):
+   - Aceita sessão Auth.js (`session.user.id === challenge.userId`) **ou**, quando chamado diretamente pelo app móvel sem cookie de sessão, correspondência de `email` ou `userId` no payload JSON com o dono do desafio (`401` se ausente; `403` em caso de divergência).
+   - Valida status (`409` se não for `PENDING`), expiração (`410` marcando `EXPIRED`), `pairingId` da URL vs. body e `nonce` (quando enviado no body).
+   - Verifica `didDocument` via `verifyDidDocument(didDocument)` (`src/lib/ssi-pq.ts`) e, se `proof?.proofValue` for informado, valida a assinatura ML-DSA-65 via `verifyPairingChallengeProof` sobre o JSON canônico (`core.canonicalJson`) de `{ pairingId, nonce, expiresAt, did }` com contexto `"did-pairing-challenge"`.
+   - Atualiza `DidPairingChallenge` (`COMPLETED`, `usedAt`) e `User` (`did`, `didPublicKey`, `didMlkemKey`, `didDocument`, `didPairedAt`) em `prisma.$transaction`.
+   - Gera e devolve o `bearerToken` M2M (`generateSignerToken(targetDid)`) na resposta HTTP `200`:
+     ```json
+     {
+       "paired": true,
+       "did": "did:ssipq:...",
+       "status": "ACTIVE",
+       "pairedAt": "2026-07-22T12:02:14.000Z",
+       "bearerToken": "<hmac-sha256-hex>"
+     }
+     ```
 
-A associação principal deve continuar sendo com `users.id`. CPF e email podem ser gravados no desafio como evidência/auditoria do contexto do pareamento, mas não devem substituir a chave interna.
+### Interface `/settings` e Segurança M2M
+- **Tela `/settings` (`src/app/settings/DidPairingComponent.tsx` e `DidDocumentTab.tsx`):**
+  - Substituiu o formulário manual por fluxo com botão de início de pareamento, geração de **QR Code** contendo `{ pairingId, nonce, expiresAt, userId, email, endpoint }`, botões para copiar payload/URL, polling automático a cada 3 segundos (`router.refresh()`) e exibição somente leitura de DID, `Issuer Identifier`, chave ML-DSA, chave ML-KEM, `didPairedAt`, `bearerToken` e publicação do `didDocument` no IPFS.
+- **Ciclo de Credenciais e API Mobile (`/api/signer/*`):**
+  - `VCStatus` separa `OFFERED` (aguardando aceite do titular) $\rightarrow$ `PENDING` (aceita pelo titular, aguardando assinatura do emissor) $\rightarrow$ `ACTIVE` / `REJECTED` / `REVOKED`.
+  - Os endpoints `/api/signer/requests/offered*`, `/api/signer/requests/pending`, `/api/signer/recipient-key/[did]` e `/api/signer/credentials/available` validam simultaneamente token Bearer HMAC (`validateSignerToken` com `crypto.timingSafeEqual` e rotação via `SIGNER_SECRETS` em `src/lib/signer-auth.ts`) e Prova de Posse (`x-signer-auth-credential` assinada com `ML-DSA-65` e janela temporal de 2 minutos), filtrando consultas por `holder: { did }` ou `issuer: { did }`.
+- **Canonicalização e Testes:**
+  - Canonicalização JSON implementada em `src/lib/ssi-pq.ts` via `core.canonicalJson` (`lib/ssi_pq_core.node`) com timestamps ISO 8601 UTC (`.toISOString()`).
+  - Testes automatizados em `lib/did-pairing-flow.test.js` e `lib/complete-pairing-forged.js`.
 
-## Modelo de dados sugerido
+---
 
-Adicionar uma tabela para desafios de pareamento:
+## 2. Gaps Encontrados e Recomendações de Endurecimento (Hardening)
 
-```prisma
-model DidPairingChallenge {
-  id        String   @id @default(cuid())
-  userId    String
-  cpf       String
-  email     String
-  pairingId String   @unique
-  nonce     String
-  status    String   @default("PENDING")
-  expiresAt DateTime
-  usedAt    DateTime?
-  createdAt DateTime @default(now())
+A auditoria do código atual identificou pontos que ainda precisam ser corrigidos ou endurecidos antes de ambiente de produção:
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+### 1. Tornar `proof.proofValue` e `verifyDidDocument` estritamente obrigatórios no `/complete`
+- **Situação no código (`src/app/api/v1/did-pairings/[pairingId]/complete/route.ts`):**
+  - A validação da assinatura do desafio (`verifyPairingChallengeProof`) só é executada dentro de `if (proof?.proofValue && extractedMldsaPubKey)` (linha 289). Se o cliente omitir `proof` (como ocorre atualmente no simulador `lib/complete-pairing.js`), o pareamento é aceito sem provar posse da chave privada sobre o `nonce`.
+  - A chamada `verifyDidDocument(didDocument)` (linhas 274-286) captura exceções no `catch` apenas com `console.warn`, permitindo seguir caso a função lance erro em vez de retornar `false`.
+  - A validação de `nonce` (linha 164) só ocorre `if (nonce && nonce !== challenge.nonce)`, permitindo omitir `nonce` no body.
+- **Recomendação:** Exigir obrigatoriamente `nonce`, `didDocument` válido (falhando com `400` se `verifyDidDocument` lançar exceção ou retornar `false`) e `proof.proofValue` válido no desafio antes de concluir o pareamento, atualizando também `lib/complete-pairing.js` para sempre assinar `{ pairingId, nonce, expiresAt, did }`.
 
-  @@index([userId, status])
-  @@index([expiresAt])
-  @@map("did_pairing_challenges")
-}
-```
+### 2. Autenticação forte do App Mobile no `/complete` e Proteção contra Replay/Concorrência
+- **Situação no código:**
+  - Quando não há sessão web Auth.js no `/complete`, o endpoint confia apenas na correspondência de `email` ou `userId` enviados no próprio JSON (sem validar token OAuth/OIDC do Google do aplicativo móvel). Qualquer cliente que obtenha o payload do QR Code ou conheça `pairingId` + `email` poderia tentar completar o pareamento antes do app legítimo.
+  - Dentro de `prisma.$transaction`, a atualização de `DidPairingChallenge` usa `where: { id: challenge.id }` sem travar `status: PENDING` na cláusula `where` (ou usar `updateMany` checando `count === 1`), abrindo uma pequena janela de condição de corrida para requisições simultâneas.
+- **Recomendação:**
+  - Validar um `id_token` Google OIDC (ou token de sessão emitido para o app) no `/complete` quando não houver cookie Auth.js, confirmando a identidade autenticada no celular.
+  - Alterar a atualização do desafio na transação para `updateMany({ where: { id: challenge.id, status: "PENDING" }, data: { status: "COMPLETED", usedAt } })` e abortar com `409` se `count !== 1` (e fazer o mesmo na atualização de `User` garantindo `did: null`).
+  - Em caso de falha criptográfica (`proof` inválido), avaliar incrementar contador de tentativas ou cancelar o desafio após $N$ falhas para impedir força bruta.
 
-Precauções:
+### 3. Restringir ou Descontinuar Endpoints Legados sem Desafio
+- **Situação no código:**
+  - `POST /api/dids` (`src/app/api/dids/route.ts`) e a Server Action `registerDid` (`src/app/actions/did-actions.ts`) continuam ativos e aceitam `did` + `publicKey`/`didDocument` diretamente via sessão web, sem desafio criptográfico nem preenchimento de `didMlkemKey` ou `didPairedAt`.
+- **Recomendação:** Remover ou desabilitar `POST /api/dids` e `registerDid` em produção (ou restringi-los apenas a ambiente de desenvolvimento), centralizando todo vínculo de DID em `/api/v1/did-pairings`.
 
-- Use `userId` como vínculo real com a conta.
-- Mantenha `cpf` e `email` como snapshot do momento do pareamento, úteis para auditoria.
-- Modele `status` como enum Prisma se possível: `PENDING`, `COMPLETED`, `EXPIRED`, `CANCELLED`.
-- `pairingId` deve ser imprevisível e único. Prefira UUID v4 ou bytes aleatórios codificados em base64url/hex.
-- `nonce` deve ter pelo menos 256 bits de entropia. Exemplo: 32 bytes aleatórios em base64url.
-- `expiresAt` deve ser curto, como 10 minutos.
+### 4. Endurecer Rotas M2M que Ainda Usam Apenas Bearer HMAC
+- **Situação no código:**
+  - Enquanto `requests/*`, `recipient-key/*` e `credentials/available` exigem `Authorization: Bearer` + `x-signer-auth-credential` (PoP ML-DSA-65), as rotas `POST /api/signer/callback` e `GET /api/signer/download-pdf/[id]` ainda validam apenas o cabeçalho `Authorization: Bearer <HMAC>`.
+  - Em `GET /api/signer/recipient-key/[did]`, a PoP valida `credential.issued_at` (-60s a +120s), mas ainda não exige explicitamente um `subject.action` específico (`recipient_key_auth`).
+  - `POST /api/dids/search/challenge` também aceita apenas `Bearer` sem assinatura PoP para emitir o desafio.
+- **Recomendação:** Exigir `x-signer-auth-credential` (PoP ML-DSA-65 com `action` dedicada e janela temporal estrita) também em `/api/signer/callback`, `/api/signer/download-pdf/[id]` e na validação de `action` em `/api/signer/recipient-key/[did]`.
 
-Também será necessário evoluir `User`. O plano fala em ML-DSA e ML-KEM; hoje o projeto tem apenas `didPublicKey`. Evite misturar chaves diferentes no mesmo campo sem formato claro.
-
-Sugestão:
-
-```prisma
-model User {
-  // campos atuais...
-  did             String? @unique
-  didPublicKey    String?
-  didMldsaKey     String?
-  didMlkemKey     String?
-  didPairedAt     DateTime?
-}
-```
-
-Outra opção melhor para longo prazo é criar uma tabela separada `DidKey` ou `DidPairing`, porque isso facilita rotação de chaves, múltiplos dispositivos e revogação.
-
-## Endpoints sugeridos
-
-### `POST /api/v1/did-pairings`
-
-Cria o desafio para o usuário logado.
-
-Requisitos:
-
-- Exigir sessão Auth.js válida.
-- Exigir `session.user.id`.
-- Exigir CPF já cadastrado.
-- Se o usuário já tem DID pareada, retornar `409 Conflict` ou exigir fluxo explícito de rotação.
-- Cancelar ou expirar desafios antigos pendentes antes de criar um novo.
-- Retornar apenas os campos que o app precisa assinar.
-
-Resposta exemplo:
-
-```json
-{
-  "id": "challenge_cuid",
-  "pairingId": "uuid-ou-token-aleatorio",
-  "nonce": "base64url-32-bytes",
-  "expiresAt": "2026-07-22T12:05:00.000Z"
-}
-```
-
-### `POST /api/v1/did-pairings/:pairingId/complete`
-
-Recebe o payload assinado pelo app e conclui o pareamento.
-
-O payload assinado deve conter, no mínimo:
-
-```json
-{
-  "id": "challenge_cuid",
-  "pairingId": "uuid-ou-token-aleatorio",
-  "nonce": "base64url-32-bytes",
-  "expiresAt": "2026-07-22T12:05:00.000Z",
-  "did": "did:ssipq:...",
-  "mlDsaPublicKey": "...",
-  "mlKemPublicKey": "...",
-  "proof": {
-    "type": "ML-DSA",
-    "created": "2026-07-22T12:02:14.000Z",
-    "verificationMethod": "did:ssipq:...#key-1",
-    "proofValue": "..."
-  }
-}
-```
-
-Validações obrigatórias:
-
-- O desafio existe.
-- O status é `PENDING`.
-- O desafio ainda não expirou.
-- O usuário autenticado é o dono do desafio, via `userId`.
-- O `nonce` recebido é igual ao armazenado.
-- O `pairingId` do payload é igual ao `pairingId` da URL.
-- Os quatro primeiros campos do desafio não foram alterados.
-- A assinatura ML-DSA é válida usando a chave pública enviada.
-- A DID do payload corresponde ao material de chave esperado pela biblioteca.
-- A DID ainda não está vinculada a outra conta.
-- A conta ainda não possui DID, salvo fluxo explícito de rotação.
-
-Na conclusão, use transação:
-
-1. Releia o desafio com bloqueio lógico pelo status.
-2. Atualize o desafio para `COMPLETED` e grave `usedAt`.
-3. Atualize `users.did`, `users.didMldsaKey`, `users.didMlkemKey` e `users.didPairedAt`.
-
-Se houver erro de validação, marque o desafio como `CANCELLED` quando fizer sentido. Se estiver expirado, marque como `EXPIRED`.
-
-## Canonicalização do JSON
-
-Este ponto é crítico. A plataforma e o app precisam assinar/verificar exatamente os mesmos bytes.
-
-Precauções:
-
-- Defina uma forma canônica de serialização JSON antes de implementar.
-- Não dependa de `JSON.stringify` comum se a biblioteca do app ordenar campos de outro jeito.
-- Use a mesma função de canonicalização usada para assinar schemas/credenciais, se ela já existir na biblioteca criptográfica.
-- Documente se os campos usam `DID`/`ML-DSA`/`ML-KEM` ou nomes JSON convencionais como `did`, `mlDsaPublicKey`, `mlKemPublicKey`.
-- Padronize datas em ISO 8601 UTC com milissegundos ou sem milissegundos, mas sempre do mesmo modo.
-
-## Segurança e abuso
-
-- O desafio deve ser de uso único.
-- O desafio deve expirar rapidamente.
-- Gere `pairingId` e `nonce` com `crypto.randomBytes` ou API equivalente segura.
-- Adicione rate limit por usuário, IP e conta Google.
-- Não registre chaves privadas, payloads sensíveis ou `proofValue` completo em logs.
-- Use comparação constante para segredos compartilhados, especialmente em `SIGNER_SECRET`.
-- Evite mensagens de erro que revelem se uma DID pertence a outra conta.
-- Não permita reaproveitar um desafio concluído ou cancelado.
-- Em caso de concorrência, garanta que duas chamadas simultâneas não consigam parear duas DIDs.
-- Registre trilha de auditoria mínima: `userId`, `pairingId`, status, timestamps e motivo genérico de falha.
-
-## Ajustes no fluxo de assinatura de credenciais
-
-Depois do pareamento, o app assinador não deve enxergar todas as credenciais pendentes globalmente.
-
-Hoje `GET /api/signer/requests/pending` retorna todas as VCs `PENDING` para qualquer app com `SIGNER_SECRET`. Para uma integração pareada, prefira:
-
-- autenticação por usuário/dispositivo pareado, não apenas segredo global;
-- retorno apenas das solicitações onde `issuerId = userId` da conta pareada;
-- validação de que o `issuer` do payload é a DID pareada daquele usuário;
-- rejeição do callback se a assinatura não verificar contra a chave pública pareada;
-- separação clara entre `PENDING_SIGNATURE` e `PENDING_ACCEPTANCE`, porque hoje `VCStatus.PENDING` mistura os dois momentos.
-
-Uma melhoria importante seria criar `SigningRequest` como tabela própria, em vez de usar `VerifiableCredential` como pedido de assinatura. Isso evita salvar uma VC sem assinatura como se já fosse uma credencial.
-
-## Impacto na tela `/settings`
-
-Trocar o formulário manual de DID por um fluxo de pareamento:
-
-- Mostrar estado: sem DID, aguardando app, pareado, expirado ou erro.
-- Botão "Iniciar pareamento" cria o desafio.
-- Exibir QR Code ou código curto contendo `pairingId`/URL, se o app precisar iniciar pelo telefone.
-- Atualizar a tela por polling curto ou server refresh enquanto o app conclui.
-- Depois de pareado, exibir DID e chaves públicas somente leitura.
-- Não permitir edição manual da DID sem fluxo de rotação/revogação.
-
-## Compatibilidade com o plano do PDF
-
-O plano fala em gravar DID associada a CPF e email. Nesta base, faça essa associação por meio de `users.id`, mantendo CPF e email como atributos únicos e snapshots de auditoria.
-
-Motivo:
-
-- `users.id` é imutável e interno.
-- Email pode mudar no provedor ou na conta.
-- CPF é dado pessoal sensível e não deve ser usado como chave técnica de integração.
-- `email + cpf` não é chave primária no schema atual.
-
-## Checklist antes de implementar
-
-- Confirmar o formato exato exportado pela biblioteca criptográfica para chave pública completa.
-- Confirmar se a assinatura ML-DSA será feita sobre JSON canônico ou bytes pré-montados.
-- Definir se o app chama os endpoints com sessão Google própria, token do backend, ou fluxo OAuth/OIDC específico.
-- Definir se a plataforma web também terá DID própria para validar a chave de cifragem ML-KEM.
-- Adicionar migração Prisma e testes de transição de status.
-- Testar desafio expirado, desafio reutilizado, DID duplicada, nonce alterado, payload alterado e assinatura inválida.
-- Revisar os endpoints `/api/dids` e action `registerDid`; idealmente eles devem ser substituídos pelo fluxo de pareamento ou ficar restritos a ambiente de desenvolvimento.
-
-## Ordem de implementação sugerida
-
-1. Criar enum/modelo `DidPairingChallenge` e campos de chave no usuário.
-2. Implementar geração segura de desafio.
-3. Implementar endpoint de conclusão com validações sem ainda salvar DID.
-4. Integrar verificação real da assinatura ML-DSA.
-5. Salvar DID/chaves em transação.
-6. Atualizar `/settings` para iniciar e acompanhar o pareamento.
-7. Restringir os endpoints `/api/signer/*` para operar por usuário pareado.
-8. Adicionar testes automatizados para os casos de ataque e expiração.
-
-## Resposta esperada para o app
-
-Ao concluir com sucesso:
-
-```json
-{
-  "paired": true,
-  "did": "did:ssipq:71c7d5ae...",
-  "status": "ACTIVE",
-  "pairedAt": "2026-07-22T12:02:14.000Z"
-}
-```
-
-O app deve mudar seu estado local para autorizado apenas após receber essa resposta e deve guardar a associação local entre conta Google, DID e chaves geradas.
+### 5. Rate Limiting, Auditoria e Evolução de Chaves
+- **Rate limit e logs:** Adicionar rate limiting por `userId` e IP em `/api/v1/did-pairings` e `/complete`, evitando expor em mensagens de erro se uma DID pertence a outra conta (atualmente ambos retornam `409`: `"This DID is already registered to another account"`).
+- **Rotação e múltiplos dispositivos (longo prazo):** Como `User` possui apenas uma coluna `did` (`@unique`), um usuário fica limitado a um único dispositivo pareado por vez e sem fluxo de rotação na UI. Para suportar rotação de chaves, revogação de dispositivo perdido e múltiplas carteiras por usuário, recomenda-se futuramente extrair o vínculo para uma tabela `UserDeviceDid` / `DidKey` com ciclo de vida próprio (`ACTIVE`, `REVOKED`).
+- **Desacoplamento opcional de pedidos de assinatura:** Avaliar a separação futura de uma tabela `SigningRequest` caso se deseje evitar armazenar registros de `VerifiableCredential` provisórios no status `OFFERED` / `PENDING` antes da assinatura definitiva.

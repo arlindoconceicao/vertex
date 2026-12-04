@@ -1,43 +1,50 @@
 # Credential Verification Flow (`/verify`)
 
-The Verification page (Verifier) is the public entry point of the system, where external entities can audit the authenticity and validity of post-quantum credentials issued by the platform. This screen is accessible without the need for authentication (login) and focuses 100% on security, privacy, and abuse control.
+The Verification page (`src/app/verify/page.tsx` and `VerifyClientView.tsx`) is the public entry point of the platform, allowing external entities to audit the authenticity, integrity, and revocation status of post-quantum credentials issued by the system. The route is accessible without authentication (login), includes a public language selector (`PublicLanguageSelector`), and processes uploads strictly in RAM memory.
 
-## 1. Verification Modes
+---
 
-The page supports two distinct auditing methods, ensuring versatility depending on who holds the PDF file.
+## 1. Verification Modes (`VerifierForm.tsx` & `POST /api/verifier/verify`)
 
-### A. PDF Upload (Decrypted)
-In this tab, the verifier uploads the (plaintext) PDF file that was presented by the Recipient (Holder). 
-- The file is sent via `multipart/form-data`.
-- **Extreme Privacy (In-Memory Processing):** The Node.js server receives the file directly into a RAM Buffer. The file is **never** saved on the server's disk.
-- **SSI-PQ Integration:** The Buffer is passed to the native C++ library (`core.extractCredentialManifestFromPdf`), which locates the binary marker `%SSI-PQ-MANIFEST-V1` (inserted by the `core.walletEmbedSignedCredentialInPdf` function) and extracts the embedded JSON.
-- **Validation:** The platform extracts the `issuer_did`, fetches the issuer's public key from the database, and invokes `core.verifySignedCredentialPdf` to check the Post-Quantum mathematical signatures.
-- After processing (and returning success or failure to the web interface), the Node Garbage Collector purges the memory, keeping 0 traces.
+The interface provides two tabs with distinct auditing methods:
+
+### A. PDF Upload (Decrypted / Unencrypted)
+In this tab, the verifier selects the plaintext PDF file presented by the Holder (`accept="application/pdf"`).
+- **Submission and In-Memory Processing:** The file is submitted via `multipart/form-data` (`file` field). The server reads bytes via `file.arrayBuffer()` directly into a Node.js RAM `Buffer`, without writing the file to disk or persisting PII in the database.
+- **Manifest Extraction and Revocation Check:**
+  - Computes the `SHA-256` hash of the buffer (`calculatedPdfHash`).
+  - Invokes `core.extractCredentialManifestFromPdf(buffer)` (`lib/ssi_pq_core.node`), which locates the `%SSI-PQ-MANIFEST-V1` marker embedded by the issuer (`walletEmbedSignedCredentialInPdf` / `embedSignedCredentialInPdf`) and extracts `issuer_did` and `request_id`/`id`.
+  - Queries PostgreSQL (`pdfHash` or `id = requestId`): if `status === "REVOKED"`, returns `HTTP 200` with `{ valid: false, errors: ["REVOKED_CREDENTIAL"], revokedAt }`.
+- **Post-Quantum Cryptographic Validation (SSI-PQ):**
+  - Fetches the issuer's `didDocument` by `issuer_did` (returning `ISSUER_NOT_REGISTERED` if missing).
+  - Invokes `core.verifySignedCredentialPdf(buffer, issuer.didDocument)`, which validates the manifest, issuer DID, **ML-DSA-65** credential signature, attribute Merkle proofs, credential hash, base PDF hash, PDF-to-credential binding signature, and requires the manifest to be the final PDF revision. On failure, returns `INVALID_SIGNATURE`.
 
 ### B. PDF Hash (Proof of Existence)
-For cases where the verifier does not have the complete PDF or the recipient does not want to share the entire document, verification can occur solely by the **Hash (SHA-256)** generated from the bytes of the original PDF.
-- The auditor pastes the credential hash on the screen.
-- The `/api/verifier/verify` API searches for this hash in the `pdfHash` column of the Credentials table.
-- If it exists, the credential is considered authentic (Proof of Existence), as the platform only stores hashes of validated and issued credentials.
-- The platform returns the stored *metadata* information.
+For scenarios where the verifier wishes to validate solely by the document fingerprint without transmitting the full PDF file:
+- The auditor inputs the **SHA-256** hash (64 hex characters) of the original plaintext PDF, sent as JSON (`{ pdfHash }`) to `POST /api/verifier/verify`.
+- The API queries the `pdfHash` column in the `verifiable_credentials` table:
+  - If no record is found, returns `{ valid: false, errors: ["NO_CREDENTIAL_FOUND"] }`.
+  - If the record has `status === "REVOKED"`, returns `{ valid: false, errors: ["REVOKED_CREDENTIAL"], revokedAt }`.
+  - Otherwise, returns `{ valid: true, errors: [], metadata, schemaStructure }`, using `credential.metadata` (or `vcPayload` as fallback).
 
 ---
 
-## 2. Anti-Abuse Protection (CAPTCHA)
+## 2. Frontend Anti-Abuse Protection (Math CAPTCHA)
 
-Being a public route and performing complex cryptographic calculations (ML-DSA), the endpoint is a potential target for Brute Force and Denial of Service (DDoS) attacks. 
+To deter sequential automated submissions on the public verification UI:
 
-To prevent this, we implemented a **local Math CAPTCHA** (`MathCaptcha.tsx`).
-- The user must solve a simple math equation in the interface (e.g., `7 + 4 = ?`).
-- The `Verify credential signature` button is blocked until resolution.
-- **Auto-reset:** Whenever a validation finishes (with success or error), the form undergoes a `reset`. The CAPTCHA draws a new equation and the button is disabled again. This makes batch validations using the same CAPTCHA proof impossible.
+- The `src/components/verifier/MathCaptcha.tsx` component generates a client-side random addition of two integers from **1 to 10** (e.g., `7 + 4 = ?`).
+- The **"Verify credential signature"** button remains disabled until the challenge is solved (`!isCaptchaSolved`) and a file or hash is provided.
+- **Auto-reset after each query:** Upon completing `handleVerify()` (on success or error), the CAPTCHA state resets (`isCaptchaSolved = false` and increments `captchaResetTrigger`), drawing a new equation while keeping the verification result visible until the user clicks **Cancel** or switches tabs. *(Note: Math CAPTCHA validation is enforced on the frontend; direct API calls to `POST /api/verifier/verify` do not require a CAPTCHA token).*
 
 ---
 
-## 3. Data Return and Display (Schema Structure)
+## 3. Data Return and UI Display
 
-To preserve the privacy of who holds the credential, the platform was adjusted to remove sensitive information (PII) from the extracted metadata. 
-The API return displays two large blocks of information on the screen:
+When verification returns `valid: true`, `VerifierForm.tsx` renders the following audit blocks:
 
-1. **Proof of Existence Metadata:** Presents the clean `credential` JSON (excluding the detailed `attribute_hashes`), and adding the `revealed_attributes` key (which contains the path and value of the characteristics released in the signature).
-2. **Schema Structure:** Displays the original data schema (`schema_id`) that guided the creation of the credential (e.g., Mandatory fields of the "Graduation Certificate"). This way, the auditor can see not only what was proven, but what the total possible scope of that credential is, guaranteeing the context of the verification.
+1. **Expiration Date (when present):** If `metadata.expirationDate` or `metadata.expires_at` exists, displays a dedicated card with the date formatted in UTC according to the active locale (`pt-BR`, `es-ES`, or `en-US`).
+2. **Proof of Existence (Metadata):**
+   - In **PDF Upload** mode, displays the cleaned `signed_credential.credential` JSON — stripping `subject.attribute_hashes` (internal low-level hashes) and attaching `revealed_attributes` (`path` and `value` of selective disclosures contained in the manifest).
+   - In **PDF Hash** mode, displays the non-sensitive metadata stored in the database (`issuerDid`, `recipientDid`, `timestamp`, `schemaId`, `pdfHash`, `expirationDate`).
+3. **Schema Structure (`schemaStructure`):** When `schema_id` / `schemaId` matches a record in `credential_schemas`, the API includes its `jsonSchema` so the verifier can inspect all fields originally defined by the issuing schema.

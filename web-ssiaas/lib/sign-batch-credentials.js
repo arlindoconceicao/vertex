@@ -28,7 +28,7 @@
  *      à plataforma web, movendo o status das credenciais para ACTIVE.
  *
  * USO CLI:
- *   lib/sign-batch-credentials.js [batchId] [--upload] [--wallet <caminho>]
+ *   lib/sign-batch-credentials.js [batchId|requestId] [--upload] [--wallet <caminho>]
  *
  * EXEMPLOS:
  *   lib/sign-batch-credentials.js --upload --wallet lib/issuer_wallet.db
@@ -76,8 +76,8 @@ async function main() {
     }
   }
 
-  // Identifica se um batchId específico foi informado para assinatura
-  const targetBatchId = args.find((a, idx) => {
+  // Identifica se um batchId ou requestId específico foi informado para assinatura
+  const targetId = args.find((a, idx) => {
     if (a.startsWith("-")) return false;
     if (walletArgIdx !== -1 && (idx === walletArgIdx || idx === walletArgIdx + 1)) return false;
     if (keysArgIdx !== -1 && (idx === keysArgIdx || idx === keysArgIdx + 1)) return false;
@@ -170,33 +170,49 @@ async function main() {
     console.error("\n❌ [ERRO DE CONEXÃO AO BUSCAR PENDÊNCIAS]:", err.message);
     process.exit(1);
   }
-  const batchRequests = pendingRequests.filter(r => r.batchId); // Filtra apenas as credenciais vinculadas a um lote
-
   // Tratamento de estado vazio (Empty State)
-  if (batchRequests.length === 0) {
-    console.log("ℹ️  Nenhum lote pendente de assinatura encontrado na plataforma.");
-    process.exit(0); // GUIA MOBILE: Renderizar estado vazio na tela ("Nenhum lote aguardando assinatura")
+  if (pendingRequests.length === 0) {
+    console.log("ℹ️  Nenhuma credencial pendente de assinatura encontrada na plataforma.");
+    process.exit(0); // GUIA MOBILE: Renderizar estado vazio na tela ("Nenhuma credencial aguardando assinatura")
   }
 
-  // 5. Agrupamento das Credenciais Pendentes por 'batchId'
-  // GUIA MOBILE: Permite listar na interface cada Lote como um Card com o número de credenciais prontas para assinar
+  // 5. Agrupamento das Credenciais Pendentes por 'batchId' (ou grupo individual quando batchId for nulo)
+  // GUIA MOBILE: Permite listar na interface cada Lote como um Card e também credenciais avulsas/individuais
+  const INDIVIDUAL_GROUP_KEY = "__individual__";
   const batches = {};
-  batchRequests.forEach(req => {
-    if (!batches[req.batchId]) batches[req.batchId] = [];
-    batches[req.batchId].push(req); // Agrupa as credenciais sob o mesmo identificador de lote
+  pendingRequests.forEach(req => {
+    const groupKey = req.batchId || INDIVIDUAL_GROUP_KEY;
+    if (!batches[groupKey]) batches[groupKey] = [];
+    batches[groupKey].push(req); // Agrupa credenciais do mesmo lote ou credenciais individuais
   });
 
-  // Seleciona o lote específico solicitado ou o primeiro lote disponível da lista
-  const batchToSign = targetBatchId || Object.keys(batches)[0];
-  const reqsToSign = batches[batchToSign]; // Array com todas as credenciais do lote selecionado
+  // Seleciona um lote/credencial específico solicitado ou o primeiro grupo disponível da lista
+  let selectedKey = targetId || Object.keys(batches)[0];
+  let reqsToSign = batches[selectedKey];
 
-  if (!reqsToSign) {
-    console.error(`❌ Lote ${batchToSign} não encontrado ou sem credenciais pendentes.`);
+  if (!reqsToSign && targetId === "individual") {
+    selectedKey = INDIVIDUAL_GROUP_KEY;
+    reqsToSign = batches[INDIVIDUAL_GROUP_KEY];
+  } else if (!reqsToSign && targetId) {
+    const singleMatch = pendingRequests.find(req => req.requestId === targetId);
+    if (singleMatch) {
+      selectedKey = singleMatch.requestId;
+      reqsToSign = [singleMatch];
+    }
+  }
+
+  if (!reqsToSign || reqsToSign.length === 0) {
+    console.error(`❌ Lote ou credencial '${targetId}' não encontrado ou sem pendências.`);
     process.exit(1);
   }
 
+  const isIndividualSelection = selectedKey === INDIVIDUAL_GROUP_KEY || (reqsToSign.length === 1 && !reqsToSign[0].batchId);
   console.log(`\n=================================================`);
-  console.log(`✍️  ASSINANDO LOTE: ${batchToSign} (${reqsToSign.length} credenciais)`);
+  if (isIndividualSelection) {
+    console.log(`✍️  ASSINANDO CREDENCIAIS INDIVIDUAIS (${reqsToSign.length} credencial(is))`);
+  } else {
+    console.log(`✍️  ASSINANDO LOTE: ${selectedKey} (${reqsToSign.length} credenciais)`);
+  }
   console.log(`=================================================\n`);
 
   // Carrega ou inicializa a fila de armazenamento offline do dispositivo móvel
@@ -320,7 +336,7 @@ async function main() {
   fs.writeFileSync(offlineStoragePath, JSON.stringify(offlineStorage, null, 2));
 
   console.log(`\n=================================================`);
-  console.log(`🎉 ASSINATURA DO LOTE CONCLUÍDA NO DISPOSITIVO MÓVEL!`);
+  console.log(`🎉 ASSINATURA CONCLUÍDA NO DISPOSITIVO MÓVEL!`);
   console.log(`   Credenciais armazenadas em: ${offlineStoragePath}`);
   console.log(`=================================================`);
 

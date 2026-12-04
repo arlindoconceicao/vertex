@@ -78,15 +78,29 @@ async function runTest() {
       throw new Error(`Falha ao obter desafio: ${JSON.stringify(challengeData)}`);
     }
 
-    const nonceBuffer = Buffer.from(challengeData.nonce, "utf-8");
-
-    // Sign the challenge
-    const signature = core.mldsaSign(
-      "ML-DSA-65",
+    // Emitir Credencial Verificável PoP vinculada ao desafio (action + nonce)
+    const timestamp = new Date().toISOString();
+    const authPayload = {
+      action: "did_search_auth",
+      nonce: challengeData.nonce,
+      timestamp,
+    };
+    const authSchema = core.createSchemaFromAttributes(authPayload, {
+      version: "1",
+      createdAt: timestamp,
+    });
+    const authCredential = core.issueCredentialFromSchema(
+      authSchema,
+      authPayload,
+      requesterDidData.didDocument,
       requesterDidData.privateKeys.mldsaPrivateKey,
-      nonceBuffer,
-      "did-search-challenge"
+      {
+        credentialId: `did-search-auth-${Date.now()}`,
+        issuedAt: timestamp,
+        visiblePaths: ["action", "nonce", "timestamp"],
+      }
     );
+    const authCredentialBase64 = Buffer.from(JSON.stringify(authCredential)).toString("base64");
 
     // Request Target User DID by email
     console.log("[4] Buscando o DID Document via endpoint da plataforma...");
@@ -96,7 +110,7 @@ async function runTest() {
         "Authorization": `Bearer ${m2mToken}`,
         "x-requester-id": requesterUser.id,
         "x-challenge-id": challengeData.id,
-        "x-challenge-signature": signature,
+        "x-signer-auth-credential": authCredentialBase64,
       },
     });
 

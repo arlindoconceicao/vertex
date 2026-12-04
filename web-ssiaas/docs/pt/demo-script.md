@@ -1,37 +1,32 @@
-# VeriFile — Demo Script & Validation Guide
+# VeriFile — Roteiro de Demonstração e Guia de Validação
 
-> **Purpose:** End-to-end system validation.
-> **Platform:** VeriFile (Next.js + Prisma + PostgreSQL)
-> **Research:** FAPESP-funded
+> **Finalidade:** Demonstração ao vivo e homologação ponta a ponta do sistema.  
+> **Plataforma:** VeriFile (Next.js 16 + Prisma + PostgreSQL + `ssi_pq_core.node`)  
+> **Pesquisa:** Financiada pela FAPESP
 
 ---
 
-## 1. Environment Checklist
+## 1. Checklist do Ambiente
 
-Complete every item below **before** opening the browser.
+Complete todos os itens abaixo **antes** de abrir o navegador.
 
-### Infrastructure
+### Infraestrutura
 
-| # | Item | Command / Action | Expected Result |
+| # | Item | Comando / Ação | Resultado Esperado |
 |---|---|---|---|
-| 1 | Docker Desktop running | Open Docker Desktop, wait for stable icon | Whale icon in system tray |
-| 2 | PostgreSQL container up | `docker start vertex_postgres` | No error output |
-| 3 | Container health check | `docker ps` | `vertex_postgres` with status `Up` |
-| 4 | Dependencies installed | `npm install` | No errors |
-| 5 | Prisma Client generated | `npx prisma generate` | `Generated Prisma Client` |
-| 6 | Migrations applied | `npx prisma migrate deploy` | `All migrations applied` |
-| 7 | Dev server running | `npm run dev` | `Ready on http://localhost:3000` |
+| 1 | Docker Desktop em execução | Abrir Docker Desktop, aguardar ícone estável | Ícone da baleia na bandeja do sistema |
+| 2 | Contêiner PostgreSQL ativo | `docker start vertex_postgres` | Sem saída de erro |
+| 3 | Verificação de integridade | `docker ps` | `vertex_postgres` com status `Up` |
+| 4 | Dependências instaladas | `npm install` | Sem erros |
+| 5 | Prisma Client gerado | `npx prisma generate` | `Generated Prisma Client` |
+| 6 | Migrações aplicadas | `npx prisma migrate deploy` | `All migrations applied` |
+| 7 | Servidor de desenvolvimento ativo | `npm run dev` | `Ready on http://localhost:3000` |
 
-### Local Troubleshooting
+### Solução de Problemas Locais
 
-If `docker start vertex-postgres` appears in older notes or PR exports,
-use `docker start vertex_postgres` instead. The underscore name matches
-`docker-compose.yml`.
+Se `docker start vertex-postgres` aparecer em anotações antigas, use `docker start vertex_postgres` (com sublinhado), correspondente ao arquivo `docker-compose.yml`.
 
-If `npx prisma migrate deploy` fails with `P3009` in a local demo
-database, Prisma has found a previously failed migration in the Docker
-volume. If you do not need to preserve local demo data, reset the local
-database and reapply all migrations:
+Caso `npx prisma migrate deploy` apresente o erro `P3009` em uma base local de testes, resete o banco e reaplique as migrações (se não precisar preservar dados locais):
 
 ```bash
 docker start vertex_postgres
@@ -40,354 +35,274 @@ npx prisma generate
 npm run dev
 ```
 
-Keep the terminal running after `npm run dev`; pressing `Ctrl+C` stops
-the Next.js server.
+Mantenha o terminal aberto após executar `npm run dev`; pressionar `Ctrl+C` interrompe o servidor Next.js.
 
-### Users Setup (Two Actors Required)
+### Configuração de Usuários (Dois Atores Necessários)
 
-The SSI triangle requires at least two people. You will play both roles:
+O triângulo de confiança SSI exige ao menos duas partes com **DID pareado** (pois o Emissor precisa da chave pública `ML-KEM-768` do Titular para cifrar o PDF):
 
-| Actor | Role | How to Create |
+| Ator | Papel | Como Criar |
 |---|---|---|
-| **User A** (You) | Issuer | Log in with your primary Google account |
-| **User B** (Test Student) | Holder | Log in with a secondary Google account in an incognito window |
+| **Usuário A** (Você) | Emissor (*Issuer*) | Faça login com sua conta Google principal |
+| **Usuário B** (Estudante de Teste) | Titular (*Holder*) | Faça login com uma conta Google secundária em janela anônima |
 
-Both users must complete CPF registration before the demo begins.
+Ambos os usuários devem concluir o cadastro de CPF em `/complete-registration` antes de iniciar a demonstração.
 
-### Optional but Recommended
+### Opcional, mas Recomendado
 
-| Item | Why |
+| Item | Motivo |
 |---|---|
-| Prisma Studio open (`npx prisma studio`) | Watch database changes in real time during the demo |
-| Two browser windows side by side | Show Issuer and Holder perspectives simultaneously |
+| Prisma Studio aberto (`npx prisma studio`) | Acompanhar alterações no banco de dados em tempo real |
+| Duas janelas de navegador lado a lado | Exibir as perspectivas de Emissor e Titular simultaneamente |
 
 ---
 
-## 2. Demo Storyline (The SSI Narrative)
+## 2. Enredo da Demonstração (Narrativa SSI)
 
-The demo follows the real-world lifecycle of a verifiable credential,
-from identity registration to independent verification by a third party.
+A demonstração percorre o ciclo de vida real de uma credencial verificável pós-quântica, desde o pareamento de identidade até a verificação criptográfica independente por terceiros.
 
 ```
-Act 1: Identity          Act 2: Schema          Act 3: Issuance
-┌──────────────┐     ┌──────────────────┐     ┌──────────────────┐
-│ Register DID │ ──► │ Create Schema    │ ──► │ Issue Credential │
-│ (Settings)   │     │ (Schema Builder) │     │ (Credential Form)│
-└──────────────┘     │ Publish to IPFS  │     └────────┬─────────┘
-                     └──────────────────┘              │
-                                                       ▼
-Act 4: Acceptance        Act 5: Verification
-┌──────────────────┐     ┌──────────────────┐
-│ Holder Accepts   │ ──► │ Public Verifier  │
-│ (Holder's View)  │     │ (No login needed)│
-└──────────────────┘     └──────────────────┘
+Ato 1: Identidade              Ato 2: Esquema           Ato 3: Emissão
+┌──────────────────────┐     ┌──────────────────┐     ┌──────────────────────┐
+│ Parear DIDs (A e B)  │ ──► │ Criar Esquema    │ ──► │ Emitir Credencial    │
+│ (/settings + SQLite) │     │ Publicar no IPFS │     │ Padrão ou Lote CSV   │
+└──────────────────────┘     └──────────────────┘     └──────────┬───────────┘
+                                                                 │ (status: OFFERED)
+                                                                 ▼
+Ato 4: Consentimento & Assinatura Mobile                Ato 5: Download & Verificação
+┌──────────────────────────────────────────────┐      ┌──────────────────────┐
+│ Titular Aceita Oferta (OFFERED → PENDING)    │ ──►  │ App Decifra PDF      │
+│ Emissor Assina/Cifra PDF (PENDING → ACTIVE)  │      │ Verificador (/verify)│
+└──────────────────────────────────────────────┘      └──────────────────────┘
 ```
 
-### Act 1 — Post-Quantum Identity Registration & Mobile Pairing (Settings Page)
+### Ato 1 — Pareamento Pós-Quântico e Carteiras SQLCipher (`/settings`)
 
-**Context:** "Before anyone can issue credentials in the
-SSI model, they need a Decentralized Identifier — a Post-Quantum DID with ML-DSA-65 and ML-KEM-768 keys. This is the cryptographic identity that replaces centralized usernames."
+**Contexto:** *"Antes de emitir ou receber documentos cifrados, cada ator precisa de um DID pós-quântico com chaves ML-DSA-65 (assinatura) e ML-KEM-768 (cifragem) geradas na borda e protegidas em SQLite cifrado via SQLCipher (sem Android Keystore)."*
 
-1. Log in as **User A** (Issuer).
-2. Navigate to **Settings** (`http://localhost:3000/settings`).
-3. Show the profile section (User ID, Email, masked CPF).
-4. Click **Start App Pairing** → QR Code, Pairing Endpoint URL, Pairing ID, and Nonce appear.
-5. Click **Copy Full Payload (JSON)**.
-6. Open terminal and run the Mobile App simulation script:
-   ```bash
-   node lib/complete-pairing.js '<JSON_PAYLOAD_COPIADO>'
-   ```
-7. Point out: "The terminal script generates real ML-DSA-65 and ML-KEM-768 keypairs using `ssi_pq_core.node`, signs the challenge, posts to the platform, and automatically persists the encrypted wallet database to `lib/mobile_wallet.db` (with password saved in `lib/keys.txt`). Within 3 seconds, the browser auto-refreshes to show the Account Paired state."
-8. Click on the **Plataforma** (Platform) tab and show the PDF Retention settings slider. Explain: "As an Issuer, you have the right to dictate how long your encrypted PDF credentials will physically live on the server before they are forcefully removed by a cronjob, minimizing personal data footprint."
+1. **Pareamento do Usuário A (Emissor):**
+   - Faça login como **Usuário A** e acesse **Configurações** (`http://localhost:3000/settings`).
+   - Na aba **Perfil e identidade**, mostre os dados de perfil (ID do usuário, E-mail e CPF formatado).
+   - Clique em **"Iniciar emparelhamento do aplicativo"** → O QR Code, URL do endpoint, ID do emparelhamento e Nonce são exibidos.
+   - Clique em **"Copiar payload completo (JSON)"** e execute no terminal:
+     - **Para demonstração em Emissão Padrão (individual):**
+       ```bash
+       node lib/complete-pairing.js '<JSON_PAYLOAD_USUARIO_A>'
+       ```
+       *(Salva na carteira padrão `lib/mobile_wallet.db` com senha em `lib/keys.txt` — usada por `generate-pending-pdfs.js` e `upload-pdfs.js`.)*
+     - **Para demonstração em Emissão em Lote (CSV):**
+       ```bash
+       node lib/complete-pairing.js '<JSON_PAYLOAD_USUARIO_A>' --wallet lib/issuer_wallet.db
+       ```
+       *(Salva em `lib/issuer_wallet.db` e `lib/issuer_wallet.keys.txt`.)*
+   - Observe a tela atualizar em até 3 segundos para **"Conta pareada com o App Mobile Signer"**, exibindo o DID, as chaves `ML-DSA-65`/`ML-KEM-768` e o **Token M2M (HMAC)** no perfil.
+2. **Pareamento do Usuário B (Titular):**
+   - Na janela anônima (**Usuário B**), acesse `/settings` e repita o processo copiando o payload do Usuário B:
+     ```bash
+     node lib/complete-pairing.js '<JSON_PAYLOAD_USUARIO_B>' --wallet lib/holder_wallet.db
+     ```
+   - *(Isso garante que a plataforma possua a chave pública `ML-KEM-768` do titular para a etapa de cifragem do PDF.)*
+3. **Configurações de Retenção (`/settings` → aba Plataforma):**
+   - Volte ao Usuário A, acesse a aba **Plataforma** e apresente os **3 controles deslizantes de retenção (1 a 15 dias)**: **Retenção de PDFs**, **Retenção de Ofertas** e **Retenção de Rejeições** (e botão **Salvar** via `PATCH /api/settings/retention`).
 
 ---
 
-### Useful CLI Commands for DID Pairing Testing & Demos
+### Comandos Úteis de CLI para Pareamento e Suporte
 
-#### 1) Resetar a Chave Pública de uma Dada Pessoa
-Para limpar a DID e as chaves pós-quânticas de um usuário e reiniciar o pareamento:
+#### 1) Resetar o DID e Pareamento de um Usuário
 ```bash
-node lib/reset-did.js [email do usuário]
-```
-*Exemplo:* `node lib/reset-did.js teste@gmail.com`
-
-#### 2) Simular o Aplicativo Mobile Entregando o Payload Assinado (Válido)
-Para simular a resposta do aplicativo móvel enviando a DID e as chaves pós-quânticas assinadas, além de criar/atualizar a wallet SQLite cifrada (`lib/mobile_wallet.db`) e salvar a chave em `lib/keys.txt`:
-```bash
-node lib/complete-pairing.js 'PAYLOAD'
-```
-> **OBS:** O payload JSON deve ser copiado diretamente da plataforma na tela `/settings`. As chaves privadas ficam salvas no SQLite para suportar simulações posteriores do aplicativo.
-
-#### 3) Simular Ataque de Assinatura Adulterada / Forjada (Rejeição HTTP 400)
-Para simular um ataque alterando propositalmente os bytes da assinatura ML-DSA-65 e comprovar que a plataforma rejeita:
-```bash
-node lib/complete-pairing-forged.js 'PAYLOAD'
+node lib/reset-did.js <email_do_usuario>
+# Exemplo: node lib/reset-did.js teste@gmail.com
 ```
 
-#### 4) Executar a Suíte de Testes do Pareamento
-Para validar a integridade do fluxo de desafio e verificação criptográfica:
+#### 2) Simular Ataque de Assinatura Adulterada / Forjada (Rejeição HTTP 400)
+```bash
+node lib/complete-pairing-forged.js '<JSON_PAYLOAD>'
+```
+
+#### 3) Executar a Suíte de Testes do Pareamento
 ```bash
 node --test lib/did-pairing-flow.test.js
 ```
 
-#### 5) Gerar Documentação da Estrutura do Banco de Dados
-Para exportar a estrutura completa do PostgreSQL (tabelas, enums e descrições baseadas no Prisma) para um arquivo HTML fácil de visualizar e compartilhar, execute:
+#### 4) Gerar Documentação HTML da Estrutura do Banco de Dados
 ```bash
 node lib/generate-db-docs.js
+# Gera o arquivo: lib/database_structure.html
 ```
-> O arquivo será gerado em `lib/database_structure.html`.
 
 ---
 
-### Act 2 — Schema Creation (Schemas Module)
+### Ato 2 — Criação de Esquema (`/schemas/new`)
 
-**Context:** "Now that we have an identity, we can define what kind of
-credentials we want to issue. Schemas are like blank forms — they define
-the structure without containing any personal data."
+**Contexto:** *"Com os DIDs pareados, definimos a estrutura dos atributos sem armazenar dados pessoais."*
 
-1. Navigate to **Create Schema** (from the Issued Credentials tab).
-2. Fill in:
-   - Name: `Research Fellowship Certificate`
-   - Description: `Certifies participation in a FAPESP-funded research project`
-3. Add fields:
-   - `researcherName` (string, required)
-   - `projectTitle` (string, required)
-   - `institution` (string, required)
-   - `startYear` (number, required)
-   - `isActive` (boolean, optional)
-4. Show the **JSON Preview** at the bottom — "This is the machine-readable
-   structure that follows our data model."
-5. Click **Create Schema**.
-6. On the detail page, click **Publish to IPFS** → CID appears.
-7. Click **Make Public** → badge changes to "Public".
-8. Say: "Once published to IPFS, this schema is immutable and
-   independently verifiable. Making it public means any institution
-   can use this same template."
-
-### Act 3 — Credential Issuance (Credentials Module)
-
-**Context:** "With the schema published, we can now issue a real
-credential to a specific person — the Holder."
-
-1. Navigate to **Issue Credential** (from the Issued Credentials tab).
-2. Select the schema created in Act 2.
-3. Show how the form **dynamically renders** the fields defined in the
-   schema — "The UI adapts automatically to whatever structure the
-   schema defines."
-4. Fill in:
-   - Holder Email: User B's email
-   - researcherName: "Test Student"
-   - projectTitle: "Vertex SSIaaS Platform"
-   - institution: "UNIFESP"
-   - startYear: 2025
-   - isActive: true
-5. Set an expiration date (e.g., one year from now).
-6. Click **Issue Credential**.
-7. Navigate to the credential detail page.
-8. Point out: "Notice the status is PENDING and the payload shows the
-   complete W3C JSON-LD structure with the schema snapshot embedded.
-   The credential is unsigned — in production, the Mobile Signer App
-   would sign this before the Holder receives it."
-
-### Act 4 — Holder Acceptance (Switch to User B)
-
-**Context:** "Now let's switch to the student's perspective. They
-received a notification that a credential was issued to them."
-
-1. Switch to the **incognito window** (User B / Holder).
-2. Open **Dashboard** → "Received Credentials" tab shows the pending
-   credential.
-3. Click on the credential card → detail page opens.
-4. Point out: "The Holder can see who issued it, what schema was used,
-   and all the credential data. They have full sovereignty over whether
-   to accept or not."
-5. Click **Accept Credential** → status changes to ACTIVE.
-6. Say: "This is the 'consent' step of SSI — no credential is forced
-   upon you. You explicitly choose to add it to your digital wallet."
-
-### Act 5 — Public Verification (No Login Required)
-
-**Context:** "The final piece of the SSI triangle: verification. Anyone
-in the world can verify this credential without needing an account."
-
-1. Go back to **User A's credential detail page**.
-2. Copy the entire **W3C Payload** JSON from the bottom of the page.
-3. Open a **new browser tab** (or even a different browser entirely).
-4. Navigate to `/verify` — no login required.
-5. Paste the JSON payload.
-6. Click **Verify Credential** → green "Valid Credential" result.
-7. Say: "This verifier checked the W3C structure, confirmed the
-   cryptographic proof field exists, and validated the expiration date.
-   No account, no login, no trust relationship needed — that's the
-   power of decentralized verification."
-
-### Bonus: Show Revocation
-
-1. Switch back to **User A** (Issuer).
-2. Open the credential detail page.
-3. Click **Revoke Credential** → confirm.
-4. Status changes to REVOKED.
-5. Say: "Revocation is instant because the session lives in our
-   PostgreSQL database. In a JWT-based system, we'd have to wait for
-   the token to expire. Database sessions give us real-time control."
+1. Na aba **Credenciais emitidas** do Dashboard (ou via menu **Esquemas**), clique em **Criar esquema** (`/schemas/new`).
+2. Preencha:
+   - Nome: `Certificado de Bolsa de Pesquisa`
+   - Descrição: `Certifica a participação em projeto de pesquisa financiado pela FAPESP`
+3. Adicione os campos:
+   - `nomePesquisador` (`string`, obrigatório)
+   - `tituloProjeto` (`string`, obrigatório)
+   - `instituicao` (`string`, obrigatório)
+   - `anoInicio` (`number`, obrigatório)
+   - `ativo` (`boolean`, opcional)
+4. Mostre a **Pré-visualização do esquema JSON** atualizando em tempo real na base do formulário.
+5. Clique em **Salvar e publicar esquema** → redireciona para `/schemas/[id]`.
+6. Na tela de detalhes do esquema:
+   - Clique em **Publicar no IPFS** → envia o esquema para o IPFS via Pinata, exibindo `Pinata File ID`, `CID do IPFS` e link do gateway; o botão desaparece após a publicação e os campos tornam-se imutáveis.
+   - Opcionalmente, clique em **Tornar Público** (`Make Public`) → altera o selo para **Público**.
 
 ---
 
-## 3. Validation Matrix by Page
+### Ato 3 — Emissão de Credenciais (`/credentials/issue`)
 
-### Dashboard (`/dashboard`)
+**Contexto:** *"Com o esquema publicado, emitimos a credencial para o Titular (no modo Padrão ou em Lote via CSV)."*
 
-| Test | Steps | Expected | Status |
-|---|---|---|---|
-| **Happy: Stats display** | Log in, check widgets | All four widgets show correct counts | 🟡 |
-| **Happy: Tab switching** | Click between Received / Issued tabs | Content changes, counts match badges | 🟡 |
-| **Happy: CPF search** | In Issued tab, type a valid CPF | User found with name, email, masked CPF | 🟡 |
-| **Edge: Search own CPF** | Type your own CPF | No results (self-exclusion works) | 🟡 |
-| **Edge: Partial CPF** | Type only 5 digits | No search triggered (waits for 11) | 🟡 |
-| **Edge: No session** | Access `/dashboard` logged out | Redirected to `/login` | 🟡 |
-| **Edge: No CPF** | Log in without completing CPF | Redirected to `/complete-registration` | 🟡 |
-
-### Settings (`/settings`)
-
-| Test | Steps | Expected | Status |
-|---|---|---|---|
-| **Happy: Register DID** | Fill DID and public key, submit | Green success badge, fields become read-only | 🟡 |
-| **Edge: Invalid DID format** | Enter "not-a-did" | Error: must start with 'did:' | 🟡 |
-| **Edge: Register twice** | Try registering after already registered | Error: already have a DID | 🟡 |
-| **Edge: Empty fields** | Submit with empty public key | Error: both fields required | 🟡 |
-
-### Schemas (`/schemas`, `/schemas/new`, `/schemas/[id]`)
-
-| Test | Steps | Expected | Status |
-|---|---|---|---|
-| **Happy: Create schema** | Fill name, description, add 3 fields, submit | Redirected to detail page | 🟡 |
-| **Happy: Publish to IPFS** | Click "Publish to IPFS" on detail page | CID appears, badge shows "IPFS" | 🟡 |
-| **Happy: Toggle visibility** | Click "Make Public" | Badge changes to "Public" | 🟡 |
-| **Happy: JSON preview** | Add fields in creation form | Preview updates in real time | 🟡 |
-| **Edge: Empty name** | Submit without a name | Error message displayed | 🟡 |
-| **Edge: No fields** | Remove all fields and submit | Error: at least one field required | 🟡 |
-| **Edge: Edit after publish** | (API test) PATCH name on a published schema | 400: Cannot edit a published schema | 🟡 |
-| **Edge: Publish twice** | Click "Publish to IPFS" again (button should be gone) | Button disappears after first publish | 🟡 |
-| **Edge: View others' private** | (API test) GET schema ID owned by another user, visibility PRIVATE | 404: Schema not found | 🟡 |
-
-### Credentials (`/credentials/issue`, `/credentials/[id]`)
-
-| Test | Steps | Expected | Status |
-|---|---|---|---|
-| **Happy: Issue credential** | Select schema, fill fields, enter holder email, submit | 202: Credential created, redirected to detail | 🟡 |
-| **Happy: Dynamic fields** | Switch between schemas in the dropdown | Form fields change to match selected schema | 🟡 |
-| **Happy: Accept (as Holder)** | Switch to Holder, click Accept | Status changes to ACTIVE | 🟡 |
-| **Happy: Revoke (as Issuer)** | Switch to Issuer, click Revoke on active credential | Status changes to REVOKED | 🟡 |
-| **Edge: Issue without DID** | Try issuing before registering DID | Error: must register DID first | 🟡 |
-| **Edge: Issue to self** | Enter your own email as holder | Error: cannot issue to yourself | 🟡 |
-| **Edge: Issue to unknown email** | Enter non-existent email | Error: no user found | 🟡 |
-| **Edge: Accept as Issuer** | (API test) PATCH accept with issuer's session | 403: Forbidden | 🟡 |
-| **Edge: Revoke as Holder** | (API test) PATCH revoke with holder's session | 403: Forbidden | 🟡 |
-| **Edge: Revoke PENDING** | (API test) Try revoking a PENDING credential | 400: Only ACTIVE can be revoked | 🟡 |
-| **Edge: Accept ACTIVE** | (API test) Try accepting an ACTIVE credential | 400: Only PENDING can be accepted | 🟡 |
-| **Edge: Past expiration date** | Enter a past date in the form | Error: must be future date | 🟡 |
-
-### Public Verifier (`/verify`)
-
-| Test | Steps | Expected | Status |
-|---|---|---|---|
-| **Happy: Valid credential** | Paste complete signed payload | Green: "Valid Credential", 0 errors | 🟡 |
-| **Happy: No login needed** | Open `/verify` in incognito without logging in | Page loads normally | 🟡 |
-| **Edge: Expired credential** | Paste payload with past `expirationDate` | Red: "Credential has expired" | 🟡 |
-| **Edge: Missing proof** | Paste payload without `proof` field | Red: "Missing proof field" | 🟡 |
-| **Edge: Missing W3C fields** | Paste `{ "foo": "bar" }` | Red: multiple missing field errors | 🟡 |
-| **Edge: Invalid JSON** | Paste `not json at all` | Error: "Invalid JSON" before even calling API | 🟡 |
-| **Edge: Empty input** | Click Verify with empty textarea | Button is disabled | 🟡 |
-
-*Legend: 🟢 Validated | 🟡 Awaiting Test | 🔴 Failed*
+1. Acesse **Emitir credencial** (`/credentials/issue`).
+2. Selecione o esquema criado no Ato 2 e observe a renderização dinâmica dos campos.
+3. Escolha o modo:
+   - **Modo Emissão Padrão (individual):** preencha o e-mail do **Usuário B**, os atributos (`Estudante Teste`, `Plataforma Vertex SSIaaS`, `UNIFESP`, `2025`, `true`), defina uma data de expiração futura (opcional) e clique em **Emitir credencial**.
+   - **Modo Emissão em Lote (CSV):** baixe o template CSV, preencha as linhas com `HolderEmail` + atributos e envie o arquivo (o sistema valida os e-mails cadastrados via `POST /api/users/validate-emails`).
+4. Acesse os detalhes da credencial gerada (`/credentials/[id]`):
+   - Destaque os selos **`Oferecida` (`OFFERED`)** e **`Não assinada`**, o snapshot `credentialSchema` e a estrutura W3C em `Metadados Brutos no Servidor`.
 
 ---
 
-## 4. Speaking Script (One-Liners per Screen)
+### Ato 4 — Consentimento do Titular e Assinatura Pós-Quântica Mobile
 
-Use these during the live demo. Each line connects the technical
-implementation to the SSI research value.
+**Contexto:** *"Nenhuma credencial é imposta ao usuário: ela nasce como oferta (`OFFERED`) e só recebe assinatura criptográfica após o aceite explícito do Titular."*
 
-### Login
-> "Authentication is handled via Google OIDC. We chose this to lower the
-> barrier of entry, but the real identity layer is the DID — Google just
-> gets you in the door."
-
-### Complete Registration (CPF)
-> "The CPF serves as our national identifier binding. We validate it
-> mathematically using the official two-digit verification algorithm,
-> not just by length."
-
-### Dashboard
-> "This is the unified inbox. Notice the clear separation between Holder
-> and Issuer roles — the same user can be both, which is a core SSI
-> principle. The stats widgets query the database in real time using
-> PostgreSQL's GROUP BY."
-
-### Settings (DID Registration)
-> "This is where the decentralized identity is born. The DID follows the
-> W3C DID Core specification and the public key uses Ed25519 multibase
-> encoding. Once registered, it's immutable — just like a real
-> cryptographic identity."
-
-### Schema Creation
-> "Schemas are the 'blank forms' of our system. They define structure
-> without containing any personal data. Notice the JSON preview updating
-> in real time — this is the machine-readable format that enables
-> interoperability between different institutions."
-
-### Schema Detail (After Publishing)
-> "Once published to IPFS, this schema becomes content-addressed and
-> immutable. The CID you see here is a cryptographic hash of the content
-> itself. Two identical schemas anywhere in the world would produce the
-> same CID — that's the power of content-addressable storage."
-
-### Issue Credential
-> "Watch how the form fields adapt dynamically to the selected schema.
-> This is the bridge between the Issuer's template and the Holder's
-> real data. The W3C payload is assembled automatically with the
-> correct context, types, and DID references."
-
-### Credential Detail (Issuer View)
-> "The complete W3C Verifiable Credential payload is visible at the
-> bottom. Notice the `credentialSchema` field embedded as a snapshot —
-> we intentionally decoupled credentials from schemas at the database
-> level for privacy. The schema reference lives inside the payload,
-> not as a foreign key."
-
-### Holder Acceptance
-> "This is the consent mechanism of Self-Sovereign Identity. No
-> credential is ever forced upon a user. The Holder explicitly
-> chooses to accept, maintaining full sovereignty over their
-> digital identity."
-
-### Revocation
-> "Revocation is instantaneous because we use database-stored sessions,
-> not JWTs. For a platform issuing academic and institutional
-> credentials, the ability to revoke access in milliseconds — not
-> hours — is a non-negotiable security requirement."
-
-### Public Verifier
-> "This is the third vertex of the SSI trust triangle. Notice: no
-> login required. Any person, institution, or automated system can
-> paste a credential and verify it independently. The verifier doesn't
-> need to trust the issuer, doesn't need an account, and doesn't need
-> a pre-existing relationship. That's decentralized trust."
+1. **Consentimento pelo Titular (Usuário B):**
+   - **Via Web (janela anônima):** Acesse o **Dashboard** (`/dashboard`) → aba **Credenciais recebidas** → filtre por **`Oferecida`** → clique no cartão da credencial → na caixa **"Ação Necessária: Aceite de Credencial"**, clique em **Aceitar Credencial** (`POST /api/credentials/:id/accept`). O status avança para **`PENDING`** *(e sai temporariamente da aba *Credenciais recebidas* do titular até ser assinada pelo emissor)*.
+   - **Ou via App Mobile Simulado (para ofertas em lote ou individuais):**
+     ```bash
+     node lib/holder-accept-offer.js --wallet lib/holder_wallet.db
+     ```
+2. **Assinatura Digital e Cifragem pelo Emissor (Usuário A no Terminal):**
+   - **Se emitiu pelo modo Emissão Padrão (individual, `batchId: null`):**
+     ```bash
+     node lib/generate-pending-pdfs.js
+     node lib/upload-pdfs.js
+     ```
+     *(Utiliza `lib/mobile_wallet.db` + `lib/keys.txt`, assina com `ML-DSA-65`, gera o PDF em `lib/credential_<id>.pdf`, consulta a chave `ML-KEM-768` do titular em `/api/signer/recipient-key/:did`, cifra com `AES-256-GCM` e envia via `/api/signer/callback` — mudando o status para **`ACTIVE`**.)*
+   - **Se emitiu pelo modo Emissão em Lote (com `batchId`):**
+     ```bash
+     node lib/sign-batch-credentials.js --upload --wallet lib/issuer_wallet.db
+     ```
+     *(Filtra requisições com `batchId`, assina em lote com `ML-DSA-65`, cifra para cada destinatário com `ML-KEM-768` + `AES-256-GCM` e envia ao `/api/signer/callback`, movendo o status para **`ACTIVE`**.)*
 
 ---
 
-## 5. Quick Reference: Key Technical Decisions
+### Ato 5 — Download, Expurgo de PII e Verificação Pública (`/verify`)
 
-Keep these in your back pocket for Q&A after the demo.
+**Contexto:** *"Ao baixar o PDF cifrado, apenas o Titular consegue decifrá-lo com sua chave privada ML-KEM-768, e o servidor apaga automaticamente os dados pessoais (PII) do banco. Em seguida, qualquer terceiro valida o PDF sem login."*
 
-| Question | Answer |
+1. **Download e Decifragem pelo Titular:**
+   - Execute o simulador do titular para baixar e decifrar o PDF com sua chave privada `ML-KEM-768`:
+     ```bash
+     node lib/simulate-mobile-download.js --wallet lib/holder_wallet.db
+     ```
+   - Destaque:
+     - O arquivo decifrado é salvo localmente como `lib/decrypted_<credentialId>.pdf`.
+     - *(Nota: clicar em **"Baixar PDF Criptografado"** na interface web baixa o envelope cifrado `.pdf.enc`, que também pode ser decifrado localmente via `node lib/decrypt-local-pdf.js <caminho-pdf.enc>` caso a carteira esteja em `lib/mobile_wallet.db`.)*
+     - No primeiro download, a plataforma registra `pdfDownloadedAt` e remove os dados pessoais de `vcPayload` no PostgreSQL (mantendo apenas metadados de Prova de Existência).
+2. **Verificação Pública em `/verify` (Sem Login):**
+   - Abra uma **nova aba anônima** e acesse `http://localhost:3000/verify`.
+   - Na aba **Upload de PDF** (`pdfUploadTab`), selecione o arquivo `lib/decrypted_<credentialId>.pdf` (ou alterne para a aba **PDF Hash (Proof of Existence)** e cole o `pdfHash` SHA-256 exibido no resumo da credencial).
+   - Resolva o **Math CAPTCHA** (ex.: `Verificação de Segurança: Quanto é A + B?`) e clique em **Verificar assinatura da credencial**.
+   - Resultado exibido em verde: **"Assinatura da credencial válida"**, acompanhado dos blocos **Prova de Existência (Metadados)** (`metadata` com `revealed_attributes`) e **Estrutura do Esquema** (`schemaStructure`).
+
+---
+
+### Bônus: Demonstrando a Revogação
+
+1. Volte à janela do **Usuário A** (Emissor) na página de detalhes da credencial ativa (`/credentials/[id]`).
+2. Clique em **Revogar credencial** e confirme no modal (**Sim, Revogar Credencial**) → grava `status: "REVOKED"` e `revokedAt` no PostgreSQL.
+3. Retorne à página pública `/verify`, selecione o mesmo arquivo `lib/decrypted_<credentialId>.pdf` (ou seu `pdfHash`), resolva o Math CAPTCHA e verifique novamente.
+4. A plataforma exibe o erro em vermelho (**"Assinatura da credencial inválida"**): *"Esta credencial foi REVOGADA pelo emissor em \<data\> e não é mais válida."*
+
+---
+
+## 3. Matriz de Validação por Página
+
+### Painel Principal (`/dashboard`)
+
+| Teste | Passos | Esperado | Status |
+|---|---|---|---|
+| **Exibição de Estatísticas** | Fazer login e checar os 4 widgets | Cards mostram totais corretos (`Recebidas`, `Emitidas`, `Aguardando aprovação`, `Revogadas`) | 🟢 |
+| **Troca de Abas** | Alternar entre `Credenciais recebidas` e `Credenciais emitidas` | Lista e badges refletem a aba; `PENDING` oculto na aba *Recebidas* | 🟢 |
+| **Busca por CPF** | Na aba *Emitidas*, digitar 11 dígitos de um CPF válido | Usuário retornado com nome, e-mail e CPF | 🟢 |
+| **Borda: Buscar próprio CPF** | Digitar o próprio CPF na busca | Nenhum resultado (autoexclusão ativa em `/api/users/search`) | 🟢 |
+| **Filtro de Status & Lote** | Filtrar por `Oferecida`, `Ativa`, `Pendente` (*Emitidas*) e `Oferecida em Lote` (`BATCH_OFFERED`) | Exibe apenas itens compatíveis; `BATCH_OFFERED` agrupa em `BatchCard` | 🟢 |
+| **Paginação & Busca Reativa** | Alterar `Itens por página` (`6`/`12`/`24`/`48`), `Ir para página:` e termo de busca | Página atualiza e reseta para página `1` ao filtrar | 🟢 |
+| **Borda: Sem sessão / Sem CPF** | Acessar `/dashboard` deslogado ou sem CPF | Redireciona para `/login` ou `/complete-registration` | 🟢 |
+
+### Configurações (`/settings`)
+
+| Teste | Passos | Esperado | Status |
+|---|---|---|---|
+| **Pareamento Pós-Quântico** | Clicar em *Iniciar emparelhamento do aplicativo* e executar `complete-pairing.js` | QR Code aparece; em ~3s tela atualiza para conta pareada com `DID`, `ML-DSA-65`, `ML-KEM-768` e `Token M2M` | 🟢 |
+| **Borda: Assinatura Forjada** | Executar `complete-pairing-forged.js` com payload válido | Backend rejeita com `HTTP 400 Invalid cryptographic proof signature` | 🟢 |
+| **Borda: Parear sem CPF / Duplicado** | Chamar `POST /api/v1/did-pairings` sem CPF ou com conta já pareada | Retorna `403` (CPF obrigatório) ou `409` (DID já pareado) | 🟢 |
+| **Retenção de Dados (Plataforma)** | Ajustar os 3 sliders (1 a 15 dias) e clicar em **Salvar** | `PATCH /api/settings/retention` salva `pdfRetentionDays`, `offerRetentionDays`, `rejectionRetentionDays` | 🟢 |
+| **Idioma & DID Document** | Alternar idioma na aba *Idioma e preferências*; conferir DID Document e publicação IPFS na aba *Documento DID* | Interface muda de idioma e persiste via `PATCH /api/users/preferences` | 🟢 |
+
+### Esquemas (`/schemas`, `/schemas/new`, `/schemas/[id]`)
+
+| Teste | Passos | Esperado | Status |
+|---|---|---|---|
+| **Criar Esquema + Preview** | Preencher nome, descrição, campos e clicar *Salvar e publicar esquema* | Preview JSON atualiza em tempo real; redireciona para `/schemas/[id]` | 🟢 |
+| **Publicar no IPFS & Visibilidade** | Clicar *Publicar no IPFS* e alternar *Tornar Público* / *Tornar Privado* | Gera `Pinata File ID` + `CID do IPFS`; botão de publicar some | 🟢 |
+| **Borda: Validações e Privacidade** | Enviar sem nome/campos; tentar `PATCH` após publicação; acessar `PRIVATE` alheio via API | Erros de validação exibidos; API retorna `400` pós-publicação e `404` em esquema privado de terceiro | 🟢 |
+
+### Credenciais (`/credentials/issue`, `/credentials/[id]`)
+
+| Teste | Passos | Esperado | Status |
+|---|---|---|---|
+| **Emissão Padrão e Lote CSV** | Emitir via formulário ou subir CSV validado em `/credentials/issue` | Credencial(is) criada(s) em status `OFFERED` (lote recebe `batchId`) | 🟢 |
+| **Consentimento do Titular** | Como Titular, aceitar credencial `OFFERED` na UI ou via `POST /api/credentials/:id/accept` | Status transiciona `OFFERED` → `PENDING` (ou `REJECTED` ao rejeitar) | 🟢 |
+| **Assinatura & Upload Mobile** | Executar script assinador/uploader + simular download | Status passa para `ACTIVE`; `pdfDownloadedAt` preenchido e PII removido de `vcPayload` | 🟢 |
+| **Revogação (Emissor)** | Abrir credencial `ACTIVE` e confirmar revogação | Status muda para `REVOKED` com `revokedAt` registrado | 🟢 |
+| **Borda: Controle de Papéis/Estados** | Tentar `POST .../accept` como Emissor, revogar como Titular, ou revogar `OFFERED`/`PENDING` | API retorna `403 Forbidden` (papel incorreto) ou `400 Bad Request` (status inválido) | 🟢 |
+
+### Verificador Público (`/verify`)
+
+| Teste | Passos | Esperado | Status |
+|---|---|---|---|
+| **Upload de PDF Válido** | Enviar `decrypted_<id>.pdf`, resolver Math CAPTCHA e verificar | Verde: *"Assinatura da credencial válida"*, `metadata` com `revealed_attributes` e `schemaStructure` | 🟢 |
+| **Verificação por Hash** | Colar `pdfHash` SHA-256 na aba Hash, resolver Math CAPTCHA e verificar | Verde com metadados de Prova de Existência e estrutura do esquema | 🟢 |
+| **PDF Revogado** | Submeter PDF ou hash de credencial `REVOKED` | Vermelho: *"Esta credencial foi REVOGADA pelo emissor..."* (`REVOKED_CREDENTIAL`) | 🟢 |
+| **Borda: PDF Adulterado / Inválido** | Enviar PDF sem manifesto SSI ou com bytes alterados | Erro de manifesto ausente (`400`) ou *"A assinatura do PDF não é válida ou foi adulterada"* | 🟢 |
+| **Borda: Hash Inexistente / CAPTCHA** | Consultar hash desconhecido; tentar verificar sem resolver Math CAPTCHA | *"Nenhuma credencial encontrada para este hash de PDF"*; botão desabilitado sem CAPTCHA | 🟢 |
+
+*Legenda: 🟢 Validado | 🟡 Aguardando Teste | 🔴 Falhou*
+
+---
+
+## 4. Guia de Falas da Demonstração
+
+Frases curtas para conectar cada tela ao valor da pesquisa:
+
+* **Login & CPF:** *"Usamos Google OIDC apenas para autenticar o acesso à plataforma web com sessões seguras em banco de dados e vínculo nacional por CPF validado algoritmicamente; a camada soberana real está no DID pós-quântico."*
+* **Pareamento:** *"O pareamento vincula a conta web à carteira local por desafio assinado com criptografia pós-quântica NIST (ML-DSA-65 e ML-KEM-768). Chaves e credenciais ficam protegidas no dispositivo em SQLite cifrado com SQLCipher, sem dependência do Android Keystore."*
+* **Esquemas & IPFS:** *"Esquemas são modelos públicos ou privados sem dados pessoais. Ao publicar no IPFS via Pinata, tornam-se endereçados por conteúdo e imutáveis."*
+* **Consentimento (`OFFERED` → `PENDING`):** *"No modelo SSI, nenhuma credencial é imposta: ela nasce como oferta e só avança para assinatura após o aceite explícito do Titular."*
+* **Privacidade & Retenção:** *"Após a assinatura no dispositivo do emissor e a cifragem ML-KEM-768 para o destinatário, o primeiro download do PDF remove automaticamente os dados pessoais (PII) do banco de dados, respeitando janelas de retenção de 1 a 15 dias."*
+* **Verificação Pública:** *"Qualquer terceiro acessa `/verify` sem login: o backend processa o PDF inteiramente em memória RAM via `ssi_pq_core.node`, extrai `%SSI-PQ-MANIFEST-V1`, valida a assinatura ML-DSA-65 e consulta a revogação em tempo real."*
+
+---
+
+## 5. Referência Rápida: Decisões Técnicas (Q&A)
+
+| Pergunta | Resposta |
 |---|---|
-| "Why database sessions instead of JWT?" | Instant revocation. JWT tokens live in the browser and can't be invalidated until they expire. For credential issuance platforms, that's a security risk. |
-| "Why decouple credentials from schemas in the DB?" | Privacy. Credentials contain personal data. If we joined them to schemas via foreign key, deleting a schema could cascade-delete credentials, and querying schemas could expose credential metadata. The snapshot approach preserves both independence and auditability. |
-| "Why is the Verifier public?" | It's a fundamental SSI principle. The trust triangle only works if verification doesn't require a relationship with the issuer. A locked verifier would recreate the centralized trust model we're trying to replace. |
-| "Why not verify the cryptographic signature yet?" | The signature verification requires the Mobile Signer App (being developed by the team). Our structural validation proves the architecture works; the Ed25519 verification is a drop-in addition once the signer is ready. |
-| "Why IPFS for schemas but not credentials?" | Schemas are structural templates with no personal data — safe to publish. Credentials contain PII (names, CPFs, institutional data) and must never be on a public, immutable network. |
+| **"Por que sessões em banco em vez de JWT na web?"** | Controle imediato de sessão em servidor via Auth.js `PrismaAdapter`, alinhado à revogação e expiração em tempo real no PostgreSQL. |
+| **"Como o App Mobile autentica sem sessão de navegador?"** | Defesa em profundidade M2M: credencial efêmera de Prova de Posse assinada com `ML-DSA-65` (`x-signer-auth-credential`, janela de 2 min) combinada a Bearer Token `HMAC-SHA256` rotacionável (`SIGNER_SECRETS`). |
+| **"Por que desacoplar credenciais e esquemas no banco?"** | Privacidade e integridade histórica: o snapshot `credentialSchema` dentro do payload preserva referência mesmo que rascunhos sejam alterados ou removidos. |
+| **"Onde ficam as chaves privadas no dispositivo mobile?"** | Exclusivamente no dispositivo dentro do banco SQLite criptografado via **SQLCipher** (protegido pela chave da carteira, sem uso do Android Keystore). |
+| **"Como o Verificador valida o PDF sem armazenar os dados do cidadão?"** | O upload via `multipart/form-data` é inspecionado apenas em buffer RAM pelo módulo nativo `ssi_pq_core.node` (zero gravação em disco), verificando o manifesto `%SSI-PQ-MANIFEST-V1` contra o DID Document público do emissor. |
 
 ---
 
-*VeriFile · UNIFESP · FAPESP Research*
+*VeriFile · UNIFESP · Pesquisa FAPESP*

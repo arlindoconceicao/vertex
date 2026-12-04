@@ -41,6 +41,23 @@ export interface SsiPqCore {
       mlkemPrivateKey: string;
     };
   };
+  createSchemaFromAttributes(
+    attributes: object,
+    options?: { version?: string; createdAt?: string }
+  ): object;
+  issueCredentialFromSchema(
+    schema: object,
+    attributes: object,
+    issuerDidDocument: object,
+    issuerPrivateKey: string,
+    options?: {
+      credentialId?: string;
+      issuedAt?: string;
+      expirationDate?: string;
+      expiresAt?: string;
+      visiblePaths?: string[];
+    }
+  ): object;
   verifySignedCredential(signedCredential: object, issuerDidDocument: object): boolean;
   issuerIdentifierBase64(didDocument: object): string;
   extractCredentialManifestFromPdf(pdfBuffer: Buffer): any;
