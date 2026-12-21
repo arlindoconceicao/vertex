@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.4.17)  4 DEC 2026 09:44
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.4.17)  18 DEC 2026 13:43
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -763,6 +763,14 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <8> on input line 263.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <6> on input line 263.
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 282.
+ (/usr/share/texmf/tex/latex/lm/t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `lmtt' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
 LaTeX Font Info:    Trying to load font information for TS1+lmss on input line 283.
  (/usr/share/texmf/tex/latex/lm/ts1lmss.fd
 File: ts1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -775,101 +783,93 @@ Package microtype Info: Loading generic protrusion settings for font family
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}]
 Package hyperref Info: Option `pageanchor' set `true' on input line 293.
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 305.
- (/usr/share/texmf/tex/latex/lm/t1lmtt.fd
-File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-Package microtype Info: Loading generic protrusion settings for font family
-(microtype)             `lmtt' (encoding: T1).
-(microtype)             For optimal results, create family-specific settings.
-(microtype)             See the microtype manual for details.
  [1
 
 ]
 LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 336.
  (/usr/share/texmf/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-) [2] [3] (./manual.toc [4
+) [2]
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10.95> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 345.
+ [3] (./manual.toc [4
 
 
-])
+] [5])
 \tf@toc=\write5
 \openout5 = `manual.toc'.
 
- [5]
+ [6]
 Cap\'{\i }tulo 1.
-<login/01.png, id=336, 1597.97pt x 726.715pt>
+<login/01.png, id=710, 1597.97pt x 726.715pt>
 File: login/01.png Graphic file (type png)
 <use login/01.png>
-Package pdftex.def Info: login/01.png  used on input line 367.
+Package pdftex.def Info: login/01.png  used on input line 377.
 (pdftex.def)             Requested size: 421.74687pt x 191.80234pt.
-[6
+[7
 
 
- <./login/01.png>] [7] [8]
+ <./login/01.png>] [8] [9]
 Cap\'{\i }tulo 2.
-[9
+[10
 
 ]
-<configurações/01.png, id=362, 1202.99437pt x 618.81187pt>
+<configurações/01.png, id=735, 1202.99437pt x 618.81187pt>
 File: configurações/01.png Graphic file (type png)
 <use configurações/01.png>
-Package pdftex.def Info: configurações/01.png  used on input line 436.
+Package pdftex.def Info: configurações/01.png  used on input line 446.
 (pdftex.def)             Requested size: 421.74687pt x 216.9462pt.
- [10 <./configurações/01.png>]
-<configurações/02.png, id=371, 1604.99625pt x 823.075pt>
+ [11 <./configurações/01.png>]
+<configurações/02.png, id=744, 1604.99625pt x 823.075pt>
 File: configurações/02.png Graphic file (type png)
 <use configurações/02.png>
-Package pdftex.def Info: configurações/02.png  used on input line 472.
+Package pdftex.def Info: configurações/02.png  used on input line 482.
 (pdftex.def)             Requested size: 421.74687pt x 216.2802pt.
- [11]
-<configurações/03.png, id=384, 1203.7472pt x 616.55344pt>
+ [12]
+<configurações/03.png, id=759, 1203.7472pt x 616.55344pt>
 File: configurações/03.png Graphic file (type png)
 <use configurações/03.png>
-Package pdftex.def Info: configurações/03.png  used on input line 492.
+Package pdftex.def Info: configurações/03.png  used on input line 502.
 (pdftex.def)             Requested size: 421.74687pt x 216.0133pt.
- [12 <./configurações/02.png>] [13 <./configurações/03.png>]
-<configurações/04.png, id=399, 1203.7472pt x 612.78937pt>
+ [13 <./configurações/02.png>] [14 <./configurações/03.png>]
+<configurações/04.png, id=773, 1203.7472pt x 612.78937pt>
 File: configurações/04.png Graphic file (type png)
 <use configurações/04.png>
-Package pdftex.def Info: configurações/04.png  used on input line 526.
+Package pdftex.def Info: configurações/04.png  used on input line 536.
 (pdftex.def)             Requested size: 421.74687pt x 214.69455pt.
-<configurações/05.png, id=400, 1604.99625pt x 820.06375pt>
+<configurações/05.png, id=774, 1604.99625pt x 820.06375pt>
 File: configurações/05.png Graphic file (type png)
 <use configurações/05.png>
-Package pdftex.def Info: configurações/05.png  used on input line 528.
+Package pdftex.def Info: configurações/05.png  used on input line 538.
 (pdftex.def)             Requested size: 421.74687pt x 215.48894pt.
- [14 <./configurações/04.png> <./configurações/05.png>]
-<configurações/06.png, id=409, 1202.99437pt x 617.30624pt>
+ [15 <./configurações/04.png> <./configurações/05.png>]
+<configurações/06.png, id=783, 1202.99437pt x 617.30624pt>
 File: configurações/06.png Graphic file (type png)
 <use configurações/06.png>
-Package pdftex.def Info: configurações/06.png  used on input line 566.
+Package pdftex.def Info: configurações/06.png  used on input line 576.
 (pdftex.def)             Requested size: 421.74687pt x 216.41835pt.
- [15]
-LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10.95> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 573.
- [16 <./configurações/06.png>] [17]
+ [16] [17 <./configurações/06.png>] [18]
 Cap\'{\i }tulo 3.
-<schemas/01.png, id=431, 1590.94376pt x 574.145pt>
+<schemas/01.png, id=805, 1590.94376pt x 574.145pt>
 File: schemas/01.png Graphic file (type png)
 <use schemas/01.png>
-Package pdftex.def Info: schemas/01.png  used on input line 629.
+Package pdftex.def Info: schemas/01.png  used on input line 639.
 (pdftex.def)             Requested size: 421.74687pt x 152.20026pt.
-[18
+[19
 
  <./schemas/01.png>]
-<schemas/02.png, id=440, 1601.985pt x 755.82375pt>
+<schemas/02.png, id=812, 1601.985pt x 755.82375pt>
 File: schemas/02.png Graphic file (type png)
 <use schemas/02.png>
-Package pdftex.def Info: schemas/02.png  used on input line 661.
+Package pdftex.def Info: schemas/02.png  used on input line 671.
 (pdftex.def)             Requested size: 421.74687pt x 198.97758pt.
- [19]
-LaTeX Font Info:    Trying to load font information for TS1+lmtt on input line 673.
+ [20]
+LaTeX Font Info:    Trying to load font information for TS1+lmtt on input line 683.
  (/usr/share/texmf/tex/latex/lm/ts1lmtt.fd
 File: ts1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Font shape `TS1/lmtt/bx/n' in size <10.95> not available
-(Font)              Font shape `TS1/lmtt/b/n' tried instead on input line 673.
+(Font)              Font shape `TS1/lmtt/b/n' tried instead on input line 683.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: TS1).
 (microtype)             For optimal results, create family-specific settings.
@@ -877,123 +877,276 @@ Package microtype Info: Loading generic protrusion settings for font family
 Package microtype Info: Character `texttrademark ' is missing
 (microtype)             in font `TS1/lmtt/b/n/10.95'.
 (microtype)             Ignoring protrusion settings for this character.
- [20 <./schemas/02.png>]
-<schemas/03.png, id=459, 1603.9925pt x 817.0525pt>
+ [21 <./schemas/02.png>]
+<schemas/03.png, id=831, 1603.9925pt x 817.0525pt>
 File: schemas/03.png Graphic file (type png)
 <use schemas/03.png>
-Package pdftex.def Info: schemas/03.png  used on input line 700.
+Package pdftex.def Info: schemas/03.png  used on input line 710.
 (pdftex.def)             Requested size: 421.74687pt x 214.83481pt.
- [21 <./schemas/03.png>] [22]
+ [22 <./schemas/03.png>] [23]
 Cap\'{\i }tulo 4.
-[23
+[24
 
 ]
-<credenciais/01.png, id=477, 1200.73593pt x 610.53094pt>
+<credenciais/01.png, id=850, 1200.73593pt x 610.53094pt>
 File: credenciais/01.png Graphic file (type png)
 <use credenciais/01.png>
-Package pdftex.def Info: credenciais/01.png  used on input line 768.
+Package pdftex.def Info: credenciais/01.png  used on input line 778.
 (pdftex.def)             Requested size: 421.74687pt x 214.44362pt.
- [24 <./credenciais/01.png>]
-<credenciais/02.png, id=486, 1198.4775pt x 570.63188pt>
+ [25 <./credenciais/01.png>]
+<credenciais/02.png, id=858, 1198.4775pt x 570.63188pt>
 File: credenciais/02.png Graphic file (type png)
 <use credenciais/02.png>
-Package pdftex.def Info: credenciais/02.png  used on input line 778.
+Package pdftex.def Info: credenciais/02.png  used on input line 788.
 (pdftex.def)             Requested size: 421.74687pt x 200.80383pt.
-<credenciais/03.png, id=488, 1200.73593pt x 589.4522pt>
+<credenciais/03.png, id=860, 1200.73593pt x 589.4522pt>
 File: credenciais/03.png Graphic file (type png)
 <use credenciais/03.png>
-Package pdftex.def Info: credenciais/03.png  used on input line 792.
+Package pdftex.def Info: credenciais/03.png  used on input line 802.
 (pdftex.def)             Requested size: 421.74687pt x 207.0399pt.
- [25 <./credenciais/02.png>]
-<credenciais/04.png, id=497, 1203.7472pt x 610.53094pt>
+ [26 <./credenciais/02.png>]
+<credenciais/04.png, id=869, 1203.7472pt x 610.53094pt>
 File: credenciais/04.png Graphic file (type png)
 <use credenciais/04.png>
-Package pdftex.def Info: credenciais/04.png  used on input line 808.
+Package pdftex.def Info: credenciais/04.png  used on input line 818.
 (pdftex.def)             Requested size: 421.74687pt x 213.90329pt.
- [26 <./credenciais/03.png>]
-<credenciais/05.png, id=505, 1202.99437pt x 618.05907pt>
+ [27 <./credenciais/03.png>]
+<credenciais/05.png, id=878, 1202.99437pt x 618.05907pt>
 File: credenciais/05.png Graphic file (type png)
 <use credenciais/05.png>
-Package pdftex.def Info: credenciais/05.png  used on input line 812.
+Package pdftex.def Info: credenciais/05.png  used on input line 822.
 (pdftex.def)             Requested size: 421.74687pt x 216.68228pt.
- [27 <./credenciais/04.png> <./credenciais/05.png>]
-<credenciais/06.png, id=514, 1199.98312pt x 577.40718pt>
+ [28 <./credenciais/04.png> <./credenciais/05.png>]
+<credenciais/06.png, id=887, 1199.98312pt x 577.40718pt>
 File: credenciais/06.png Graphic file (type png)
 <use credenciais/06.png>
-Package pdftex.def Info: credenciais/06.png  used on input line 822.
+Package pdftex.def Info: credenciais/06.png  used on input line 832.
 (pdftex.def)             Requested size: 421.74687pt x 202.93254pt.
-<credenciais/07.png, id=516, 1199.98312pt x 610.53094pt>
+<credenciais/07.png, id=889, 1199.98312pt x 610.53094pt>
 File: credenciais/07.png Graphic file (type png)
 <use credenciais/07.png>
-Package pdftex.def Info: credenciais/07.png  used on input line 828.
+Package pdftex.def Info: credenciais/07.png  used on input line 838.
 (pdftex.def)             Requested size: 421.74687pt x 214.57404pt.
- [28 <./credenciais/06.png>]
-<credenciais/08.png, id=525, 1194.71344pt x 609.77812pt>
+ [29 <./credenciais/06.png>]
+<credenciais/08.png, id=898, 1194.71344pt x 609.77812pt>
 File: credenciais/08.png Graphic file (type png)
 <use credenciais/08.png>
-Package pdftex.def Info: credenciais/08.png  used on input line 841.
+Package pdftex.def Info: credenciais/08.png  used on input line 851.
 (pdftex.def)             Requested size: 421.74687pt x 215.25851pt.
- [29 <./credenciais/07.png>] [30 <./credenciais/08.png>]
+ [30 <./credenciais/07.png>] [31 <./credenciais/08.png>]
 Cap\'{\i }tulo 5.
 Package microtype Info: Character `texttrademark ' is missing
 (microtype)             in font `TS1/lmtt/m/n/9'.
 (microtype)             Ignoring protrusion settings for this character.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 891.
+(Font)              <10> on input line 901.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 891.
+(Font)              <7> on input line 901.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 891.
-[31
+(Font)              <5> on input line 901.
+[32
 
 ]
-<pdf/01.png, id=546, 1429.34pt x 756.8275pt>
+<pdf/01.png, id=919, 1429.34pt x 756.8275pt>
 File: pdf/01.png Graphic file (type png)
 <use pdf/01.png>
-Package pdftex.def Info: pdf/01.png  used on input line 903.
+Package pdftex.def Info: pdf/01.png  used on input line 913.
 (pdftex.def)             Requested size: 421.74687pt x 223.30836pt.
- [32]
-<pdf/02.png, id=558, 1417.295pt x 752.8125pt>
+ [33]
+<pdf/02.png, id=931, 1417.295pt x 752.8125pt>
 File: pdf/02.png Graphic file (type png)
 <use pdf/02.png>
-Package pdftex.def Info: pdf/02.png  used on input line 905.
+Package pdftex.def Info: pdf/02.png  used on input line 915.
 (pdftex.def)             Requested size: 421.74687pt x 224.00757pt.
-<pdf/03.png, id=559, 1419.3025pt x 745.78625pt>
+<pdf/03.png, id=932, 1419.3025pt x 745.78625pt>
 File: pdf/03.png Graphic file (type png)
 <use pdf/03.png>
-Package pdftex.def Info: pdf/03.png  used on input line 907.
+Package pdftex.def Info: pdf/03.png  used on input line 917.
 (pdftex.def)             Requested size: 421.74687pt x 221.60959pt.
- [33 <./pdf/01.png> <./pdf/02.png>]
-<pdf/04.png, id=565, 1391.1975pt x 346.29375pt>
+ [34 <./pdf/01.png> <./pdf/02.png>]
+<pdf/04.png, id=938, 1391.1975pt x 346.29375pt>
 File: pdf/04.png Graphic file (type png)
 <use pdf/04.png>
-Package pdftex.def Info: pdf/04.png  used on input line 909.
+Package pdftex.def Info: pdf/04.png  used on input line 919.
 (pdftex.def)             Requested size: 421.74687pt x 104.97742pt.
-Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 915.
- [34 <./pdf/03.png> <./pdf/04.png>] [35] [36] [37]
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 925.
+ [35 <./pdf/03.png> <./pdf/04.png>] [36] [37] [38]
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <12> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 1077.
- [38] [39] (./manual.aux)
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 1087.
+ [39] [40]
+Cap\'{\i }tulo 6.
+<verify/01.png, id=1091, 1601.985pt x 822.07124pt>
+File: verify/01.png Graphic file (type png)
+<use verify/01.png>
+Package pdftex.def Info: verify/01.png  used on input line 1129.
+(pdftex.def)             Requested size: 421.74687pt x 216.41785pt.
+[41
+
+] [42 <./verify/01.png>]
+<verify/02.png, id=1109, 1604.99625pt x 820.06375pt>
+File: verify/02.png Graphic file (type png)
+<use verify/02.png>
+Package pdftex.def Info: verify/02.png  used on input line 1153.
+(pdftex.def)             Requested size: 421.74687pt x 215.48894pt.
+<verify/03.png, id=1112, 1604.99625pt x 827.09pt>
+File: verify/03.png Graphic file (type png)
+<use verify/03.png>
+Package pdftex.def Info: verify/03.png  used on input line 1161.
+(pdftex.def)             Requested size: 421.74687pt x 217.33522pt.
+ [43 <./verify/02.png>]
+<verify/04.png, id=1120, 1604.99625pt x 822.07124pt>
+File: verify/04.png Graphic file (type png)
+<use verify/04.png>
+Package pdftex.def Info: verify/04.png  used on input line 1163.
+(pdftex.def)             Requested size: 421.74687pt x 216.01645pt.
+ [44 <./verify/03.png> <./verify/04.png>] [45]
+Cap\'{\i }tulo 7.
+<lote/01.png, id=1132, 1597.97pt x 810.02625pt>
+File: lote/01.png Graphic file (type png)
+<use lote/01.png>
+Package pdftex.def Info: lote/01.png  used on input line 1207.
+(pdftex.def)             Requested size: 421.74687pt x 213.79073pt.
+[46
+
+ <./lote/01.png>]
+<lote/02.png, id=1140, 1005.7575pt x 335.2525pt>
+File: lote/02.png Graphic file (type png)
+<use lote/02.png>
+Package pdftex.def Info: lote/02.png  used on input line 1216.
+(pdftex.def)             Requested size: 421.74687pt x 140.58pt.
+<lote/03.png, id=1142, 746.79pt x 260.47313pt>
+File: lote/03.png Graphic file (type png)
+<use lote/03.png>
+Package pdftex.def Info: lote/03.png  used on input line 1236.
+(pdftex.def)             Requested size: 421.74687pt x 147.10002pt.
+ [47 <./lote/02.png>]
+<lote/04.png, id=1152, 1587.9325pt x 822.07124pt>
+File: lote/04.png Graphic file (type png)
+<use lote/04.png>
+Package pdftex.def Info: lote/04.png  used on input line 1244.
+(pdftex.def)             Requested size: 421.74687pt x 218.33705pt.
+ [48 <./lote/03.png> <./lote/04.png>]
+<lote/05.png, id=1161, 1202.99437pt x 424.58624pt>
+File: lote/05.png Graphic file (type png)
+<use lote/05.png>
+Package pdftex.def Info: lote/05.png  used on input line 1248.
+(pdftex.def)             Requested size: 421.74687pt x 148.85359pt.
+<lote/06.png, id=1163, 1202.24156pt x 572.1375pt>
+File: lote/06.png Graphic file (type png)
+<use lote/06.png>
+Package pdftex.def Info: lote/06.png  used on input line 1258.
+(pdftex.def)             Requested size: 421.74687pt x 200.70508pt.
+ [49 <./lote/05.png>] [50 <./lote/06.png>]
+Cap\'{\i }tulo 8.
+<emisssao/01.png, id=1177, 980.16188pt x 127.22531pt>
+File: emisssao/01.png Graphic file (type png)
+<use emisssao/01.png>
+Package pdftex.def Info: emisssao/01.png  used on input line 1275.
+(pdftex.def)             Requested size: 421.74687pt x 54.74269pt.
+[51
+
+{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc} <./emisssao/01.png>]
+<emisssao/02.png, id=1186, 587.19376pt x 534.49687pt>
+File: emisssao/02.png Graphic file (type png)
+<use emisssao/02.png>
+Package pdftex.def Info: emisssao/02.png  used on input line 1289.
+(pdftex.def)             Requested size: 421.74687pt x 383.89954pt.
+ [52 <./emisssao/02.png>]
+<emisssao/03.png, id=1195, 977.90344pt x 557.08125pt>
+File: emisssao/03.png Graphic file (type png)
+<use emisssao/03.png>
+Package pdftex.def Info: emisssao/03.png  used on input line 1304.
+(pdftex.def)             Requested size: 421.74687pt x 240.2543pt.
+<emisssao/04.png, id=1198, 745.78625pt x 291.0875pt>
+File: emisssao/04.png Graphic file (type png)
+<use emisssao/04.png>
+Package pdftex.def Info: emisssao/04.png  used on input line 1308.
+(pdftex.def)             Requested size: 421.74687pt x 164.61131pt.
+ [53 <./emisssao/03.png>]
+<emisssao/05.png, id=1209, 754.82pt x 431.6125pt>
+File: emisssao/05.png Graphic file (type png)
+<use emisssao/05.png>
+Package pdftex.def Info: emisssao/05.png  used on input line 1310.
+(pdftex.def)             Requested size: 421.74687pt x 241.15471pt.
+ [54 <./emisssao/04.png> <./emisssao/05.png>]
+Underfull \hbox (badness 1400) in paragraph at lines 1332--1333
+\T1/lmr/m/n/10.95 (+20) ple-men-ta-das em \T1/lmtt/m/n/10.95 src/services/emailService.ts\T1/lmr/m/n/10.95 (+20) , en-quanto os flu-xos de emis-s�o
+ []
+
+[55]
+Cap\'{\i }tulo 9.
+[56
+
+] [57{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}] [58] [59]
+Cap\'{\i }tulo 10.
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <24.88> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 1491.
+[60
+
+]
+Underfull \hbox (badness 5316) in paragraph at lines 1513--1514
+\T1/lmtt/m/n/10.95 requests/offered/* \T1/lmr/m/n/10.95 (+20) e \T1/lmtt/m/n/10.95 credentials/available\T1/lmr/m/n/10.95 (+20) ) exi-gem \T1/lmr/bx/n/10.95 (+20) am-bos \T1/lmr/m/n/10.95 (+20) os ca-be-�a-lhos
+ []
+
+LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <10> not available
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 1518.
+LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <14.4> not available
+(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 1536.
+[61] [62] [63] [64]
+Cap\'{\i }tulo 11.
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <14.4> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 1635.
+[65
+
+] [66] [67] [68] [69] [70]
+Cap\'{\i }tulo 12.
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
+File: lstlang1.sty 2023/02/27 1.9 listings language file
+) (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
+File: lstlang1.sty 2023/02/27 1.9 listings language file
+) [71
+
+]
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <9> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 1794.
+ [72] [73] [74] [75] [76]
+Cap\'{\i }tulo 13.
+[77
+
+] [78]
+Overfull \hbox (3.38075pt too wide) in paragraph at lines 1994--1995
+\T1/lmr/m/n/10.95 (-20) dos por ele (\T1/lmtt/m/n/10.95 issuerId: session.user.id\T1/lmr/m/n/10.95 (-20) ) que ainda pos-suam bi-n�-rio ar-ma-ze-nado (\T1/lmtt/m/n/10.95 pdfFile:
+ []
+
+[79] [80]
+Cap\'{\i }tulo 14.
+[81
+
+] [82] [83] [84]
+Cap\'{\i }tulo 15.
+[85
+
+] [86] [87] [88] (./manual.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
 Package rerunfilecheck Info: File `manual.out' has not changed.
-(rerunfilecheck)             Checksum: EBCE3A35EB7EF0BBEBD6DABA15DC920A;10102.
+(rerunfilecheck)             Checksum: 18A33EEEDFE2EEEE34DFA2904031D961;27452.
  ) 
 Here is how much of TeX's memory you used:
- 32110 strings out of 474222
- 620659 string characters out of 5748733
+ 32986 strings out of 474222
+ 633294 string characters out of 5748733
  2167975 words of memory out of 5000000
- 53309 multiletter control sequences out of 15000+600000
- 664970 words of font info for 244 fonts, out of 8000000 for 9000
+ 53833 multiletter control sequences out of 15000+600000
+ 685445 words of font info for 292 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,13n,87p,1231b,2039s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbxi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr9.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmss10.pfb></usr/share/texmf/fonts/type1/public/lm/lmss12.pfb></usr/share/texmf/fonts/type1/public/lm/lmssbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtk10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt9.pfb>
-Output written on manual.pdf (40 pages, 2030071 bytes).
+ 84i,15n,87p,1231b,2156s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbxi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr9.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmss10.pfb></usr/share/texmf/fonts/type1/public/lm/lmss12.pfb></usr/share/texmf/fonts/type1/public/lm/lmss8.pfb></usr/share/texmf/fonts/type1/public/lm/lmssbo10.pfb></usr/share/texmf/fonts/type1/public/lm/lmssbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsso10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/public/lm/lmtk10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt8.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt9.pfb></usr/share/texmf/fonts/type1/public/lm/lmtti10.pfb>
+Output written on manual.pdf (89 pages, 3010159 bytes).
 PDF statistics:
- 843 PDF objects out of 1000 (max. 8388607)
- 713 compressed objects within 8 object streams
- 256 named destinations out of 1000 (max. 500000)
- 70203 words of extra memory for PDF output out of 74296 (max. 10000000)
+ 1723 PDF objects out of 1728 (max. 8388607)
+ 1498 compressed objects within 15 object streams
+ 524 named destinations out of 1000 (max. 500000)
+ 86126 words of extra memory for PDF output out of 89155 (max. 10000000)
 

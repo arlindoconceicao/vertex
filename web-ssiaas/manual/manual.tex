@@ -279,7 +279,7 @@
     ]
       \centering\small\sffamily\color{VeriSlate}
       \textbf{Versão do Manual:} 1.0 (Em elaboração contínua)\\[4pt]
-      \textbf{Módulos Documentados:} Login, Configurações, Esquemas, Credenciais e Formato PDF/JSON\\[4pt]
+      \textbf{Módulos Documentados:} Web (\texttt{/login} a \texttt{/verify}), Lotes, PDF/JSON, Envelope ML-KEM-768, API M2M, DID/Schemas, Deploy, Cronjobs, i18n e CLI (\texttt{lib/})\\[4pt]
       \textbf{Instituição:} Universidade Federal de São Paulo (UNIFESP) · Financiado pela FAPESP
     \end{tcolorbox}
   \end{center}
@@ -330,15 +330,25 @@ A operação do VeriFile organiza-se em torno dos três papéis fundamentais da 
 \phantomsection
 \addcontentsline{toc}{section}{Como este Manual está Organizado}
 
-Este manual foi estruturado para documentar progressivamente todas as funcionalidades da interface Web e da estrutura técnica do VeriFile em português do Brasil. Os cinco primeiros capítulos cobrem desde a entrada do usuário até o formato interno do documento verificável:
+Este manual foi estruturado para documentar progressivamente todas as funcionalidades da interface Web e da estrutura técnica do VeriFile em português do Brasil. Os quinze capítulos cobrem desde o acesso inicial até a camada de integração máquina a máquina, implantação, rotinas automáticas, internacionalização e ferramentas CLI:
 
 \begin{itemize}[leftmargin=1.5em]
   \item \textbf{Capítulo 1 — Acesso e Login:} entrada na plataforma via autenticação Google (OIDC) e conclusão obrigatória do cadastro com CPF no primeiro acesso.
   \item \textbf{Capítulo 2 — Menu de Configurações:} gerenciamento do perfil, pareamento do DID com o aplicativo móvel, seleção de idioma, políticas de retenção de dados da plataforma e visualização/publicação do Documento DID no IPFS.
   \item \textbf{Capítulo 3 — Esquemas de Credenciais (Schemas):} consulta, filtragem, criação de modelos de atributos, controle de visibilidade (público/privado) e publicação no IPFS.
-  \item \textbf{Capítulo 4 — Credenciais Verificáveis:} emissão individual ou em lote, recebimento e aceite de ofertas, assinatura pelo aplicativo móvel, download do PDF criptografado, privacidade pós-download e revogação.
+  \item \textbf{Capítulo 4 — Credenciais Verificáveis:} ciclo de vida, recebimento e aceite de ofertas, assinatura pelo aplicativo móvel, download do PDF criptografado, privacidade pós-download e revogação.
   \item \textbf{Capítulo 5 — Formato da Credencial PDF e JSON Interno:} anatomia da atualização incremental do arquivo PDF, extração do manifesto JSON via biblioteca \texttt{ssi\_pq\_core.node} e detalhamento dos campos criptográficos.
-  \item \textbf{Próximos capítulos planejados:} Verificação Pública de Documentos (\texttt{/verify}) e fluxos detalhados de emissão em lote via CSV.
+  \item \textbf{Capítulo 6 — Verificador Público de Credenciais:} validação pública de autenticidade, integridade e revogação em \texttt{/verify}, por envio de PDF decifrado ou por hash SHA-256 (\textit{Proof of Existence}).
+  \item \textbf{Capítulo 7 — Emissão e Acompanhamento em Lote:} geração de modelo CSV, validação prévia de destinatários, pré-visualização, disparo em massa e painel consolidado do lote (\texttt{/credentials/batch/[batchId]}).
+  \item \textbf{Capítulo 8 — Emissão Padrão, Busca por CPF e E-mails Transacionais:} pesquisa rápida por CPF no painel, preenchimento do formulário individual com seletor pesquisável de esquemas, conferência do payload W3C e serviço de e-mails via Resend.
+  \item \textbf{Capítulo 9 — Envelope Criptográfico do PDF Cifrado e Decifragem:} especificação do formato binário protegido com \textbf{ML-KEM-768 + AES-256-GCM}, fluxo de envio/armazenamento no servidor e decifragem local na carteira do titular.
+  \item \textbf{Capítulo 10 — API M2M para o Aplicativo Móvel (\texttt{/api/signer/*}) e Autenticação Zero-Trust:} especificação da autenticação dupla (\textit{Bearer} HMAC + Prova de Posse ML-DSA-65) e dos endpoints consumidos pelos papéis de Emissor e Titular.
+  \item \textbf{Capítulo 11 — Protocolo de Pareamento DID e APIs REST de DIDs/Schemas:} handshake de pareamento via QR Code com prova ML-DSA-65 (\texttt{/api/v1/did-pairings/*}), consulta M2M de DIDs com desafio-resposta (\texttt{/api/dids/search/*}) e endpoints REST de DIDs e Schemas.
+  \item \textbf{Capítulo 12 — Guia de Instalação, Configuração de Ambiente e Deploy:} pré-requisitos de execução, orquestração do PostgreSQL 16 com Docker Compose, variáveis do \texttt{.env} (incluindo rotação de chaves \texttt{SIGNER\_SECRETS}), sincronização Prisma e deploy.
+  \item \textbf{Capítulo 13 — Arquitetura de Retenção e Limpeza Automática em Camadas (Cronjobs):} expiração lógica em tempo real (\texttt{410 Gone}), limpeza pessoal ao abrir o \texttt{/dashboard} e expurgo agendado pelos endpoints \texttt{/api/cron/\allowbreak cleanup-pdfs} e \texttt{/api/cron/\allowbreak cleanup-\allowbreak credentials}.
+  \item \textbf{Capítulo 14 — Internacionalização (i18n) e Scripts de Manutenção:} auto-descoberta de idiomas em \texttt{src/locales/messages/} via \texttt{registry.ts}, resolução SSR/cliente com fallback para \texttt{en.json} e comandos \texttt{i18n:validate}, \texttt{i18n:sync} e \texttt{i18n:check-routes}.
+  \item \textbf{Capítulo 15 — Simulação Mobile, Benchmarks e Módulo Nativo:} simuladores CLI na pasta \texttt{lib/}, suíte de benchmarks pós-quânticos, catálogo da API \texttt{ssi\_pq\_core.node} (\texttt{MANUAL\_CORE.md}) e cuidados de produção.
+  \item \textbf{Próximos capítulos planejados:} políticas avançadas de privacidade interna e auditoria.
 \end{itemize}
 
 \begin{verinota}[Pré-requisito de uso]
@@ -939,7 +949,7 @@ xref
 0000030197 00000 n
 trailer
 << /Size 13 /Root 1 0 R /Prev 13227 >>
-startxref
+startxref'
 30269
 %%EOF
 \end{lstlisting}
@@ -1092,5 +1102,1086 @@ Esse bloco contém a credencial verificável independente da camada PDF:
   \item \textbf{\texttt{attribute\_multiproof}:} estrutura \texttt{Merkle-SHA3-256-Multiproof-V1} que permite ao verificador comprovar matematicamente que os atributos revelados pertencem à raiz assinada em \texttt{attributes\_commitment}.
   \item \textbf{\texttt{credential\_signature}:} assinatura pós-quântica \textbf{ML-DSA-65} sobre a credencial, possibilitando que o verificador em \texttt{/verify} ateste a autenticidade perante o DID Document do emissor.
 \end{itemize}
+
+% ------------------------------------------------------------------------------
+% 9. CAPÍTULO 6 — VERIFICADOR PÚBLICO DE CREDENCIAIS
+% ------------------------------------------------------------------------------
+\chapter{Verificador Público de Credenciais}
+
+O \textbf{Verificador Público de Credenciais}, acessível pela rota \texttt{/verify}, permite que qualquer terceiro (instituições, recrutadores, cartórios ou cidadãos) confira a autenticidade, a integridade criptográfica e o status de revogação de uma credencial emitida pelo \textbf{VeriFile}, sem necessidade de possuir conta ou realizar login na plataforma.
+
+\section{Acesso Público e Proteção Anti-Robô}
+
+A página pública apresenta uma barra superior simplificada contendo o logotipo \textbf{VeriFile}, um seletor de idioma público (\textit{Português (Brasil)}, \textit{English}, \textit{Español} e \textit{Français}) e o atalho \textbf{Entrar} para usuários que desejam acessar sua conta.
+
+Logo abaixo do cabeçalho encontra-se o cartão do verificador com dois modos de consulta selecionáveis por abas:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Upload de PDF:} validação criptográfica completa do arquivo PDF decifrado.
+  \item \textbf{PDF Hash (Proof of Existence):} conferência de existência, autoria e revogação utilizando apenas o hash SHA-256 do documento original.
+\end{enumerate}
+
+Antes de acionar o botão \textbf{Verificar assinatura da credencial}, o usuário deve resolver o desafio matemático de segurança (\textbf{Verificação de Segurança}, por exemplo, \textit{``Quanto é 4 + 10?''}), que protege o endpoint contra consultas automatizadas abusivas. A cada verificação concluída, um novo desafio é gerado automaticamente.
+
+\section{Verificação por Upload de PDF}
+
+A aba \textbf{Upload de PDF} (Figura~\ref{fig:verify-upload}) destina-se à validação completa de uma credencial em formato PDF que já tenha sido decifrada pela carteira do titular (como o exemplar analisado no Capítulo 5).
+
+\veriscreen{verify/01.png}{Tela do \textbf{Verificador de credenciais} (\texttt{/verify}) com a aba \textbf{Upload de PDF} ativa, aviso de privacidade e desafio matemático de segurança.}{fig:verify-upload}
+
+Para realizar a verificação nesse modo:
+\begin{enumerate}[leftmargin=1.5em]
+  \item Clique em \textbf{Escolher arquivo} e selecione o arquivo \texttt{.pdf} sem criptografia de transporte (decifrado).
+  \item Resolva a soma exibida em \textbf{Verificação de Segurança}.
+  \item Clique em \textbf{Verificar assinatura da credencial}.
+\end{enumerate}
+
+Internamente, o servidor recebe o arquivo em memória RAM via \texttt{POST /api/verifier/verify} (\texttt{multipart/form-data}) e executa as seguintes etapas em sequência:
+\begin{itemize}[leftmargin=1.5em]
+  \item Calcula o hash \textbf{SHA-256} do arquivo recebido e extrai o manifesto \texttt{\%SSI-PQ-\allowbreak MANIFEST-\allowbreak V1} por meio de \texttt{extract\-Credential\-Manifest\-FromPdf}.
+  \item Verifica no banco de dados (por \texttt{pdfHash} ou ID da credencial) se a credencial foi \textbf{revogada} pelo emissor.
+  \item Localiza o \textbf{DID Document} do emissor a partir do campo \texttt{issuer\_did} e executa a função \texttt{verify\-Signed\-Credential\-Pdf}, validando as assinaturas pós-quânticas \textbf{ML-DSA-65}, as provas Merkle, o vínculo com o PDF-base e a condição de revisão final.
+\end{itemize}
+
+\begin{veriatencao}[Privacidade no Upload de PDF]
+Conforme destacado na própria interface, a verificação por PDF expõe os dados momentaneamente em memória RAM apenas para executar a validação criptográfica (SSI). A plataforma não grava o arquivo enviado em disco, não registra atributos pessoais no banco de dados e descarta o arquivo imediatamente após responder à requisição.
+\end{veriatencao}
+
+\section{Verificação por Hash SHA-256 (Proof of Existence)}
+
+Quando não se deseja enviar o arquivo PDF — ou quando se quer comprovar a existência e a validade do documento sem revelar seus atributos pessoais — utiliza-se a aba \textbf{PDF Hash (Proof of Existence)}, ilustrada na Figura~\ref{fig:verify-hash}.
+
+\veriscreen{verify/02.png}{Aba \textbf{PDF Hash (Proof of Existence)} para consulta por impressão digital SHA-256 de 64 caracteres hexadecimais.}{fig:verify-hash}
+
+Nesse modo, basta colar o hash \textbf{SHA-256} (64 dígitos hexadecimais) do PDF original em claro — o mesmo exibido no \textbf{Resumo da Credencial} para o emissor e o titular (Capítulo 4) ou calculado localmente — resolver o desafio matemático e clicar em \textbf{Verificar assinatura da credencial}. O backend consulta o índice \texttt{pdfHash} no PostgreSQL, verifica se o registro não foi revogado e retorna os metadados técnicos não sensíveis juntamente com a estrutura do esquema utilizado.
+
+\section{Resultados da Verificação e Tratamento de Erros}
+
+Quando a credencial passa por todas as validações, a interface exibe o quadro verde \textbf{Assinatura da credencial válida}, conforme mostrado nas Figuras~\ref{fig:verify-sucesso-1} e \ref{fig:verify-sucesso-2} (obtidas ao verificar o arquivo \texttt{decrypted\_cmx7i9vqy0000lbxkb1crqk1f.pdf} do Capítulo 5).
+
+\veriscreen{verify/03.png}{Resultado positivo da verificação via upload de PDF, exibindo o selo \textbf{Assinatura da credencial válida}.}{fig:verify-sucesso-1}
+
+\veriscreen{verify/04.png}{Continuação do resultado válido exibindo o bloco \textbf{Prova de Existência (Metadados)}, os atributos revelados e o botão \textbf{Cancelar} para nova consulta.}{fig:verify-sucesso-2}
+
+\subsection{Informações exibidas na validação bem-sucedida}
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Data de Expiração:} exibida em destaque acima dos metadados sempre que a credencial possuir validade definida (\texttt{expirationDate} ou \texttt{expires\_at}).
+  \item \textbf{Prova de Existência (Metadados):} bloco JSON com os dados técnicos verificados, incluindo \texttt{attributes\_\allowbreak commitment} (\texttt{Merkle-\allowbreak SHA3-256}), \texttt{credential\_\allowbreak id}, \texttt{issued\_\allowbreak at}, \texttt{issuer\_\allowbreak did}, \texttt{issuer\_\allowbreak identifier}, \texttt{schema\_\allowbreak id} e \texttt{schema\_\allowbreak hash}. No modo \textbf{Upload de PDF}, inclui também a lista \texttt{revealed\_\allowbreak attributes} extraída do manifesto assinado (ex.: \texttt{subject.curso} e \texttt{subject.data\_conclusao}).
+  \item \textbf{Estrutura do Esquema:} quando o esquema correspondente está registrado na plataforma, seu JSON estrutural é exibido logo abaixo dos metadados para referência dos campos.
+  \item \textbf{Botão \textit{Cancelar}:} limpa os resultados e reinicia o formulário e o desafio de segurança para uma nova verificação.
+\end{itemize}
+
+\subsection{Mensagens de credencial inválida ou erro}
+
+Caso alguma checagem falhe, o cartão passa para destaque vermelho com o título \textbf{Assinatura da credencial inválida} (ou aviso de erro de envio) e exibe a causa específica identificada pela plataforma (Tabela~\ref{tab:erros-verify}).
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabularx}{\textwidth}{@{} >{\bfseries\color{VeriEmeraldDark}}l >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Situação} & \textbf{Mensagem e Significado na Interface} \\
+    \midrule
+    Credencial revogada & Indica que a credencial foi \textbf{REVOGADA} pelo emissor (com data e hora, quando registradas) e não possui mais validade. \\
+    Assinatura inválida & Informa que a assinatura do PDF não é válida ou que o documento sofreu adulteração após a emissão. \\
+    Emissor não registrado & O DID do emissor presente no manifesto não está cadastrado na plataforma ou não possui DID Document associado. \\
+    PDF sem manifesto & O arquivo enviado não é um PDF válido ou não contém o manifesto SSI-PQ embutido (ex.: tentativa de enviar o arquivo ainda criptografado). \\
+    Hash não encontrado & No modo \textit{PDF Hash}, nenhuma credencial registrada corresponde ao hash SHA-256 informado. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Principais diagnósticos exibidos pelo Verificador Público em caso de falha.}
+  \label{tab:erros-verify}
+\end{table}
+
+% ------------------------------------------------------------------------------
+% 10. CAPÍTULO 7 — EMISSÃO E ACOMPANHAMENTO EM LOTE
+% ------------------------------------------------------------------------------
+\chapter{Emissão e Acompanhamento em Lote}
+
+Quando é necessário emitir dezenas ou centenas de credenciais simultaneamente a partir de um mesmo esquema (por exemplo, certificados de um curso ou diplomas de uma turma), o \textbf{VeriFile} oferece o fluxo de \textbf{Emissão em Lote} via planilha CSV em \texttt{/credentials/issue} e uma tela consolidada de acompanhamento em \texttt{/credentials/batch/[batchId]}.
+
+\section{Configuração da Emissão e Modelo CSV}
+
+Ao acessar \texttt{/credentials/issue} pelo Painel Principal, selecione a aba \textbf{Emissão em Lote} (Figura~\ref{fig:lote-tela-emissao}).
+
+\veriscreen{lote/01.png}{Tela \textbf{Emitir Credencial Verificável} (\texttt{/credentials/issue}) no modo \textbf{Emissão em Lote}, com esquema selecionado e painel \textbf{Upload de CSV}.}{fig:lote-tela-emissao}
+
+Nessa etapa inicial, o emissor define:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Selecionar esquema de credencial:} escolha o modelo desejado no seletor pesquisável (ex.: \texttt{certificado (v1.0)}).
+  \item \textbf{Data de expiração (opcional):} caso preenchida, a mesma data futura de validade será aplicada a todas as credenciais geradas no lote.
+  \item \textbf{Download CSV:} gera e baixa automaticamente um arquivo modelo com o nome \texttt{template\_\allowbreak <esquema>.csv} (Figura~\ref{fig:lote-template-csv}).
+\end{enumerate}
+
+\veriscreen{lote/02.png}{Modelo de arquivo CSV baixado (\texttt{template\_certificado.csv}) exibindo a coluna obrigatória \texttt{HolderEmail} seguida pelos campos do esquema.}{fig:lote-template-csv}
+
+A primeira coluna do arquivo é sempre \texttt{HolderEmail} (destinatário), seguida exatamente pelos nomes dos campos configurados no esquema escolhido (como \texttt{curso} e \texttt{data\_conclusao}). Ao processar a planilha, a plataforma converte automaticamente valores de campos do tipo \texttt{number} para numérico e \texttt{boolean} para lógico (\texttt{true}/\texttt{false}).
+
+\section{Upload, Validação de Destinatários e Pré-visualização}
+
+Após preencher o arquivo CSV e salvá-lo, clique em \textbf{Upload CSV} para carregar a planilha na interface. O sistema executa duas verificações imediatas:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Estrutura do arquivo:} confirma que a planilha não está vazia e possui a coluna obrigatória \texttt{HolderEmail}.
+  \item \textbf{Validação prévia de e-mails (\texttt{/api/users/validate-emails}):} consulta no banco de dados se todos os e-mails listados pertencem a contas cadastradas na plataforma.
+\end{itemize}
+
+Caso existam destinatários não cadastrados, é exibido o diálogo modal \textbf{Usuários Não Encontrados}, listando todos os e-mails pendentes e permitindo escolher entre:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Cancelar e Corrigir:} descarta a carga atual para que o emissor ajuste a planilha CSV antes de reenviar.
+  \item \textbf{Excluir e Continuar:} remove automaticamente apenas as linhas com e-mails não encontrados e mantém os demais registros válidos prontos para emissão.
+\end{itemize}
+
+Com os registros validados, o botão \textbf{Visualizar CSV} é habilitado e abre o modal \textbf{Pré-visualização do CSV} (Figura~\ref{fig:lote-preview-csv}), permitindo conferir cada linha em formato tabular antes da confirmação final.
+
+\veriscreen{lote/03.png}{Modal \textbf{Pré-visualização do CSV} exibindo as linhas carregadas antes do disparo da emissão em lote.}{fig:lote-preview-csv}
+
+Ao clicar em \textbf{Emitir credencial}, a interface envia o lote para \texttt{POST /api/\allowbreak credentials/\allowbreak batch-issue}, que gera um identificador único de lote (\texttt{batchId} em formato UUID) e cria todas as credenciais no status inicial \textbf{Oferecida}, redirecionando o emissor de volta ao Painel Principal.
+
+\section{Cartão de Lote no Painel e Acompanhamento Consolidado}
+
+No \textbf{Histórico de emissões} do Painel Principal (\texttt{/dashboard}), as credenciais emitidas com o mesmo \texttt{batchId} são agrupadas em um único cartão identificado pelo selo \textbf{LOTE}, que pode ser localizado diretamente pelo filtro \textbf{Oferecida em Lote} (Figura~\ref{fig:lote-dashboard-card}).
+
+\veriscreen{lote/04.png}{Painel Principal filtrando por \textbf{Oferecida em Lote} e exibindo o cartão consolidado do lote com contadores de aceites.}{fig:lote-dashboard-card}
+
+O cartão de lote exibe o prefixo do \texttt{batchId}, o nome e a versão do esquema, os contadores \textbf{Total no Lote} e \textbf{Aceitas}, além do link \textbf{Visualização consolidada}. Ao clicar nesse link, abre-se a página \texttt{/credentials/batch/[batchId]} (Figura~\ref{fig:lote-detalhe-consolidado}).
+
+\veriscreen{lote/05.png}{Página consolidada do lote (\texttt{/credentials/batch/[batchId]}) exibindo os contadores gerais e a tabela dinâmica por destinatário.}{fig:lote-detalhe-consolidado}
+
+A página consolidada reúne:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Cabeçalho e totalizadores:} exibe o título do esquema, o identificador completo do lote, a versão e os cartões \textbf{Total no Lote} e \textbf{Aceitas / Ativas}.
+  \item \textbf{Tabela dinâmica por destinatário:} lista cada credencial gerada com \textbf{Status}, \textbf{Destinatário}, os valores individuais de cada campo do esquema, a \textbf{Data de Emissão} e o link \textbf{Ver Credencial}.
+\end{itemize}
+
+Clicando em \textbf{Ver Credencial} em qualquer linha da tabela, o emissor acessa a visualização individual daquela credencial em \texttt{/credentials/[id]?view=issued} (Figura~\ref{fig:lote-detalhe-individual}), onde pode acompanhar o aceite do titular, a assinatura pelo aplicativo móvel (que também processa lotes completos), o hash SHA-256 após a ativação e eventual revogação individual.
+
+\veriscreen{lote/06.png}{Visualização individual de uma credencial pertencente ao lote após clicar em \textbf{Ver Credencial} na tabela consolidada.}{fig:lote-detalhe-individual}
+
+\begin{verinota}[Ciclo de aceite e assinatura em lote]
+Cada credencial de um lote é oferecida individualmente ao respectivo titular, que pode aceitar ou rejeitar a oferta na Web ou no aplicativo móvel. As credenciais aceitas passam para o status \textbf{Pendente} e podem ser assinadas e enviadas em conjunto pelo aplicativo móvel do emissor usando o identificador \texttt{batchId}.
+\end{verinota}
+
+% ------------------------------------------------------------------------------
+% 11. CAPÍTULO 8 — EMISSÃO PADRÃO, BUSCA POR CPF E E-MAILS TRANSACIONAIS
+% ------------------------------------------------------------------------------
+\chapter{Emissão Padrão, Busca por CPF e E-mails Transacionais}
+
+Enquanto o capítulo anterior detalhou a emissão em massa por CSV, este capítulo aborda o fluxo de \textbf{Emissão Padrão} (individual) em \texttt{/credentials/issue}, o atalho de \textbf{pesquisa por CPF} no Painel Principal e a estrutura do serviço de \textbf{e-mails transacionais} implementado com o provedor \textbf{Resend}.
+
+\section{Pesquisa Rápida por CPF no Painel}
+
+Na aba \textbf{Credenciais emitidas} do Painel Principal (\texttt{/dashboard}), acima do histórico de emissões, encontra-se a barra \textit{``Pesquise um usuário para emitir uma credencial''} (componente \texttt{UserSearch}), ilustrada na Figura~\ref{fig:emissao-busca-cpf}.
+
+\veriscreen{emisssao/01.png}{Pesquisa rápida por CPF no Painel Principal exibindo o usuário localizado e o botão \textbf{Emitir credencial $\rightarrow$}.}{fig:emissao-busca-cpf}
+
+O funcionamento da pesquisa segue os seguintes passos:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Máscara automática:} ao digitar apenas números, o campo formata o texto automaticamente no padrão \texttt{000.000.000-00} (limitado a 11 dígitos).
+  \item \textbf{Consulta instantânea:} assim que os 11 dígitos são completados, o sistema executa a Server Action \texttt{searchUsers} no banco de dados.
+  \item \textbf{Cartão de resultado:} quando há correspondência, exibe um cartão suspenso com avatar, nome (incluindo o selo \texttt{(Você)} caso seja o próprio usuário), e-mail, CPF formatado e o botão \textbf{Emitir credencial $\rightarrow$}. Caso não exista usuário cadastrado com aquele CPF, exibe a mensagem \textit{``Usuário não encontrado''}.
+  \item \textbf{Preenchimento automático:} clicar em \textbf{Emitir credencial $\rightarrow$} abre a rota \texttt{/credentials/\allowbreak issue?holder=<email>}, preenchendo automaticamente o campo de e-mail do destinatário no formulário de emissão.
+\end{itemize}
+
+\section{Formulário de Emissão Padrão}
+
+Na tela \texttt{/credentials/issue} com o modo \textbf{Emissão Padrão} selecionado (Figura~\ref{fig:emissao-formulario}), o emissor preenche os dados da nova credencial individual:
+
+\veriscreen{emisssao/02.png}{Formulário de \textbf{Emissão Padrão} (\texttt{/credentials/issue}) com seletor de esquema, data de expiração e campos dinâmicos.}{fig:emissao-formulario}
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Selecionar esquema de credencial (\texttt{SearchableSelect}):} componente suspenso pesquisável que permite filtrar por nome ou versão do esquema (exibindo até 50 opções por busca) entre os esquemas criados pelo emissor.
+  \item \textbf{Endereço de e-mail do titular:} já preenchido quando acessado via busca por CPF ou informado manualmente para vincular a oferta à conta do destinatário.
+  \item \textbf{Data de expiração (opcional):} seletor de calendário restrito a datas futuras. Quando preenchida, a plataforma normaliza o vencimento para o fim do dia selecionado em UTC (\texttt{23:59:59.999Z}) e inclui o campo \texttt{expirationDate} no payload W3C.
+  \item \textbf{Campos da Credencial:} renderizados dinamicamente conforme a definição do esquema escolhido. Campos marcados com \texttt{*} são obrigatórios antes do envio; campos do tipo \texttt{boolean} exibem um seletor (\textit{True}/\textit{False}), enquanto \texttt{number} e \texttt{date} usam controles apropriados.
+\end{enumerate}
+
+Ao clicar em \textbf{Emitir credencial}, a Server Action \texttt{issueCredential} valida se o emissor possui DID registrado, localiza o titular pelo e-mail, verifica a data de expiração e grava a credencial no status \textbf{Oferecida} (\texttt{OFFERED}), redirecionando automaticamente para a página de detalhes da credencial emitida.
+
+\section{Conferência da Oferta e Payload W3C Gerado}
+
+Imediatamente após o redirecionamento para \texttt{/credentials/[id]?view=issued} (Figura~\ref{fig:emissao-detalhe-apos}), a nova oferta exibe os selos \textbf{Oferecida} e \textbf{Não assinada}, as datas de emissão e expiração configuradas (ex.: \textit{9 de dezembro de 2026} e \textit{1 de janeiro de 2028}) e o botão \textbf{Mostrar Dados}.
+
+\veriscreen{emisssao/03.png}{Página de detalhes exibida logo após a emissão padrão, mostrando validade definida e botão \textbf{Mostrar Dados}.}{fig:emissao-detalhe-apos}
+
+Ao clicar em \textbf{Mostrar Dados} (Figura~\ref{fig:emissao-mostrar-dados}), a interface expande a seção \textbf{Dados da credencial} com os valores preenchidos pelo emissor (por exemplo, \texttt{curso: digitação} e \texttt{data\_conclusao: 01/01/2010}). Mais abaixo na mesma página, o bloco \textbf{Metadados Brutos no Servidor} (Figura~\ref{fig:emissao-metadados-w3c}) apresenta o objeto JSON-LD W3C provisório armazenado para a oferta.
+
+\veriscreen{emisssao/04.png}{Exibição dos atributos da credencial após acionar o botão \textbf{Mostrar Dados}.}{fig:emissao-mostrar-dados}
+
+\veriscreen{emisssao/05.png}{Bloco \textbf{Metadados Brutos no Servidor} exibindo o payload JSON W3C gerado na emissão padrão antes da assinatura.}{fig:emissao-metadados-w3c}
+
+\section{Serviço de E-mails Transacionais (Resend)}
+
+Para a comunicação automatizada com destinatários por correio eletrônico, o projeto implementa o módulo \texttt{src/services/emailService.ts}, integrado ao SDK do serviço \textbf{Resend}. O envio utiliza as variáveis de ambiente \texttt{RESEND\_API\_KEY}, \texttt{RESEND\_FROM\_EMAIL} e \texttt{NEXT\_PUBLIC\_APP\_URL} e disponibiliza dois fluxos de mensagens HTML (Tabela~\ref{tab:emails-resend}):
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabularx}{\textwidth}{@{} >{\small\ttfamily\bfseries\color{VeriEmeraldDark}}l l >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Função} & \textbf{Destinatário} & \textbf{Finalidade e Link Gerado} \\
+    \midrule
+    notifyNewCredential & Titular cadastrado & Notifica o recebimento de uma nova credencial do esquema informado e inclui botão com link direto para \texttt{/dashboard}. \\
+    inviteExternalUser & E-mail externo & Convida um destinatário ainda não cadastrado na plataforma a criar sua conta gratuitamente por meio do link \texttt{/login?invite=<email>}. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Funções e templates implementados em \texttt{src/services/emailService.ts} via Resend.}
+  \label{tab:emails-resend}
+\end{table}
+
+\begin{verinota}[Estado atual de integração na emissão]
+No código atual, as funções \texttt{notifyNewCredential} e \texttt{inviteExternalUser} estão implementadas em \texttt{src/\allowbreak services/\allowbreak emailService.ts}, enquanto os fluxos de emissão (\texttt{issueCredential} e \texttt{/api/\allowbreak credentials/\allowbreak batch-issue}) exigem que o e-mail do destinatário já pertença a uma conta cadastrada na plataforma e ainda não disparam o envio automático por padrão.
+\end{verinota}
+
+% ------------------------------------------------------------------------------
+% 12. CAPÍTULO 9 — ENVELOPE CRIPTOGRÁFICO DO PDF CIFRADO E DECIFRAGEM
+% ------------------------------------------------------------------------------
+\chapter{Envelope Criptográfico do PDF Cifrado e Decifragem}
+
+Antes de trafegar até a plataforma ou permanecer armazenado no banco de dados PostgreSQL, todo PDF-credencial assinado pelo emissor é protegido por um \textbf{envelope criptográfico híbrido pós-quântico} baseado em \textbf{ML-KEM-768} (encapsulamento de chave resistente a computadores quânticos) e \textbf{AES-256-GCM} (cifragem simétrica autenticada). Esse mecanismo garante que apenas a carteira do titular destinatário — detentora da chave privada \textbf{ML-KEM-768} correspondente — consiga recuperar o arquivo PDF original.
+
+\section{Fluxo de Cifragem Ponta a Ponta no Envio}
+
+Quando o aplicativo assinador (ou o script de simulação \texttt{lib/upload-batch-credentials.js}) finaliza a assinatura da credencial e gera o PDF com manifesto embutido (Capítulo 5), ele executa as etapas abaixo antes de invocar \texttt{POST /api/signer/callback}:
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Cálculo do hash em claro (\texttt{pdfHash}):} calcula o resumo \textbf{SHA-256} sobre os bytes do PDF ainda sem criptografia de transporte. Esse hash é enviado nos metadados para viabilizar futuras consultas de \textit{Prova de Existência} em \texttt{/verify}.
+  \item \textbf{Obtenção da chave pública do titular:} consulta \texttt{GET /api/\allowbreak signer/\allowbreak recipient-key/\allowbreak [did]} para obter o \textit{DID Document} do destinatário, localiza a chave \texttt{ML-KEM-768} (\texttt{\#mlkem}) e decodifica \texttt{public\_key\_\allowbreak multibase} (de Base58btc para Base64url).
+  \item \textbf{Encapsulamento ML-KEM-768:} chama \texttt{core.mlkemEncapsulate} com \texttt{'ML-KEM-768'} e \texttt{recipientPubKeyBase64url}, gerando um segredo simétrico compartilhado de \textbf{32 bytes} (\texttt{sharedSecret}) e sua cápsula correspondente (\texttt{ciphertext} de \textbf{1.088 bytes}).
+  \item \textbf{Cifragem autenticada AES-256-GCM:} a função \texttt{core.\allowbreak aes256GcmEncrypt} cifra \texttt{pdfBytes} usando \texttt{sharedSecret}, produzindo o \texttt{nonce} (12 bytes), a tag de autenticação \texttt{authTag} (16 bytes) e o \texttt{ciphertext} do PDF.
+  \item \textbf{Empacotamento e envio:} concatena os segmentos no envelope binário composto e envia via \texttt{multipart/form-data} para \texttt{POST /api/signer/callback}, onde o servidor grava o buffer em \texttt{pdfFile} e altera o status da credencial para \textbf{Ativa} (\texttt{ACTIVE}).
+\end{enumerate}
+
+\section{Estrutura Binária do Envelope Armazenado}
+
+O arquivo binário armazenado no servidor e entregue para download como \texttt{credential\_\allowbreak <id>.pdf.enc} segue uma disposição sequencial fixa de cinco blocos, ilustrada na Figura~\ref{fig:envelope-mlkem} e detalhada na Tabela~\ref{tab:layout-envelope}.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[font=\sffamily\footnotesize]
+    % Caixas do layout binário (largura total = 15.2 cm)
+    \draw[fill=VeriInfoBg, draw=VeriInfoBorder, line width=0.8pt] (0,0) rectangle (2.1,1.6);
+    \node[align=center, font=\sffamily\bfseries\color{VeriInfoBorder}] at (1.05, 1.05) {Tamanho\\[-2pt]Cápsula};
+    \node[align=center, font=\ttfamily\scriptsize\color{VeriSlate}] at (1.05, 0.35) {4 bytes\\[-2pt](UInt32BE)};
+
+    \draw[fill=VeriEmeraldLight, draw=VeriEmerald, line width=0.8pt] (2.1,0) rectangle (6.2,1.6);
+    \node[align=center, font=\sffamily\bfseries\color{VeriEmeraldDark}] at (4.15, 1.05) {Cápsula ML-KEM-768};
+    \node[align=center, font=\ttfamily\scriptsize\color{VeriSlate}] at (4.15, 0.35) {1.088 bytes\\[-2pt](capsulaLength)};
+
+    \draw[fill=VeriAmberBg, draw=VeriAmberBorder, line width=0.8pt] (6.2,0) rectangle (8.3,1.6);
+    \node[align=center, font=\sffamily\bfseries\color{VeriAmberBorder}] at (7.25, 1.05) {Nonce};
+    \node[align=center, font=\ttfamily\scriptsize\color{VeriSlate}] at (7.25, 0.35) {12 bytes\\[-2pt](IV GCM)};
+
+    \draw[fill=VeriAmberBg, draw=VeriAmberBorder, line width=0.8pt] (8.3,0) rectangle (10.5,1.6);
+    \node[align=center, font=\sffamily\bfseries\color{VeriAmberBorder}] at (9.4, 1.05) {AuthTag};
+    \node[align=center, font=\ttfamily\scriptsize\color{VeriSlate}] at (9.4, 0.35) {16 bytes\\[-2pt](GCM Tag)};
+
+    \draw[fill=VeriBg, draw=VeriBorder, line width=0.8pt] (10.5,0) rectangle (15.2,1.6);
+    \node[align=center, font=\sffamily\bfseries\color{VeriSlate}] at (12.85, 1.05) {Ciphertext do PDF};
+    \node[align=center, font=\ttfamily\scriptsize\color{VeriMuted}] at (12.85, 0.35) {N bytes\\[-2pt](AES-256-GCM)};
+
+    % Offsets inferiores
+    \node[font=\ttfamily\scriptsize\color{VeriMuted}] at (0, -0.35) {0};
+    \node[font=\ttfamily\scriptsize\color{VeriMuted}] at (2.1, -0.35) {4};
+    \node[font=\ttfamily\scriptsize\color{VeriMuted}] at (6.2, -0.35) {1092};
+    \node[font=\ttfamily\scriptsize\color{VeriMuted}] at (8.3, -0.35) {1104};
+    \node[font=\ttfamily\scriptsize\color{VeriMuted}] at (10.5, -0.35) {1120};
+    \node[font=\ttfamily\scriptsize\color{VeriMuted}] at (15.2, -0.35) {1120+N};
+  \end{tikzpicture}
+  \caption{Layout binário do envelope criptográfico \texttt{credential\_<id>.pdf.enc} armazenado na plataforma.}
+  \label{fig:envelope-mlkem}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabularx}{\textwidth}{@{} >{\ttfamily\bfseries\color{VeriEmeraldDark}}l c c >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Campo} & \textbf{Offset} & \textbf{Tamanho} & \textbf{Função Criptográfica} \\
+    \midrule
+    tamanhoCapsula & \texttt{0} & 4 bytes & Inteiro sem sinal de 32 bits em \textit{Big Endian} (\texttt{UInt32BE}) indicando o comprimento da cápsula KEM (\texttt{1088}). \\
+    capsula & \texttt{4} & 1.088 bytes & Texto cifrado da encapsulação \textbf{ML-KEM-768} contendo o segredo compartilhado protegido pela chave pública do titular. \\
+    nonce & \texttt{1092} & 12 bytes & Vetor de inicialização (IV) único exigido pela cifra autenticada \textbf{AES-256-GCM}. \\
+    authTag & \texttt{1104} & 16 bytes & Código de autenticação de mensagem (GCM) que valida a integridade dos dados antes de liberar o texto plano. \\
+    ciphertext & \texttt{1120} & $N$ bytes & Conteúdo completo do PDF assinado (\texttt{\%PDF-...\%\%EOF}) cifrado simetricamente com os 32 bytes do segredo compartilhado. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Especificação dos campos do envelope binário \textbf{ML-KEM-768 + AES-256-GCM}.}
+  \label{tab:layout-envelope}
+\end{table}
+
+A Listagem~\ref{lst:encrypt-envelope} mostra a montagem exata desse buffer conforme implementada na função \texttt{encryptPdfMlkemEnvelope} em \texttt{lib/upload-batch-credentials.js}:
+
+\begin{lstlisting}[caption={Empacotamento do envelope binário em \texttt{lib/upload-batch-credentials.js}.},label={lst:encrypt-envelope}]
+// 1. Encapsula o segredo compartilhado de 32 bytes via ML-KEM-768
+const encapsulation = core.mlkemEncapsulate("ML-KEM-768", recipientPubKeyBase64url);
+const sharedSecret = core.base64urlDecode(encapsulation.sharedSecret);
+
+// 2. Cifra o PDF em claro com AES-256-GCM
+const encrypted = core.aes256GcmEncrypt(sharedSecret, pdfBytes);
+const capsulaRaw = core.base64urlDecode(encapsulation.ciphertext);
+
+// 3. Monta: [4 bytes tamanho][capsula][12 bytes nonce][16 bytes authTag][ciphertext]
+const combinedBuffer = Buffer.concat([
+  Buffer.alloc(4),
+  capsulaRaw,
+  Buffer.from(encrypted.nonce),
+  Buffer.from(encrypted.authTag),
+  Buffer.from(encrypted.ciphertext)
+]);
+combinedBuffer.writeUInt32BE(capsulaRaw.length, 0);
+\end{lstlisting}
+
+\section{Download e Remoção de PII no Servidor}
+
+O titular pode obter o envelope binário por dois canais:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Via Web (\texttt{GET /api/credentials/[id]/pdf}):} valida a sessão e que o usuário autenticado é o titular da credencial, aplica a regra de expiração lógica de \textbf{Retenção de PDFs} (retornando \texttt{HTTP 410 Gone} se expirado) e entrega o arquivo \texttt{credential\_<id>.pdf.enc}.
+  \item \textbf{Via Aplicativo Móvel (\texttt{GET /api/signer/download-pdf/[id]}):} autentica o titular via token M2M (\texttt{Bearer}) e entrega os mesmos bytes cifrados.
+\end{itemize}
+
+Em ambos os canais, no \textbf{primeiro download} (\texttt{pdfDownloadedAt} nulo), o servidor grava o instante da retirada e remove os atributos pessoais em claro de \texttt{vcPayload} no PostgreSQL, preservando apenas os metadados não sensíveis.
+
+\section{Decifragem Local pela Carteira do Titular}
+
+Para abrir e utilizar o documento baixado, a carteira do titular realiza o processo inverso ao do empacotamento, implementado para referência nos scripts \texttt{lib/decrypt-local-pdf.js} (decifragem de um arquivo \texttt{.pdf.enc} local) e \texttt{lib/simulate-mobile-download.js} (download via API seguido de decifragem automática).
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Abertura da carteira SQLCipher:} desbloqueia a base local (\texttt{core.walletOpen}) e obtém o DID ativo do titular.
+  \item \textbf{Fatiamento do envelope:} lê os 4 primeiros bytes com \texttt{readUInt32BE(0)} para obter \texttt{capsulaLength} e extrai \texttt{capsula}, \texttt{nonce} (12 bytes), \texttt{authTag} (16 bytes) e \texttt{ciphertext}.
+  \item \textbf{Decapsulação ML-KEM-768:} invoca \texttt{core.\allowbreak walletMlkemDecapsulate} com (\texttt{walletPath}, \texttt{walletPassword}, \texttt{holderDid}, \texttt{capsula\allowbreak Base64url}), utilizando a chave privada ML-KEM armazenada na carteira do titular para recuperar o segredo simétrico de 32 bytes. Caso o arquivo tenha sido cifrado para outra identidade, a operação é rejeitada.
+  \item \textbf{Decifragem AES-256-GCM:} a função \texttt{core.\allowbreak aes256GcmDecrypt} recebe \texttt{sharedSecret}, \texttt{ciphertext}, \texttt{nonce} e \texttt{authTag}, valida a tag de integridade e devolve os bytes do PDF original em claro (\texttt{\%PDF-...}).
+\end{enumerate}
+
+A Listagem~\ref{lst:decrypt-local} reproduz a rotina central de leitura do envelope e decifragem contida no arquivo \texttt{lib/\allowbreak decrypt-local-pdf.js}:
+
+\begin{lstlisting}[caption={Fatiamento do envelope e decifragem em \texttt{lib/decrypt-local-pdf.js}.},label={lst:decrypt-local}]
+const capsulaLength = encryptedPdfBuffer.readUInt32BE(0);
+const capsula = encryptedPdfBuffer.subarray(4, 4 + capsulaLength);
+const nonce = encryptedPdfBuffer.subarray(4 + capsulaLength, 4 + capsulaLength + 12);
+const authTag = encryptedPdfBuffer.subarray(4 + capsulaLength + 12, 4 + capsulaLength + 28);
+const ciphertext = encryptedPdfBuffer.subarray(4 + capsulaLength + 28);
+
+// Recupera a chave simétrica de 32 bytes com a chave privada ML-KEM-768 da wallet
+const capsulaBase64url = core.base64urlEncode(capsula);
+const recoveredSecretBase64url = core.walletMlkemDecapsulate(
+  walletPath,
+  walletPassword,
+  activeDidData.did,
+  capsulaBase64url
+);
+const sharedSecret = core.base64urlDecode(recoveredSecretBase64url);
+
+// Decifra e autentica o PDF original
+const decryptedBytes = core.aes256GcmDecrypt(sharedSecret, ciphertext, nonce, authTag);
+\end{lstlisting}
+
+Para decifrar manualmente um arquivo \texttt{.pdf.enc} baixado pela interface Web usando a carteira local de desenvolvimento, execute:
+
+\begin{lstlisting}[caption={Comando CLI para decifrar um arquivo \texttt{.pdf.enc} localmente.},label={lst:decrypt-cli}]
+node lib/decrypt-local-pdf.js caminho/para/credential_<id>.pdf.enc
+\end{lstlisting}
+
+\begin{veridica}[Relação com a verificação pública]
+O arquivo gerado pela decifragem local (com sufixo \texttt{\_decifrado.pdf} em \texttt{decrypt-\allowbreak local-\allowbreak pdf.js} ou prefixo \texttt{decrypted\_} em \texttt{simulate-\allowbreak mobile-\allowbreak download.js}) contém o PDF-credencial padrão descrito no \textbf{Capítulo 5} e já pode ser submetido diretamente à aba \textbf{Upload de PDF} do Verificador Público (\textbf{Capítulo 6}).
+\end{veridica}
+
+% ------------------------------------------------------------------------------
+% 13. CAPÍTULO 10 — API M2M PARA O APLICATIVO MÓVEL (/api/signer/*)
+% ------------------------------------------------------------------------------
+\chapter[API M2M (/api/signer/*) e Zero-Trust]{API M2M para o Aplicativo Móvel\\(\texttt{/api/signer/*}) e Autenticação Zero-Trust}
+
+A comunicação máquina a máquina (M2M) entre o aplicativo móvel assinador (atuando ora como \textbf{Emissor}, ora como \textbf{Titular}) e a plataforma Web do \textbf{VeriFile} ocorre por meio da família de endpoints \texttt{/api/signer/*}. Diferentemente das rotas Web protegidas por sessão OIDC (\textit{Auth.js}), essas rotas operam sob um modelo \textbf{Zero-Trust}, combinando um token de aplicação derivado por HMAC com uma \textbf{Prova de Posse (PoP)} criptográfica pós-quântica gerada no próprio dispositivo.
+
+\section{Camada Dupla de Autenticação Zero-Trust}
+
+Todas as requisições sensíveis da API móvel implementam validação em duas barreiras independentes (implementadas em \texttt{src/\allowbreak lib/\allowbreak signer-auth.ts} e nos handlers de \texttt{/api/signer/*}):
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Barreira 1 — Token \textit{Bearer} (\texttt{HMAC-SHA256}):} enviado no cabeçalho \texttt{Authorization: Bearer <token\_hex>}. O valor é um resumo hexadecimal de 64 caracteres (256 bits) calculado sobre o DID do usuário usando o segredo do servidor (\texttt{HMAC-SHA256(SIGNER\_SECRET, userDid)}).
+    \begin{itemize}
+      \item Na interface Web (aba \textit{Perfil e identidade} das Configurações, Capítulo 2), esse token é exibido após o pareamento para provisionamento no dispositivo.
+      \item O servidor suporta \textbf{rotação de segredos sem indisponibilidade} por meio da variável \texttt{SIGNER\_SECRETS} (lista separada por vírgulas): o primeiro segredo gera novos tokens, e a função \texttt{validateSignerToken} compara cada segredo ativo usando \texttt{crypto.timingSafeEqual} para mitigar ataques de temporização (\textit{timing attacks}).
+    \end{itemize}
+  \item \textbf{Barreira 2 — Credencial Efêmera de Prova de Posse (\texttt{x-signer-auth-credential}):} cabeçalho contendo uma credencial verificável efêmera em JSON codificada em \textbf{Base64}, assinada na hora com a chave privada \textbf{ML-DSA-65} mantida na carteira SQLCipher do usuário.
+    \begin{itemize}
+      \item O servidor extrai \texttt{credential.issuer\_did}, consulta o \textit{DID Document} registrado para aquele DID no PostgreSQL e valida a assinatura com \texttt{core.verifySignedCredential}.
+      \item \textbf{Prevenção de \textit{Replay Attack} (janela de 2 minutos):} a credencial deve conter o instante UTC atual em \texttt{subject.timestamp} (com tolerância máxima de \textbf{2 minutos} em relação ao relógio do servidor; na rota \texttt{recipient-key}, valida-se \texttt{credential.issued\_at} entre \texttt{-60s} e \texttt{+120s}) e a ação autorizada em \texttt{subject.action}.
+    \end{itemize}
+\end{enumerate}
+
+\begin{verinota}[Exigência de cabeçalhos por endpoint]
+Os endpoints de consulta e mutação de estado (\texttt{requests/pending}, \texttt{recipient-key}, \texttt{requests/offered/*} e \texttt{credentials/available}) exigem \textbf{ambos} os cabeçalhos (\texttt{Authorization} e \texttt{x-signer-auth-credential}). Já as rotas de transferência binária \texttt{POST /api/\allowbreak signer/\allowbreak callback} e \texttt{GET /api/\allowbreak signer/\allowbreak download-pdf/\allowbreak [id]} validam o token \texttt{Authorization: Bearer <HMAC>} correspondente ao DID do emissor ou do titular.
+\end{verinota}
+
+A Listagem~\ref{lst:pop-header} ilustra a montagem dos dois cabeçalhos de autenticação no aplicativo cliente (padrão adotado nos scripts de \texttt{lib/}):
+
+\begin{lstlisting}[caption={Construção do token \textit{Bearer} HMAC e da credencial efêmera PoP em ML-DSA-65.},label={lst:pop-header}]
+const timestamp = new Date().toISOString();
+const authData = { action: "pending_requests_auth", timestamp };
+const authSchema = core.createSchemaFromAttributes(authData, {
+  version: "1.0",
+  createdAt: timestamp
+});
+
+// Assina credencial efêmera localmente com a chave ML-DSA-65 da carteira
+const signedAuth = core.walletIssueCredentialFromSchema(
+  walletPath, walletPassword, signerDid, authSchema, authData,
+  { credentialId: `auth-${Date.now()}`, issuedAt: timestamp, visiblePaths: ["action", "timestamp"] }
+);
+
+const authHeaderBase64 = Buffer.from(JSON.stringify(signedAuth)).toString("base64");
+const bearerToken = crypto.createHmac("sha256", signerSecret).update(signerDid).digest("hex");
+\end{lstlisting}
+
+\section{Endpoints do Emissor (\textit{Issuer})}
+
+Quando o aplicativo móvel opera no papel de \textbf{Emissor}, consome três rotas principais para buscar solicitações aceitas pelos titulares, obter as chaves de cifragem e devolver os PDFs assinados e cifrados (Figura~\ref{fig:fluxo-m2m}).
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[font=\sffamily\footnotesize]
+    \draw[fill=VeriBg, draw=VeriBorder, rounded corners=4pt] (0,0) rectangle (15.4, 5.1);
+
+    % Atores no topo
+    \node[draw=VeriInfoBorder, fill=VeriInfoBg, rounded corners=3pt, minimum width=3.1cm, minimum height=0.75cm, align=center, font=\sffamily\bfseries\color{VeriInfoBorder}] (holder) at (1.9, 4.45) {App do Titular};
+    \node[draw=VeriSlate, fill=white, rounded corners=3pt, minimum width=3.4cm, minimum height=0.75cm, align=center, font=\sffamily\bfseries\color{VeriSlate}] (api) at (7.7, 4.45) {API \texttt{/api/signer/*}};
+    \node[draw=VeriEmerald, fill=VeriEmeraldLight, rounded corners=3pt, minimum width=3.1cm, minimum height=0.75cm, align=center, font=\sffamily\bfseries\color{VeriEmeraldDark}] (issuer) at (13.5, 4.45) {App do Emissor};
+
+    % Linhas de vida verticais
+    \draw[dashed, color=VeriInfoBorder!60] (1.9, 4.05) -- (1.9, 0.25);
+    \draw[dashed, color=VeriBorder] (7.7, 4.05) -- (7.7, 0.25);
+    \draw[dashed, color=VeriEmerald!70] (13.5, 4.05) -- (13.5, 0.25);
+
+    % 1. Titular lista ofertas
+    \draw[->, thick, color=VeriInfoBorder] (1.9, 3.55) -- (7.7, 3.55) node[midway, above=1pt, font=\scriptsize] {\texttt{GET /requests/offered}};
+    % 2. Titular aceita oferta
+    \draw[->, thick, color=VeriInfoBorder] (1.9, 2.85) -- (7.7, 2.85) node[midway, above=1pt, font=\scriptsize] {\texttt{POST .../accept} (OFFERED $\rightarrow$ PENDING)};
+    % 3. Emissor busca pendências
+    \draw[->, thick, color=VeriEmeraldDark] (13.5, 2.45) -- (7.7, 2.45) node[midway, above=1pt, font=\scriptsize] {\texttt{GET /requests/pending}};
+    % 4. Emissor busca chave ML-KEM
+    \draw[->, thick, color=VeriEmeraldDark] (13.5, 1.75) -- (7.7, 1.75) node[midway, above=1pt, font=\scriptsize] {\texttt{GET /recipient-key/[did]}};
+    % 5. Emissor envia PDF cifrado
+    \draw[->, thick, color=VeriEmeraldDark] (13.5, 1.05) -- (7.7, 1.05) node[midway, above=1pt, font=\scriptsize] {\texttt{POST /callback} (PDF $\rightarrow$ ACTIVE)};
+    % 6. Titular baixa PDF cifrado
+    \draw[->, thick, color=VeriInfoBorder] (7.7, 0.50) -- (1.9, 0.50) node[midway, above=1pt, font=\scriptsize] {\texttt{GET /credentials/available} e \texttt{/download-pdf}};
+  \end{tikzpicture}
+  \caption{Visão geral das trocas M2M entre Titular, API do VeriFile e Emissor.}
+  \label{fig:fluxo-m2m}
+\end{figure}
+
+\subsection{\texttt{GET /api/signer/requests/pending}}
+
+Lista todas as credenciais com status \textbf{Pendente} (\texttt{PENDING}) emitidas pelo DID autenticado que já foram aceitas pelos respectivos titulares e aguardam assinatura digital.
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Ação exigida na PoP:} \texttt{subject.action = "pending\_requests\_auth"}.
+  \item \textbf{Resposta (\texttt{200 OK}):} vetor JSON ordenado por data de emissão contendo \texttt{requestId}, \texttt{createdAt}, \texttt{issuer} (\texttt{did} e \texttt{name}), \texttt{unsignedPayload} (já preenchido com o DID do emissor e \texttt{credentialSubject.id} com o DID do titular) e \texttt{batchId} (ou \texttt{null} para emissões individuais).
+\end{itemize}
+
+\subsection{\texttt{GET /api/signer/recipient-key/[did]}}
+
+Retorna o \textit{DID Document} público de um titular específico (identificado pelo parâmetro de rota \texttt{[did]}) para que o aplicativo emissor extraia a chave pública \textbf{ML-KEM-768} antes de encapsular o PDF.
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Validação temporal:} verifica se \texttt{credential.issued\_at} encontra-se dentro da janela permitida (\texttt{-60s} a \texttt{+120s}).
+  \item \textbf{Resposta:} retorna o JSON do \texttt{didDocument} do destinatário (\texttt{200 OK}) ou \texttt{404 Not Found} caso o DID não esteja cadastrado.
+\end{itemize}
+
+\subsection{\texttt{POST /api/signer/callback}}
+
+Recebe o arquivo PDF já assinado com \textbf{ML-DSA-65} e encapsulado no envelope \textbf{ML-KEM-768 + AES-256-GCM} (Capítulo 9), concluindo a emissão na plataforma.
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Formato da requisição:} \texttt{multipart/form-data} com dois campos:
+    \begin{itemize}
+      \item \texttt{metadata}: string JSON contendo \texttt{requestId}, \texttt{issuerDid}, \texttt{recipientDid}, \texttt{timestamp}, \texttt{pdfHash} (SHA-256 do PDF em claro), \texttt{schemaId} e \texttt{expirationDate}.
+      \item \texttt{file}: binário do envelope criptografado.
+    \end{itemize}
+  \item \textbf{Regras e respostas:} valida o \texttt{Bearer} do \texttt{issuerDid} e confirma que a credencial ainda está em \texttt{PENDING} (retornando \texttt{409 Conflict} se já tiver sido processada). Ao gravar \texttt{metadata}, \texttt{pdfFile} e \texttt{pdfHash}, muda o status para \textbf{Ativa} (\texttt{ACTIVE}) e retorna \texttt{201 Created}.
+\end{itemize}
+
+\section{Endpoints do Titular (\textit{Holder})}
+
+Quando utilizado pelo \textbf{Titular}, o aplicativo móvel interage com seis endpoints para consultar ofertas, aceitar ou rejeitar solicitações e baixar seus PDFs cifrados:
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabularx}{\textwidth}{@{} >{\small\ttfamily\bfseries\color{VeriEmeraldDark}\raggedright\arraybackslash}p{4.6cm} >{\small\ttfamily\raggedright\arraybackslash}p{3.6cm} >{\small\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Método e Rota} & \textbf{Action na PoP} & \textbf{Finalidade e Comportamento} \\
+    \midrule
+    GET /api/signer/\allowbreak requests/offered & offered\_\allowbreak requests\_auth & Lista ofertas em status \texttt{OFFERED} destinadas ao DID autenticado (incluindo \texttt{batchId} quando em lote). \\
+    POST /api/signer/\allowbreak requests/offered/\allowbreak [id]/accept & accept\_\allowbreak credential\_auth\textsuperscript{*} & Aceita uma oferta individual (\texttt{OFFERED} $\rightarrow$ \texttt{PENDING}), validando que o DID autenticado é o titular. \\
+    POST /api/signer/\allowbreak requests/offered/\allowbreak [id]/reject & reject\_\allowbreak credential\_auth\textsuperscript{*} & Rejeita uma oferta individual (\texttt{OFFERED} $\rightarrow$ \texttt{REJECTED}). \\
+    POST /api/signer/\allowbreak requests/offered/\allowbreak batch-accept & batch\_\allowbreak accept\_auth\textsuperscript{*} & Aceita múltiplas ofertas de uma só vez por \texttt{batchId}, por lista \texttt{credentialIds} ou todas as ofertas se o corpo JSON vier vazio. \\
+    GET /api/signer/\allowbreak credentials/\allowbreak available & available\_\allowbreak credentials\_auth & Lista credenciais em status \texttt{ACTIVE} do titular que ainda possuem \texttt{pdfFile} disponível no banco. \\
+    GET /api/signer/\allowbreak download-pdf/[id] & \textnormal{(Apenas Bearer HMAC)} & Baixa o envelope binário \texttt{credential\_<id>.pdf.enc} e, no 1º download, grava \texttt{pdfDownloadedAt} removendo o PII de \texttt{vcPayload}. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Endpoints M2M voltados ao aplicativo móvel do Titular (\textit{Holder}). \textsuperscript{*}Os endpoints de aceite/rejeição também aceitam \texttt{offered\_requests\_auth}, \texttt{accept\_offered\_auth} ou \texttt{reject\_offered\_auth} conforme a rota.}
+  \label{tab:endpoints-holder-m2m}
+\end{table}
+
+\begin{veriatencao}[Códigos HTTP e tratamento de erros na integração]
+Falhas de cabeçalho ausente, assinatura ML-DSA-65 inválida, token \textit{Bearer} incorreto ou timestamp fora da janela de 2 minutos retornam \textbf{\texttt{401 Unauthorized}}. Tentativas de aceitar ou rejeitar ofertas de outro titular retornam \textbf{\texttt{403 Forbidden}}, credenciais em status incompatível retornam \textbf{\texttt{400 Bad Request}} (ou \textbf{\texttt{409 Conflict}} no callback), e recursos inexistentes retornam \textbf{\texttt{404 Not Found}}.
+\end{veriatencao}
+
+% ============================================================================
+% CAPÍTULO 11 — PAREAMENTO DID E APIS REST DE DIDS E SCHEMAS
+% ============================================================================
+\chapter[Pareamento DID e APIs REST]{Protocolo de Pareamento DID\\e APIs REST de DIDs e Schemas}
+
+\noindent Este capítulo detalha o protocolo criptográfico responsável por vincular a identidade descentralizada (DID) gerada na carteira móvel do usuário à sua conta Web no VeriFile (\texttt{/api/v1/\allowbreak did-pairings/*}), bem como a interface programática REST para resolução segura de DIDs (com desafio-resposta M2M) e gerenciamento de esquemas de credenciais.
+
+% ----------------------------------------------------------------------------
+\section{Protocolo de Pareamento DID (\texttt{/api/v1/did-pairings/*})}
+% ----------------------------------------------------------------------------
+
+Conforme apresentado no Capítulo~2, o usuário acessa \texttt{/settings} após completar o seu CPF e aciona a geração de um QR Code de pareamento. Esse processo executa um \textit{handshake} em duas etapas entre o navegador autenticado, o servidor VeriFile e o aplicativo móvel (simulado em desenvolvimento pelo script \texttt{lib/complete-pairing.js}).
+
+\subsection{Etapa 1 — Criação do Desafio (\texttt{POST /api/v1/did-pairings})}
+
+A geração do desafio exige sessão Web autenticada via \texttt{auth()} (retornando \texttt{401 Unauthorized} caso contrário). O servidor aplica ainda duas pré-condições obrigatórias:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Cadastro completo (\texttt{403 Forbidden}):} o usuário deve possuir um \texttt{cpf} cadastrado na base; caso contrário, a requisição é rejeitada com \texttt{"User registration not complete"}.
+  \item \textbf{Unicidade do vínculo (\texttt{409 Conflict}):} se a conta já tiver um \texttt{did} ou \texttt{didDocument} associado, o pareamento é bloqueado (\texttt{"DID already paired"}), preservando a imutabilidade da identidade vinculada.
+\end{itemize}
+
+\noindent Estando apto, o servidor gera um identificador de pareamento único \texttt{pairingId} (16 bytes aleatórios em hexadecimal), um \texttt{nonce} criptográfico (32 bytes aleatórios em \textit{base64url}) e define expiração de \textbf{10 minutos} (\texttt{expiresAt}). Dentro de uma transação atômica no Prisma (\texttt{\$transaction}), quaisquer desafios anteriores em estado \texttt{PENDING} daquele usuário são cancelados (\texttt{CANCELLED}) e o novo registro \texttt{DidPairingChallenge} é persistido, retornando status \texttt{201 Created} com \texttt{\{ id, pairingId, nonce, expiresAt \}}. A interface Web combina esses dados ao \texttt{userId}, ao \texttt{email} e ao \texttt{endpoint} da API para renderizar o QR Code.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  actor/.style={
+    draw=VeriEmeraldDark, fill=VeriEmeraldLight, rounded corners=4pt,
+    minimum width=3.2cm, minimum height=0.9cm, align=center,
+    font=\small\bfseries, text=VeriEmeraldDark
+  },
+  msg/.style={->, >=latex, thick, draw=VeriEmeraldDark},
+  msgback/.style={->, >=latex, thick, dashed, draw=VeriSlate}
+]
+  \node[actor] (web) at (0,0) {Navegador Web\\(Sessão OIDC)};
+  \node[actor] (srv) at (5.8,0) {Servidor VeriFile\\(\texttt{/api/v1/did-pairings})};
+  \node[actor] (mob) at (11.6,0) {App Móvel / Carteira\\(SQLCipher)};
+
+  \draw[draw=VeriBorder, thick] (0,-0.5) -- (0,-8.8);
+  \draw[draw=VeriBorder, thick] (5.8,-0.5) -- (5.8,-8.8);
+  \draw[draw=VeriBorder, thick] (11.6,-0.5) -- (11.6,-8.8);
+
+  \draw[msg] (0,-1.3) -- node[above, font=\scriptsize, align=center] {1. \texttt{POST /api/v1/did-pairings}} (5.8,-1.3);
+  \draw[msgback] (5.8,-2.3) -- node[above, font=\scriptsize, align=center] {2. \texttt{201}: \texttt{pairingId}, \texttt{nonce}\\\texttt{expiresAt} (10 min)} (0,-2.3);
+  \draw[msg] (0,-3.3) -- node[above, font=\scriptsize, align=center] {3. QR Code (payload JSON + \texttt{email}/\texttt{userId})} (11.6,-3.3);
+
+  \node[draw=VeriEmerald, fill=VeriBg, rounded corners=3pt, text width=4.0cm, align=center, font=\scriptsize] at (11.6,-4.4)
+    {Gera/lê DID + chaves\\ML-DSA-65 e ML-KEM-768\\e assina prova do desafio};
+
+  \draw[msg] (11.6,-6.0) -- node[above, font=\scriptsize, align=center] {4. \texttt{POST .../complete}\\(\texttt{did} + \texttt{didDocument} + \texttt{proof})} (5.8,-6.0);
+
+  \node[draw=VeriEmerald, fill=VeriBg, rounded corners=3pt, text width=4.6cm, align=center, font=\scriptsize] at (5.8,-7.1)
+    {Valida TTL, \texttt{verifyDidDocument},\\prova ML-DSA-65 e grava vínculo};
+
+  \draw[msgback] (5.8,-8.5) -- node[above, font=\scriptsize, align=center] {5. \texttt{200}: \texttt{paired: true}\\\texttt{bearerToken} (HMAC)} (11.6,-8.5);
+\end{tikzpicture}
+\caption{Diagrama de sequência do handshake de pareamento DID via QR Code e assinatura ML-DSA-65.}
+\end{figure}
+
+\subsection{Etapa 2 — Conclusão e Prova de Posse (\texttt{.../complete})}
+
+Ao ler o QR Code, o aplicativo móvel cria ou abre sua carteira SQLCipher local (\texttt{core.\allowbreak walletCreate} / \texttt{core.\allowbreak walletOpen}), garante a existência de um DID pós-quântico (\texttt{core.\allowbreak walletCreateDid} com algoritmos \texttt{mldsa: "ML-DSA-65"} e \texttt{mlkem: "ML-KEM-768"}) e envia uma requisição \texttt{POST} para concluir o pareamento. O servidor aceita o envio tanto de uma sessão Web autenticada quanto diretamente do dispositivo móvel, aplicando verificações rigorosas em cascata:
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Coerência de parâmetros (\texttt{400 Bad Request}):} exige que \texttt{did} inicie com o prefixo \texttt{"did:"} e que eventual campo \texttt{pairingId} no corpo coincida exatamente com o parâmetro de rota.
+  \item \textbf{Autorização do solicitante (\texttt{401} / \texttt{403}):} se houver sessão Web ativa, o \texttt{userId} da sessão deve coincidir com o dono do desafio (\texttt{403}); na chamada direta pelo aplicativo móvel (sem cookie de sessão), exige-se que \texttt{userId} ou \texttt{email} no corpo corresponda ao titular do desafio (\texttt{401} se ausente, \texttt{403} se divergente).
+  \item \textbf{Estado e janela de validade (\texttt{409} / \texttt{410}):} desafios que não estejam em \texttt{PENDING} retornam \texttt{409 Conflict}; se \texttt{now > expiresAt}, o registro é marcado como \texttt{EXPIRED} na base e o servidor responde \textbf{\texttt{410 Gone}}. Caso um \texttt{nonce} seja enviado no corpo, deve coincidir com o nonce do desafio (\texttt{400}).
+  \item \textbf{Validação estrutural e criptográfica do DID (\texttt{400}):} caso \texttt{didDocument} seja omitido, o servidor constrói um documento padrão com base nas chaves informadas; em seguida extrai as chaves públicas \texttt{ML-DSA-65} e \texttt{ML-KEM-768} (de \texttt{keys} ou de \texttt{verificationMethod}) e executa \texttt{verifyDidDocument(...)}.
+  \item \textbf{Verificação da assinatura do desafio (\texttt{400}):} quando acompanhado de \texttt{proof.proofValue} e chave pública ML-DSA, o servidor valida a assinatura por meio de \texttt{verifyPairing\allowbreak ChallengeProof(...)} sobre o objeto canônico \texttt{\{ pairingId, nonce, expiresAt, did \}} com o domínio criptográfico \texttt{context: "did-pairing-challenge"}.
+\end{enumerate}
+
+\noindent Aprovadas todas as validações, uma transação atômica altera o status do desafio para \texttt{COMPLETED} (registrando \texttt{usedAt}) e grava na tabela do usuário os campos \texttt{did}, \texttt{didPublicKey} (ML-DSA), \texttt{didMlkemKey} (ML-KEM), \texttt{didDocument} e \texttt{didPairedAt}. Por fim, o servidor calcula o token \textit{Bearer} por meio de \texttt{generateSignerToken(did)} e devolve \texttt{200 OK} com \texttt{\{ paired: true, \allowbreak did, \allowbreak status: "ACTIVE", \allowbreak pairedAt, \allowbreak bearerToken \}}. Esse token HMAC é salvo na carteira móvel para autenticar futuras chamadas às rotas \texttt{/api/signer/*} e de busca de DIDs.
+
+\begin{veridica}[Simulação de pareamento em ambiente de testes]
+Em desenvolvimento, o script \texttt{lib/complete-pairing.js} implementa integralmente o lado móvel deste handshake: aceita o JSON do QR Code via argumento, abre ou cria o banco SQLCipher informado em \texttt{-{}-wallet}, gera ou reutiliza o DID pós-quântico, assina o desafio e envia o \texttt{POST /api/v1/did-pairings/[pairingId]/complete}, imprimindo o \texttt{bearerToken} retornado.
+\end{veridica}
+
+% ----------------------------------------------------------------------------
+\section{Consulta M2M de DIDs com Desafio-Resposta}
+% ----------------------------------------------------------------------------
+
+Quando uma aplicação externa ou o aplicativo móvel do emissor precisa resolver o DID e o Documento DID de um titular a partir de seu CPF, e-mail ou próprio identificador \texttt{did:...} via \texttt{/api/dids/search/*}, a plataforma exige um fluxo M2M em dois passos protegido por desafio-resposta e prova de posse em ML-DSA-65, prevenindo enumeração não autorizada de usuários.
+
+\subsection{Passo 1 — Solicitação do Desafio de Busca}
+
+No endpoint \texttt{POST /api/dids/search/challenge}, o cliente autenticador envia um corpo JSON contendo \texttt{\{ "requesterId": "\textless id\_ou\_did\textgreater" \}} acompanhado do cabeçalho \texttt{Authorization: Bearer \textless HMAC\textgreater}. O servidor localiza o solicitante por ID interno ou DID (\texttt{404} se inexistente), confirma que ele já possui um DID pareado (\texttt{403} caso contrário) e valida o token HMAC contra \texttt{requester.did} via \texttt{validateSignerToken}. Estando válido, gera um \texttt{nonce} aleatório de 32 bytes (\textit{base64url}), define validade de \textbf{5 minutos} e cria o registro \texttt{DidSearchChallenge} (\texttt{PENDING}), retornando \texttt{201 Created} com \texttt{\{ id, nonce, expiresAt \}}.
+
+\subsection{Passo 2 — Execução da Consulta Autenticada (\texttt{GET /api/dids/search})}
+
+De posse do \texttt{id} e do \texttt{nonce} do desafio, o cliente assina uma credencial efêmera de autenticação contendo \texttt{subject.action = "did\_search\_auth"} e \texttt{subject.nonce = <nonce>} com sua chave privada ML-DSA-65 e realiza a consulta \texttt{GET} informando exatamente um parâmetro de busca (\texttt{?cpf=}, \texttt{?email=} ou \texttt{?did=}) e os quatro cabeçalhos obrigatórios:
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.9cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Cabeçalho / Parâmetro} & \textbf{Finalidade e Regra de Validação} \\
+\midrule
+\texttt{authorization} & \texttt{Bearer \textless HMAC\textgreater} validado contra o DID do solicitante via \texttt{validateSignerToken}. \\
+\texttt{x-requester-id} & ID interno ou DID do usuário/sistema que requisita a consulta. \\
+\texttt{x-challenge-id} & Identificador \texttt{id} do \texttt{DidSearchChallenge} emitido no Passo 1 (deve pertencer ao solicitante e estar \texttt{PENDING} dentro do prazo de 5 min). \\
+\texttt{x-signer-auth-\allowbreak credential} & Credencial efêmera assinada em ML-DSA-65 com \texttt{issuer\_did == requester.did}, \texttt{subject.action == "did\_search\_auth"} e \texttt{subject.nonce == challenge.nonce}. \\
+\texttt{?cpf= | ?email= | ?did=} & Critério de busca do usuário alvo na base de dados (\texttt{400} se nenhum for informado). \\
+\bottomrule
+\end{tabularx}
+\caption{Cabeçalhos e parâmetros de consulta do endpoint \texttt{GET /api/dids/search}.}
+\end{table}
+
+\noindent Após verificar a assinatura pós-quântica com \texttt{core.verifySignedCredential}, o servidor consome o desafio marcando-o como \texttt{COMPLETED} (\texttt{usedAt}), impedindo ataques de repetição (\textit{replay}). Em seguida localiza o usuário alvo com DID ativo (retornando \texttt{404} caso não exista ou não possua DID pareado) e devolve \texttt{200 OK} com \texttt{\{ did, didDocument, ipfsCid, pinataFileId, publishedAt, ipfsUrl \}}.
+
+% ----------------------------------------------------------------------------
+\section{Endpoints REST de DIDs e Schemas}
+% ----------------------------------------------------------------------------
+
+Além das rotas especializadas de pareamento e busca M2M, o VeriFile disponibiliza os endpoints REST \texttt{/api/dids/*} e \texttt{/api/schemas/*}, protegidos por sessão Web (\texttt{auth()}), para registro programático, leitura de documentos DID e ciclo de vida completo de esquemas JSON.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.32}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.7cm} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Endpoint} & \textbf{Autenticação} & \textbf{Comportamento e Regras Principais} \\
+\midrule
+\texttt{POST /api/dids} & Sessão Web & Registra \texttt{\{ did, publicKey, didDocument \}} na conta autenticada (\texttt{201 Created}). Exige prefixo \texttt{did:} (\texttt{400}) e bloqueia alteração caso a conta ou o DID já estejam registrados (\texttt{409 Conflict}). \\
+\texttt{GET /api/dids/[id]} & Sessão Web & Consulta o Documento DID e metadados IPFS pelo ID interno do usuário (\texttt{200 OK}). Retorna \texttt{404 Not Found} tanto para usuário inexistente quanto para usuário sem DID registrado. \\
+\texttt{GET /api/schemas} & Sessão Web & Lista esquemas visíveis ao usuário, aceitando filtros \texttt{?mine=true} e \texttt{?visibility=PUBLIC|\allowbreak PRIVATE}. Nunca expõe esquemas \texttt{PRIVATE} de terceiros e inclui \texttt{ipfsUrl} quando publicado. \\
+\texttt{POST /api/schemas} & Sessão Web & Cria um novo modelo com \texttt{\{ name, description, jsonSchema \}} (\texttt{201 Created}), inicializado por padrão como \texttt{PRIVATE} e armazenamento \texttt{LOCAL}. \\
+\texttt{GET /api/schemas/[id]} & Sessão Web & Retorna a definição completa e \texttt{ipfsUrl} do esquema (\texttt{200 OK}), retornando \texttt{404} caso o esquema seja \texttt{PRIVATE} de outro usuário. \\
+\texttt{PATCH /api/schemas/[id]} & Sessão Web (Criador) & Permite edição apenas ao criador (\texttt{403} para terceiros). Após \texttt{publishedAt} preenchido, \texttt{name}, \texttt{description} e \texttt{jsonSchema} tornam-se imutáveis (\texttt{400}), mantendo apenas \texttt{visibility} editável. \\
+\texttt{POST /api/schemas/\allowbreak[id]/publish} & Sessão Web (Criador) & Restrito ao criador (\texttt{403}) e bloqueado se já publicado (\texttt{400}). Atualiza \texttt{storageLocation} para \texttt{IPFS} e preenche \texttt{ipfsCid} e \texttt{publishedAt}. \\
+\bottomrule
+\end{tabularx}
+\caption{Resumo dos endpoints REST de gestão de DIDs e Schemas.}
+\end{table}
+
+\begin{verinota}[Publicação REST versus publicação real no Pinata IPFS]
+Na implementação atual, a rota REST \texttt{POST /api/schemas/[id]/publish} utiliza o gerador interno \texttt{generateMockIpfsCid()} para simular um CID no formato \texttt{Qm...} (útil em testes automatizados). Já na interface Web do catálogo de esquemas, o botão de publicação aciona a \textit{Server Action} \texttt{publishSchema} (\texttt{src/app/actions/schema-actions.ts}), que realiza o envio efetivo do JSON ao gateway Pinata IPFS.
+\end{verinota}
+
+% ============================================================================
+% CAPÍTULO 12 — INSTALAÇÃO, CONFIGURAÇÃO DE AMBIENTE E DEPLOY
+% ============================================================================
+\chapter[Instalação, Ambiente e Deploy]{Guia de Instalação, Configuração\\de Ambiente e Deploy}
+
+\noindent Este capítulo reúne os procedimentos necessários para preparar o ambiente de execução do VeriFile (em desenvolvimento local ou em servidor de produção), abrangendo pré-requisitos de sistema, orquestração do banco PostgreSQL~16 com Docker, parametrização das variáveis do arquivo \texttt{.env} (incluindo rotação de segredos M2M), sincronização do esquema Prisma e rotinas de \textit{build} e publicação.
+
+% ----------------------------------------------------------------------------
+\section{Pré-requisitos e Infraestrutura (\texttt{docker-compose.yml})}
+% ----------------------------------------------------------------------------
+
+A aplicação Web do VeriFile é construída sobre \textbf{Next.js 16} (\texttt{16.2.4}, App Router), \textbf{React 19} (\texttt{19.2.4}), \textbf{TypeScript 5} e \textbf{Prisma 7} (\texttt{7.8.0}), integrando-se ao módulo nativo pós-quântico \texttt{lib/ssi\_pq\_core.node}. Para instalar e executar a plataforma, o ambiente deve atender aos seguintes requisitos:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Node.js 20 ou superior:} recomendado para compatibilidade com Next.js~16, Prisma~7 e carregamento do módulo nativo \texttt{ssi\_pq\_core.node}.
+  \item \textbf{Docker e Docker Compose:} utilizados para provisionar o banco de dados relacional \textbf{PostgreSQL~16} sem necessidade de instalação nativa no sistema operacional.
+  \item \textbf{Conta no Google Cloud Console:} obrigatória para geração das credenciais OAuth~2.0 / OIDC usadas na autenticação Web (\texttt{/login}).
+  \item \textbf{Contas opcionais no Resend e no Pinata:} recomendadas quando se deseja habilitar o envio efetivo de e-mails transacionais (Resend) e a publicação de esquemas e Documentos DID em rede IPFS (Pinata).
+\end{itemize}
+
+\subsection{Clonagem, Dependências e Banco PostgreSQL 16}
+
+Após clonar o repositório e acessar o diretório \texttt{web-ssiaas}, instale as dependências de Node.js e suba o serviço de banco de dados definido em \texttt{docker-compose.yml}:
+
+\begin{lstlisting}[language=bash, caption={Instalação das dependências e inicialização do PostgreSQL 16 via Docker Compose.}]
+git clone https://github.com/arlindoconceicao/vertex.git
+cd vertex/web-ssiaas
+npm install
+docker compose up -d
+\end{lstlisting}
+
+\noindent O arquivo \texttt{docker-compose.yml} cria o contêiner \texttt{vertex\_postgres} baseado na imagem oficial \texttt{postgres:\allowbreak 16}, expondo a porta~\texttt{5432} com persistência no volume Docker \texttt{postgres\_data} e as credenciais padrão \texttt{POSTGRES\_USER=\allowbreak vertex\_user}, \texttt{POSTGRES\_PASSWORD=\allowbreak vertex\_pass} e \texttt{POSTGRES\_DB=\allowbreak vertex\_db}. Em reinicializações posteriores do sistema, o contêiner já criado pode ser reativado diretamente com \texttt{docker start vertex\_postgres}.
+
+% ----------------------------------------------------------------------------
+\section{Configuração das Variáveis de Ambiente (\texttt{.env})}
+% ----------------------------------------------------------------------------
+
+O repositório disponibiliza o modelo \texttt{.env.example}, que deve ser copiado para \texttt{.env} na raiz de \texttt{web-ssiaas} (\texttt{cp .env.example .env}). Todas as integrações externas e chaves de segurança da plataforma são controladas por essas variáveis, detalhadas na Tabela~12.1.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Variável} & \textbf{Categoria} & \textbf{Função e Observações de Configuração} \\
+\midrule
+\texttt{DATABASE\_URL} & Banco de Dados & String de conexão PostgreSQL consumida por \texttt{src/lib/prisma.ts} e \texttt{prisma.config.ts} (ex.: \texttt{postgresql://\allowbreak vertex\_user:\allowbreak vertex\_pass@\allowbreak localhost:5432/\allowbreak vertex\_db}). \\
+\texttt{AUTH\_SECRET} & Auth.js v5 & Segredo criptográfico das sessões e cookies do Auth.js. Recomenda-se gerar com \texttt{openssl rand -base64 32}. \\
+\texttt{AUTH\_GOOGLE\_ID} & OAuth Google & \textit{Client ID} obtido no Google Cloud Console (aplicação Web), lido por \texttt{src/auth.ts}. \\
+\texttt{AUTH\_GOOGLE\_SECRET} & OAuth Google & \textit{Client Secret} do aplicativo OAuth~2.0 no Google Cloud Console. \\
+\texttt{NEXT\_PUBLIC\_APP\_URL} & URL Pública & Endereço base da plataforma (padrão \texttt{http://localhost:3000}), usado em links de convite de e-mail e metadados de emissão. \\
+\texttt{RESEND\_API\_KEY} & Resend (E-mail) & Chave de API do serviço Resend (\texttt{src/services/emailService.ts}) para disparo de notificações e convites. \\
+\texttt{RESEND\_FROM\_EMAIL} & Resend (E-mail) & Endereço remetente dos e-mails transacionais (padrão \texttt{onboarding@resend.dev} em desenvolvimento). \\
+\texttt{SIGNER\_SECRETS} & Segurança M2M & Lista separada por vírgulas de segredos HMAC-SHA256 com suporte a rotação de chaves sem indisponibilidade. Tem precedência exclusiva sobre \texttt{SIGNER\_SECRET}. \\
+\texttt{SIGNER\_SECRET} & Segurança M2M & Segredo único utilizado como \textit{fallback} quando \texttt{SIGNER\_SECRETS} não está definido no ambiente. \\
+\texttt{CRON\_SECRET} & Tarefas Cron & Segredo Bearer exigido por \texttt{/api/cron/\allowbreak cleanup-pdfs} e \texttt{/api/cron/\allowbreak cleanup-credentials} (\texttt{Authorization: \allowbreak Bearer \textless CRON\_SECRET\textgreater}). \\
+\texttt{GATEWAY\_PINATA} & Pinata IPFS & Domínio do gateway dedicado Pinata (ex.: \texttt{meu-gateway.\allowbreak mypinata.cloud}); se ausente, rotas de leitura usam \texttt{gateway.pinata.cloud}. \\
+\texttt{JWT\_PINATA} & Pinata IPFS & Token JWT da API Pinata (permissões recomendadas: \texttt{org:files:read} e \texttt{org:files:write}), usado exclusivamente no servidor (\texttt{src/lib/pinata.ts}). \\
+\bottomrule
+\end{tabularx}
+\caption{Variáveis de ambiente suportadas pelo VeriFile (\texttt{.env.example}).}
+\end{table}
+
+\subsection{Credenciais Google OAuth e Sessões em Banco (\texttt{Auth.js v5})}
+
+Na configuração central de autenticação (\texttt{src/auth.ts}), o VeriFile utiliza \texttt{PrismaAdapter} e força a estratégia \texttt{session: \{ strategy: "database" \}}. Diferentemente de sessões puramente baseadas em JWT no cookie, a persistência das sessões nas tabelas \texttt{Account}, \texttt{Session} e \texttt{User} do PostgreSQL garante controle centralizado e permite que o callback de sessão exponha o \texttt{id} e o \texttt{cpf} do usuário em tempo real para o bloqueio de cadastro incompleto.
+
+\noindent Para obter \texttt{AUTH\_GOOGLE\_ID} e \texttt{AUTH\_GOOGLE\_SECRET} no \textbf{Google Cloud Console}:
+\begin{enumerate}[leftmargin=1.5em]
+  \item Crie ou selecione um projeto e acesse \textbf{APIs \& Services} $\rightarrow$ \textbf{Credentials} $\rightarrow$ \textbf{Create Credentials} $\rightarrow$ \textbf{OAuth Client ID}.
+  \item Selecione o tipo \textbf{Web Application}.
+  \item Em \textbf{Authorized redirect URIs}, cadastre a rota de retorno do Auth.js:\\ \texttt{http://localhost:3000/api/auth/callback/google} (em produção, adicione o domínio HTTPS correspondente).
+  \item Copie o \textbf{Client ID} e o \textbf{Client Secret} gerados para o arquivo \texttt{.env}.
+\end{enumerate}
+
+\subsection{Segurança M2M e Rotação de Chaves (\texttt{SIGNER\_SECRETS})}
+
+Os endpoints móveis (\texttt{/api/signer/*}, \texttt{/api/v1/did-pairings/*} e \texttt{/api/dids/search/*}) dependem do módulo \texttt{src/lib/signer-auth.ts} para emitir e validar tokens HMAC-SHA256 de 256 bits (64 caracteres hexadecimais) vinculados ao DID do dispositivo. O sistema implementa um mecanismo de \textbf{rotação sem \textit{downtime}} (\textit{Grace Period Rotation}):
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Precedência estrita:} caso \texttt{SIGNER\_SECRETS} e \texttt{SIGNER\_SECRET} estejam simultaneamente definidos, \texttt{getActiveSecrets()} lê exclusivamente \texttt{SIGNER\_SECRETS}.
+  \item \textbf{Assinatura com a chave mais recente:} ao concluir o pareamento, \texttt{generateSignerToken} utiliza sempre a \textbf{primeira chave} da lista separada por vírgulas (\texttt{secrets[0]}) para gerar o novo token entregue à carteira.
+  \item \textbf{Validação retrospectiva segura:} durante chamadas M2M, \texttt{validateSignerToken()} calcula o HMAC esperado contra \textbf{todas} as chaves listadas em \texttt{SIGNER\_SECRETS} usando \texttt{crypto.timingSafeEqual} (mitigando ataques de temporização). Assim, aplicativos pareados com a chave anterior continuam operando até que sejam re-pareados durante a janela de transição.
+\end{itemize}
+
+\begin{lstlisting}[language=bash, caption={Exemplo de configuração com rotação de chaves M2M e segredos gerados via OpenSSL.}]
+# Gerar segredos aleatórios de 256 bits com: openssl rand -base64 32
+SIGNER_SECRETS="chave_v2_nova_super_segura,chave_v1_antiga_em_transicao"
+# SIGNER_SECRET="chave_unica_local"  # Ignorada se SIGNER_SECRETS estiver ativa
+CRON_SECRET="segredo_para_proteger_rotas_cron"
+\end{lstlisting}
+
+% ----------------------------------------------------------------------------
+\section{Sincronização do Banco de Dados (\texttt{prisma/schema.prisma})}
+% ----------------------------------------------------------------------------
+
+O VeriFile adota o \textbf{Prisma~7} com adaptador nativo de driver PostgreSQL (\texttt{@prisma/adapter-pg} em \texttt{src/lib/prisma.ts}) e arquivo declarativo \texttt{prisma.config.ts} (que carrega o \texttt{.env} via \texttt{dotenv/config} e aponta para \texttt{prisma/schema.prisma}). Como o repositório não mantém diretório \texttt{prisma/migrations} versionado, a criação inicial das tabelas e atualizações de estrutura são feitas diretamente com \texttt{db push}:
+
+\begin{lstlisting}[language=bash, caption={Sincronização do esquema PostgreSQL e geração do Prisma Client.}]
+npx prisma db push
+npx prisma generate
+\end{lstlisting}
+
+\noindent O esquema define cinco enumerações (\texttt{VCStatus}, \texttt{Schema\allowbreak Visibility}, \texttt{Storage\allowbreak Location}, \texttt{Did\allowbreak PairingStatus} e \texttt{Did\allowbreak SearchStatus}) e oito modelos relacionais principais: \texttt{User}, \texttt{Credential\allowbreak Schema}, \texttt{Verifiable\allowbreak Credential}, \texttt{DidPairing\allowbreak Challenge}, \texttt{DidSearch\allowbreak Challenge}, além das tabelas exigidas pelo Auth.js (\texttt{Account}, \texttt{Session} e \texttt{Verification\allowbreak Token}).
+
+% ----------------------------------------------------------------------------
+\section{Build, Scripts de Validação e Deploy em Produção}
+% ----------------------------------------------------------------------------
+
+O arquivo \texttt{package.json} centraliza os comandos de execução, compilação e auditoria de internacionalização (descritos na Tabela~12.2).
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Comando (\texttt{package.json})} & \textbf{Finalidade} \\
+\midrule
+\texttt{npm run dev} & Inicia o servidor de desenvolvimento Next.js em modo interativo (\texttt{next dev}). \\
+\texttt{npm run build} & Compila e otimiza o projeto para produção (\texttt{next build}). \\
+\texttt{npm run start} & Inicia o servidor HTTP de produção (\texttt{next start}) após a execução de \texttt{npm run build}. \\
+\texttt{npm run lint} & Executa análise estática de código com ESLint (\texttt{eslint}). \\
+\texttt{npm run i18n:validate} & Verifica consistência das chaves de tradução em \texttt{src/locales/messages/}. \\
+\texttt{npm run i18n:sync} & Sincroniza chaves de tradução ausentes nos dicionários (\texttt{-{}-fix}). \\
+\texttt{npm run i18n:check-routes} & Confere a cobertura de tradução das rotas listadas em \texttt{src/locales/routes-manifest.json}. \\
+\bottomrule
+\end{tabularx}
+\caption{Scripts disponíveis no arquivo \texttt{package.json}.}
+\end{table}
+
+\subsection{Cuidados para Implantação em Produção}
+
+Antes de publicar o serviço em produção (por exemplo, na plataforma Vercel ou em contêiner Node.js dedicado), observe quatro pontos operacionais críticos:
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Agendamento de Cron (\texttt{vercel.json}):} o arquivo \texttt{vercel.json} configura a chamada automática diária à rota \texttt{/api/cron/\allowbreak cleanup-pdfs} no horário \texttt{0 0 * * *} (meia-noite UTC), removendo binários de PDF após o teto global de 15 dias depois do download. Em provedores próprios, agende chamadas equivalentes para \texttt{/api/cron/\allowbreak cleanup-pdfs} e \texttt{/api/cron/\allowbreak cleanup-credentials} enviando \texttt{Authorization: \allowbreak Bearer \textless CRON\_SECRET\textgreater}.
+  \item \textbf{Limpeza da pasta \texttt{lib/}:} além do binário nativo \texttt{ssi\_pq\_core.node}, a pasta \texttt{lib/} contém scripts auxiliares de desenvolvimento, simulação móvel e \textit{benchmarks}. Em ambientes de produção, mantenha exclusivamente \texttt{lib/ssi\_pq\_core.node}.
+  \item \textbf{Consistência de URLs e OAuth:} atualize \texttt{NEXT\_PUBLIC\_APP\_URL} para o domínio público HTTPS definitivo e registre a respectiva URL de callback (\texttt{https://seu-dominio/\allowbreak api/auth/\allowbreak callback/google}) no Google Cloud Console.
+  \item \textbf{Banco e segredos exclusivos:} utilize banco PostgreSQL gerenciado com TLS habilitado e segredos criptográficos distintos dos usados em desenvolvimento para \texttt{AUTH\_SECRET}, \texttt{SIGNER\_SECRETS} e \texttt{CRON\_SECRET}.
+\end{enumerate}
+
+% ============================================================================
+% CAPÍTULO 13 — ARQUITETURA DE RETENÇÃO E LIMPEZA AUTOMÁTICA (CRONJOBS)
+% ============================================================================
+\chapter[Retenção e Limpeza (Cronjobs)]{Arquitetura de Retenção e Limpeza\\Automática em Camadas (Cronjobs)}
+
+\noindent Para alinhar o ciclo de vida das credenciais ao princípio de minimização de dados (\textit{Privacy by Design}) e evitar o acúmulo desnecessário de arquivos binários no PostgreSQL, o VeriFile implementa uma \textbf{arquitetura de retenção e expurgo em três camadas complementares}: expiração lógica em tempo real, limpeza pessoal ao abrir o \texttt{/dashboard} e rotinas agendadas (\textit{cronjobs}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  layer/.style={
+    draw=VeriEmeraldDark, fill=VeriBg, rounded corners=5pt,
+    text width=13.8cm, align=left, inner sep=9pt
+  },
+  badge/.style={
+    fill=VeriEmeraldLight, draw=VeriEmerald, rounded corners=3pt,
+    font=\scriptsize\bfseries, text=VeriEmeraldDark, inner sep=4pt
+  },
+  arrow/.style={->, >=latex, thick, draw=VeriEmeraldDark}
+]
+  \node[layer] (c1) at (0,0) {
+    \textbf{\color{VeriEmeraldDark}Camada 1 — Expiração Lógica em Tempo Real e Remoção de PII}\\
+    No 1º download do PDF cifrado, grava \texttt{pdfDownloadedAt} e apaga PII de \texttt{vcPayload}. Em acessos posteriores, compara \texttt{now > pdfDownloadedAt + pdfRetentionDays} e bloqueia o download (\texttt{410 Gone}).
+  };
+  \node[layer] (c2) at (0,-2.9) {
+    \textbf{\color{VeriEmeraldDark}Camada 2 — Limpeza Pessoal Sob Demanda (\texttt{/dashboard})}\\
+    Ao renderizar \texttt{src/app/dashboard/page.tsx}, lê \texttt{pdfRetentionDays} do emissor autenticado (1 a 15 dias) e define \texttt{pdfFile = null} para seus PDFs já baixados além do prazo.
+  };
+  \node[layer] (c3) at (0,-5.8) {
+    \textbf{\color{VeriEmeraldDark}Camada 3 — Cronjobs Agendados (\texttt{/api/cron/*} com \texttt{CRON\_SECRET})}\\
+    \texttt{/api/cron/cleanup-pdfs}: aplica teto global de 15 dias e zera \texttt{pdfFile} mantendo \texttt{pdfHash}.\\
+    \texttt{/api/cron/cleanup-credentials}: exclui fisicamente registros \texttt{OFFERED} e \texttt{REJECTED} vencidos.
+  };
+
+  \draw[arrow] (c1.south) -- (c2.north);
+  \draw[arrow] (c2.south) -- (c3.north);
+\end{tikzpicture}
+\caption{Visão em camadas da arquitetura de retenção, privacidade e expurgo do VeriFile.}
+\end{figure}
+
+% ----------------------------------------------------------------------------
+\section{Parâmetros Configuráveis pelo Emissor}
+% ----------------------------------------------------------------------------
+
+Conforme apresentado no Capítulo~2, cada usuário emissor personaliza suas janelas de retenção na aba de políticas de dados de \texttt{/settings}, persistidas pelo endpoint \texttt{PATCH /api/\allowbreak settings/\allowbreak retention} nos três campos do modelo \texttt{User} em \texttt{prisma/schema.prisma}:
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Campo (\texttt{User})} & \textbf{Padrão / Faixa} & \textbf{Aplicação na Plataforma} \\
+\midrule
+\texttt{pdfRetentionDays} & 7 dias (1--15) & Tempo de retenção do binário criptografado (\texttt{pdfFile}) após o primeiro download pelo titular (\texttt{pdfDownloadedAt}). \\
+\texttt{offerRetentionDays} & 15 dias (1--15) & Prazo de permanência de credenciais aguardando aceite no estado \texttt{OFFERED} antes do expurgo pelo cronjob. \\
+\texttt{rejectionRetentionDays} & 15 dias (1--15) & Tempo de manutenção do histórico de credenciais recusadas (\texttt{REJECTED}) antes da remoção definitiva. \\
+\bottomrule
+\end{tabularx}
+\caption{Preferências individuais de retenção armazenadas no modelo \texttt{User}.}
+\end{table}
+
+\noindent O manipulador \texttt{PATCH /api/settings/retention} exige sessão Web válida (\texttt{401} se ausente) e valida estritamente que cada parâmetro informado seja numérico entre \textbf{1 e 15 dias}, respondendo \texttt{400 Bad Request} fora dessa faixa ou quando nenhum campo é enviado.
+
+% ----------------------------------------------------------------------------
+\section{Camada 1 — Expiração Lógica em Tempo Real e Sanitização no Download}
+% ----------------------------------------------------------------------------
+
+A primeira linha de proteção atua diretamente nas rotas de entrega do PDF cifrado e na página de detalhes da credencial, sem depender de rotinas assíncronas:
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Sanitização imediata no primeiro download:} tanto no download Web (\texttt{GET /api/\allowbreak credentials/\allowbreak[id]/pdf}) quanto no download M2M pelo aplicativo móvel (\texttt{GET /api/\allowbreak signer/\allowbreak download-pdf/\allowbreak[id]}), quando \texttt{pdfDownloadedAt} ainda é nulo, o servidor grava a data/hora atual e sobrescreve o campo \texttt{vcPayload} para eliminar os atributos pessoais (PII) em claro — na rota Web, preserva apenas as chaves de \texttt{credentialSubject} preenchidas com \texttt{"Ocultado (PII removido)"}; na rota M2M, substitui \texttt{vcPayload} por \texttt{metadata}.
+  \item \textbf{Bloqueio lógico após o prazo (\texttt{410 Gone}):} em novas tentativas de download via Web (\texttt{GET /api/\allowbreak credentials/\allowbreak[id]/pdf}), caso \texttt{pdfDownloadedAt} já exista, o servidor soma \texttt{issuer.\allowbreak pdfRetentionDays} e compara com a data atual. Se vencido (\texttt{now > expirationDate}), o acesso é imediatamente recusado com \textbf{\texttt{410 Gone}} (\texttt{\{ error: "PDF expired" \}}), mesmo que o binário ainda aguarde remoção física pelas camadas seguintes.
+  \item \textbf{Reflexo imediato na interface (\texttt{/credentials/[id]}):} ao carregar a página \texttt{src/app/\allowbreak credentials/\allowbreak[id]/page.tsx}, o mesmo cálculo marca \texttt{isPdfExpired = true}, desabilitando o botão de download e informando que o documento expirou.
+\end{enumerate}
+
+% ----------------------------------------------------------------------------
+\section{Camada 2 — Limpeza Sob Demanda no \texttt{/dashboard}}
+% ----------------------------------------------------------------------------
+
+Para aplicar a preferência individual de cada emissor sem exigir um processo em segundo plano contínuo para intervalos curtos (como 1 a 6 dias), a página principal do painel (\texttt{src/app/\allowbreak dashboard/page.tsx}) executa uma rotina automática de higienização sempre que o usuário acessa \texttt{/dashboard}:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item Consulta \texttt{pdfRetentionDays} do usuário autenticado na sessão atual.
+  \item Calcula o limiar temporal \texttt{expirationThreshold = now - pdfRetentionDays}.
+  \item Executa \texttt{prisma.\allowbreak verifiableCredential.\allowbreak updateMany(...)} filtrando apenas registros emitidos por ele (\texttt{issuerId: session.\allowbreak user.id}) que ainda possuam binário armazenado (\texttt{pdfFile: \{ not: null \}}) e tenham sido baixados antes do limiar (\texttt{pdfDownloadedAt \textless{} expiration\allowbreak Threshold}), definindo \texttt{pdfFile: null}.
+\end{itemize}
+
+\noindent Essa remoção afeta exclusivamente o campo binário \texttt{pdfFile}; o registro da credencial, o resumo criptográfico \texttt{pdfHash} e o status (\texttt{ACTIVE} ou \texttt{REVOKED}) permanecem íntegros para consultas de auditoria e verificação pública em \texttt{/verify}.
+
+% ----------------------------------------------------------------------------
+\section{Camada 3 — Cronjobs Agendados (\texttt{/api/cron/*})}
+% ----------------------------------------------------------------------------
+
+Caso um emissor nunca retorne ao \texttt{/dashboard}, ou para eliminar registros de ofertas antigas que não possuem uso futuro, atuam os dois endpoints de limpeza em lote sob \texttt{/api/cron/*}. Ambos validam obrigatoriamente o cabeçalho \texttt{Authorization: \allowbreak Bearer \textless CRON\_SECRET\textgreater}, retornando \textbf{\texttt{401 Unauthorized}} se \texttt{CRON\_SECRET} não estiver configurado no ambiente ou não coincidir.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Endpoint Cron} & \textbf{Critério de Expiração} & \textbf{Ação Executada no Banco} \\
+\midrule
+\texttt{GET /api/cron/\allowbreak cleanup-pdfs} & \texttt{pdfDownloadedAt + 15 dias} (teto global absoluto) & Zera apenas o binário (\texttt{pdfFile: null}) via \texttt{updateMany}, preservando a credencial e seu \texttt{pdfHash} para o verificador público. \\
+\texttt{GET /api/cron/\allowbreak cleanup-\allowbreak credentials} & \texttt{(updatedAt || issuedAt)} + \texttt{offer\allowbreak RetentionDays} ou \texttt{rejection\allowbreak RetentionDays} & Varre registros em \texttt{OFFERED} e \texttt{REJECTED} e executa \textbf{exclusão física completa} da linha via \texttt{deleteMany}. \\
+\bottomrule
+\end{tabularx}
+\caption{Comparativo entre os endpoints cron de limpeza do VeriFile.}
+\end{table}
+
+\subsection{Agendamento (\texttt{vercel.json}) e Execução Local}
+
+O arquivo \texttt{vercel.json} configura a execução diária automática do endpoint \texttt{/api/cron/\allowbreak cleanup-\allowbreak pdfs} às \texttt{00:00 UTC} (\texttt{"schedule": "0 0 * * *"}). Em ambiente local de desenvolvimento, é possível disparar e inspecionar essa varredura manualmente executando o script utilitário \texttt{lib/\allowbreak trigger-cron.js} (\texttt{node lib/trigger-cron.js}), que lê \texttt{CRON\_SECRET} do \texttt{.env} e imprime a quantidade de binários removidos (\texttt{cleanedCount}) e o \texttt{timestamp} retornado.
+
+\begin{verinota}[Agendamento de \texttt{/api/cron/cleanup-credentials}]
+Atualmente, o arquivo \texttt{vercel.json} declara apenas o agendamento de \texttt{/api/cron/\allowbreak cleanup-pdfs}. Para automatizar também o expurgo periódico de credenciais \texttt{OFFERED} e \texttt{REJECTED} em produção, recomenda-se adicionar uma entrada correspondente no agendador (ou configurar um \textit{cron} externo autenticado com \texttt{Authorization: \allowbreak Bearer \textless CRON\_SECRET\textgreater}) apontando para \texttt{/api/cron/\allowbreak cleanup-credentials}.
+\end{verinota}
+
+% ============================================================================
+% CAPÍTULO 14 — INTERNACIONALIZAÇÃO (i18n) E SCRIPTS DE MANUTENÇÃO
+% ============================================================================
+\chapter[Internacionalização e Scripts]{Internacionalização (i18n) e\\Scripts de Manutenção}
+
+\noindent O VeriFile possui suporte nativo a múltiplos idiomas sem dependência de bibliotecas externas de tradução. Toda a infraestrutura reside no diretório \texttt{src/locales/}, combinada a scripts automatizados em \texttt{scripts/} para validar paridade de chaves, sincronizar traduções e auditar a cobertura das rotas da aplicação.
+
+% ----------------------------------------------------------------------------
+\section{Auto-descoberta de Idiomas via \texttt{registry.ts}}
+% ----------------------------------------------------------------------------
+
+Os dicionários ficam armazenados em \texttt{src/locales/messages/} como arquivos JSON independentes (\texttt{en.json}, \texttt{pt.json}, \texttt{es.json} e \texttt{fr.json}), tendo \texttt{en.json} como idioma canônico de referência (\texttt{DEFAULT\_LOCALE = "en"}). Cada arquivo inicia com um cabeçalho \texttt{\_meta} contendo \texttt{code}, \texttt{name} e \texttt{flag}.
+
+\subsection{Descoberta Dinâmica e Fallback Profundo}
+
+O módulo servidor \texttt{src/locales/\allowbreak registry.ts} expõe duas funções centrais consumidas pela aplicação:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{\texttt{getAvailableLanguages()}:} lê dinamicamente todos os arquivos \texttt{*.json} presentes em \texttt{src/locales/\allowbreak messages/}, extrai \texttt{code} (nome base do arquivo), \texttt{\_meta.name} e \texttt{\_meta.flag} (com fallback para o código em maiúsculas e ícone padrão) e ordena o catálogo mantendo \texttt{en} e \texttt{pt} nas duas primeiras posições, seguidos pelos demais idiomas em ordem alfabética.
+  \item \textbf{\texttt{getDictionary(locale)}:} carrega inicialmente \texttt{en.json} e, quando o idioma solicitado for diferente de \texttt{"en"}, aplica a função recursiva \texttt{mergeDeep(fallbackDict, targetDict)}. Dessa forma, qualquer chave eventualmente não traduzida no idioma de destino resolve automaticamente para o texto original em inglês sem quebrar a interface.
+\end{itemize}
+
+\begin{verinota}[Adição de novos idiomas sem alterar código]
+Graças à leitura dinâmica do diretório em \texttt{getAvailableLanguages()}, basta adicionar um novo arquivo \texttt{\textless codigo\textgreater.json} com a seção \texttt{\_meta} em \texttt{src/locales/\allowbreak messages/} e sincronizar suas chaves com \texttt{npm run i18n:sync} para que o idioma apareça automaticamente no seletor da interface, sem edição de código TypeScript ou React.
+\end{verinota}
+
+\subsection{Resolução no Servidor e Contexto no Cliente}
+
+No \textit{layout} raiz da aplicação, o componente servidor \texttt{AppLanguageProvider} (\texttt{src/components/\allowbreak AppLanguageProvider.tsx}) determina o idioma ativo seguindo a prioridade: padrão \texttt{"en"} $\rightarrow$ cookie \texttt{NEXT\_LOCALE} $\rightarrow$ campo \texttt{user.language} persistido no PostgreSQL (caso o usuário esteja autenticado). Em seguida, injeta o dicionário resolvido e o dicionário de fallback no \texttt{LanguageProvider} (\texttt{src/locales/\allowbreak LanguageContext.tsx}), que fornece aos componentes cliente:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Hook \texttt{useTranslation()}:} expõe \texttt{locale}, \texttt{availableLanguages} e o resolvedor \texttt{t(keyPath, vars)}, que navega chaves aninhadas (ex.: \texttt{"didPairing.\allowbreak instructions"}) com fallback para \texttt{initialFallbackDictionary} e suporte à interpolação de variáveis no formato \texttt{\{\{var\}\}} ou \texttt{\{var\}}.
+  \item \textbf{Função \texttt{changeLanguage(newLocale)}:} envia \texttt{PATCH /api/users/\allowbreak preferences}, atualiza o cookie \texttt{NEXT\_LOCALE} e o \texttt{localStorage} (\texttt{user\_language}) e recarrega a página para que o \texttt{AppLanguageProvider} recarregue o novo dicionário no servidor.
+\end{itemize}
+
+% ----------------------------------------------------------------------------
+\section{Scripts de Validação e Manutenção (\texttt{scripts/})}
+% ----------------------------------------------------------------------------
+
+Para evitar divergências entre os arquivos JSON conforme novas funcionalidades são adicionadas, o repositório fornece scripts TypeScript executados via \texttt{tsx} (registrados em \texttt{package.json}) e descritos na Tabela~14.1.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Comando (\texttt{package.json})} & \textbf{Script Alvo} & \textbf{Funcionamento e Critério de Saída} \\
+\midrule
+\texttt{npm run i18n:validate} & \texttt{scripts/\allowbreak validate-i18n.ts} & Extrai todas as chaves de \texttt{en.json} (ignorando \texttt{\_meta}) e compara contra os demais dicionários. Reporta JSON inválido, alerta sobre \texttt{\_meta} ausente ou chaves extras e falha (\textit{exit} \texttt{1}) se houver chaves faltantes. \\
+\texttt{npm run i18n:sync} & \texttt{scripts/\allowbreak validate-i18n.ts -{}-fix} & Executa a mesma análise em modo de correção (aceita \texttt{-{}-fix} ou \texttt{-{}-sync}), copiando os valores canônicos de \texttt{en.json} para todas as chaves faltantes e salvando os arquivos formatados. \\
+\texttt{npm run i18n:\allowbreak check-routes} & \texttt{scripts/\allowbreak check-route-\allowbreak coverage.ts} & Varre recursivamente \texttt{src/app/} buscando arquivos \texttt{page.\{tsx,jsx,ts,js\}} (ignorando \texttt{api/}) e compara as rotas encontradas com \texttt{src/locales/\allowbreak routes-manifest.json}, falhando se existir tela sem registro. \\
+\texttt{npx tsx scripts/\allowbreak reset\_mocks.ts} & \texttt{scripts/\allowbreak reset\_mocks.ts} & Utilitário de desenvolvimento que redefine \texttt{ipfsCid}, \texttt{publishedAt} e \texttt{pinataFileId} para \texttt{null} e restaura \texttt{storageLocation: "LOCAL"} nos registros de \texttt{credentialSchema}. \\
+\bottomrule
+\end{tabularx}
+\caption{Scripts de auditoria i18n e manutenção encontrados em \texttt{scripts/}.}
+\end{table}
+
+\subsection{Fluxo Recomendado ao Criar Novas Telas}
+
+Sempre que uma nova página for adicionada em \texttt{src/app/minha-rota/page.tsx}, o próprio cabeçalho de manutenção de \texttt{check-route-coverage.ts} recomenda o ciclo em quatro passos:
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item Adicionar todas as novas chaves de texto no dicionário canônico \texttt{src/locales/\allowbreak messages/\allowbreak en.json}.
+  \item Executar \texttt{npm run i18n:sync} para propagar automaticamente as novas chaves para \texttt{pt.json}, \texttt{es.json} e \texttt{fr.json}, traduzindo em seguida seus valores.
+  \item Registrar a rota, o arquivo, a descrição e o \textit{namespace} correspondente no array \texttt{coveredRoutes} de \texttt{src/locales/\allowbreak routes-manifest.json}.
+  \item Executar \texttt{npm run i18n:validate} e \texttt{npm run i18n:check-routes} para confirmar paridade integral de chaves e 100\% de cobertura das rotas.
+\end{enumerate}
+
+% ============================================================================
+% CAPÍTULO 15 — SCRIPTS UTILITÁRIOS (LIB/), BENCHMARKS E SSI_PQ_CORE.NODE
+% ============================================================================
+\chapter[Scripts CLI e \texttt{ssi\_pq\_core.node}]{Scripts Utilitários de Simulação Mobile,\\Benchmarks e \texttt{ssi\_pq\_core.node}}
+
+\noindent A pasta \texttt{lib/} concentra o módulo nativo criptográfico pós-quântico (\texttt{lib/ssi\_pq\_core.node}) acompanhado de um conjunto completo de utilitários CLI em Node.js e TypeScript. Esses scripts permitem validar todo o ciclo ponta a ponta do aplicativo móvel sem necessidade de dispositivo físico, executar testes de desempenho e acionar rotinas administrativas em ambiente local.
+
+\begin{veriatencao}[Recomendação de segurança em produção (\texttt{lib/README.md})]
+Diversos scripts auxiliares em \texttt{lib/} realizam acesso direto ao banco PostgreSQL via Prisma ou manipulam carteiras locais de teste (\texttt{*.db} e \texttt{*.keys.txt}). Em ambiente de produção, \textbf{todos os arquivos \texttt{.js}, \texttt{.ts}, bancos de teste e relatórios de benchmark devem ser removidos}: a pasta \texttt{lib/} em produção deve conter \textbf{estritamente o binário nativo \texttt{ssi\_pq\_core.node}}.
+\end{veriatencao}
+
+% ----------------------------------------------------------------------------
+\section{Simuladores do Aplicativo Móvel e Utilitários CLI}
+% ----------------------------------------------------------------------------
+
+Os simuladores carregam as variáveis do arquivo \texttt{.env} da raiz (como \texttt{NEXT\_PUBLIC\_APP\_URL}, \texttt{SIGNER\_SECRETS} ou \texttt{SIGNER\_SECRET} e \texttt{CRON\_SECRET}) e operam sobre carteiras SQLite cifradas por \textbf{SQLCipher}, localizadas via \texttt{-{}-wallet \textless caminho\textgreater} (ou variável \texttt{WALLET\_PATH}, com fallback automático para \texttt{issuer\_wallet.db}, \texttt{holder\_wallet.db} ou \texttt{mobile\_wallet.db}) e senha informada em \texttt{-{}-keys \textless caminho\textgreater} (ou \texttt{KEYS\_PATH}, \texttt{\textless carteira\textgreater.keys.txt} e \texttt{lib/keys.txt}). A Tabela~15.1 resume os principais utilitários.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Script (\texttt{lib/})} & \textbf{Função e Parâmetros Principais} \\
+\midrule
+\texttt{complete-pairing.js} & Simula o pareamento DID no aplicativo móvel: recebe o JSON copiado do QR Code (ou argumentos posicionais \texttt{pairingId}, \texttt{nonce}, \texttt{endpoint}), cria/abre a carteira SQLCipher, gera o DID (\texttt{ML-DSA-65} / \texttt{ML-KEM-768}), assina o desafio e envia o \texttt{POST} de conclusão. \\
+\texttt{holder-accept-offer.js} & Consulta ofertas em \texttt{/api/signer/requests/offered} (com HMAC + PoP ML-DSA-65) e realiza o aceite ou rejeição (\texttt{-{}-reject}), individualmente ou em lote (\texttt{-{}-batch} via \texttt{/offered/batch-accept}). \\
+\texttt{sign-batch-\allowbreak credentials.js} & Busca solicitações pendentes individuais e em lote (\texttt{GET /api/signer/\allowbreak requests/\allowbreak pending}), assina os atributos em ML-DSA-65, renderiza e embute o manifesto no PDF. Com \texttt{-{}-upload} (\texttt{-u}), sincroniza imediatamente. \\
+\texttt{upload-batch-\allowbreak credentials.js} & Lê a fila offline (\texttt{lib/offline\_signed\_batches.json}), busca a chave pública ML-KEM-768 do titular em \texttt{/api/signer/recipient-key/[did]}, cifra o PDF com \textbf{ML-KEM-768 + AES-256-GCM} e envia via \texttt{POST /api/signer/callback}. \\
+\texttt{simulate-mobile-\allowbreak download.js} & Lista PDFs ativos em \texttt{/api/signer/credentials/available}, baixa o envelope cifrado em \texttt{/api/signer/download-pdf/[id]}, decapsula a chave com ML-KEM-768 e decifra o PDF original (\texttt{\%PDF-}) localmente. \\
+\texttt{get-pdf-hash.js} & Calcula o resumo \textbf{SHA-256} em hexadecimal de um PDF decifrado (\texttt{node lib/get-pdf-hash.js \textless arquivo.pdf\textgreater}) para conferência no modo \textit{Proof of Existence} em \texttt{/verify}. \\
+\texttt{trigger-cron.js} & Dispara manualmente \texttt{GET /api/cron/cleanup-pdfs} utilizando \texttt{CRON\_SECRET} do \texttt{.env}, exibindo \texttt{cleanedCount} e \texttt{timestamp} sem aguardar o agendamento do \texttt{vercel.json}. \\
+\bottomrule
+\end{tabularx}
+\caption{Principais scripts simuladores e utilitários CLI da pasta \texttt{lib/}.}
+\end{table}
+
+\begin{lstlisting}[language=bash, caption={Fluxo completo de simulação móvel via terminal (do pareamento ao hash de verificação).}]
+# 1. Parear carteira do emissor ou titular a partir do JSON do QR Code Web
+node lib/complete-pairing.js '{"pairingId":"...","nonce":"..."}' --wallet lib/issuer_wallet.db
+
+# 2. Titular aceita oferta recebida (adicione --batch para lote ou --reject para recusar)
+node lib/holder-accept-offer.js --wallet lib/holder_wallet.db
+
+# 3. Emissor assina pendências (individuais ou em lote) e envia PDFs cifrados (--upload)
+node lib/sign-batch-credentials.js --upload --wallet lib/issuer_wallet.db
+
+# 4. Titular baixa e decifra localmente o PDF recebido
+node lib/simulate-mobile-download.js --wallet lib/holder_wallet.db
+
+# 5. Calcular SHA-256 do PDF decifrado para validação por hash em /verify
+node lib/get-pdf-hash.js lib/decrypted_credential.pdf
+\end{lstlisting}
+
+% ----------------------------------------------------------------------------
+\section{Suíte de Benchmarks Pós-Quânticos}
+% ----------------------------------------------------------------------------
+
+Para mensurar latência, escalabilidade e impacto de tamanho nos três conjuntos de parâmetros pós-quânticos (\textit{Level~1}: \texttt{ML-DSA-44} / \texttt{ML-KEM-512}; \textit{Level~3}: \texttt{ML-DSA-65} / \texttt{ML-KEM-768}; \textit{Level~5}: \texttt{ML-DSA-87} / \texttt{ML-KEM-1024}), a pasta \texttt{lib/} disponibiliza três scripts de medição que gravam artefatos em \texttt{lib/metrics\_output/}:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{\texttt{lib/metrics-benchmark.js}:} benchmark paralelo com \texttt{worker\_threads} configurável via variáveis de ambiente \texttt{ITERATIONS}, \texttt{THREADS} e \texttt{WARMUP\_ITERATIONS}, avaliando criação de carteira/DID, assinatura, renderização em PDF e encapsulamento.
+  \item \textbf{\texttt{lib/verify-benchmark.js}:} teste de estresse paralelo (\texttt{worker\_threads}) dedicado à taxa de verificação criptográfica completa de credenciais em PDF.
+  \item \textbf{\texttt{lib/size-benchmark.js}:} avalia o crescimento em bytes do arquivo final gerado para \textit{payloads} entre \texttt{1 KB} e \texttt{1024 KB} (\texttt{1 MB}) nos três níveis de segurança.
+\end{itemize}
+
+% ----------------------------------------------------------------------------
+\section{Referência de \texttt{ssi\_pq\_core.node} (\texttt{MANUAL\_CORE.md})}
+% ----------------------------------------------------------------------------
+
+O arquivo \texttt{lib/ssi\_pq\_core.node} é um módulo nativo compilado a partir do núcleo Rust via \textit{N-API}, documentado integralmente em \texttt{lib/MANUAL\_CORE.md}. As structs retornadas diretamente pelo \textit{binding} utilizam \texttt{camelCase} (ex.: \texttt{publicKey}, \texttt{didDocument}), enquanto objetos serializados do núcleo preservam \texttt{snake\_case} (ex.: \texttt{pdf\_base\_hash\_valid}, \texttt{did\_key\_match}). As funções públicas distribuem-se em cinco grupos funcionais (Tabela~15.2).
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Domínio Funcional} & \textbf{Funções Exportadas pelo Módulo Nativo} \\
+\midrule
+Canonicalização, Hash e Utilitários & \texttt{canonicalJson}, \texttt{canonicalJsonFile}, \texttt{canonicalJsonHash\allowbreak Base64url}, \texttt{schemaHashBase64}, \texttt{issuerIdentifierBase64}, \texttt{sha3\_256Base64url}, \texttt{sha3\_256Hex}, \texttt{base64urlEncode}, \texttt{base64urlDecode}, \texttt{secureRandomKey}, \texttt{supportedProfiles}. \\
+Primitivas Pós-Quânticas e Simétricas & \texttt{mldsaGenerateKeypair}, \texttt{mldsaSign}, \texttt{mldsaVerify}, \texttt{mlkemGenerateKeypair}, \texttt{mlkemEncapsulate}, \texttt{mlkemDecapsulate}, \texttt{aes256GcmEncrypt}, \texttt{aes256GcmDecrypt}. \\
+DIDs, Schemas e Credenciais & \texttt{createDid}, \texttt{didVerify}, \texttt{didFingerprintMatchesKeys}, \texttt{createSchemaFromAttributes}, \texttt{issueCredentialFromSchema}, \texttt{verifySignedCredential}. \\
+Operações sobre PDF e Manifestos & \texttt{signedCredentialToPdf}, \texttt{embedSignedCredentialInPdf}, \texttt{extractCredentialManifestFromPdf}, \texttt{verifySignedCredentialPdf}, \texttt{extractGenericSignature\allowbreak ManifestFromPdf}, \texttt{verifySignedGenericPdf}. \\
+Carteira SQLCipher (sem expor chaves) & \texttt{walletCreate}, \texttt{walletOpen}, \texttt{walletChangePassword}, \texttt{walletCreateDid}, \texttt{walletListDids}, \texttt{walletGetDidDocument}, \texttt{walletIssueCredentialFromSchema}, \texttt{walletEmbedSignedCredentialInPdf}, \texttt{walletSignGenericPdf}, \texttt{walletMlkemDecapsulate}. \\
+\bottomrule
+\end{tabularx}
+\caption{Catálogo completo das funções nativas documentadas em \texttt{lib/MANUAL\_CORE.md}.}
+\end{table}
+
+\begin{veridica}[Isolamento de chaves na API de carteira (\texttt{wallet*})]
+As funções prefixadas com \texttt{wallet} cifram o banco SQLite com SQLCipher e derivam uma chave de linha por meio de \textbf{Argon2id} a partir da senha da carteira. Operações como \texttt{walletIssueCredentialFromSchema}, \texttt{walletEmbedSignedCredentialInPdf} e \texttt{walletMlkemDecapsulate} abrem e decifram a chave privada apenas internamente na memória nativa do núcleo Rust, sem nunca exportá-la para a camada JavaScript.
+\end{veridica}
 
 \end{document}

@@ -2,46 +2,107 @@
 \contentsline {chapter}{Introdução}{1}{section*.2}%
 \contentsline {section}{Papéis na Plataforma}{1}{section*.3}%
 \contentsline {section}{Como este Manual está Organizado}{2}{section*.5}%
-\contentsline {chapter}{\numberline {1}Acesso e Login}{6}{chapter.1}%
-\contentsline {section}{\numberline {1.1}Tela Inicial de Login}{6}{section.1.1}%
-\contentsline {section}{\numberline {1.2}Fluxo Após a Autenticação}{7}{section.1.2}%
-\contentsline {section}{\numberline {1.3}Conclusão de Cadastro (CPF Obrigatório)}{7}{section.1.3}%
-\contentsline {chapter}{\numberline {2}Menu de Configurações}{9}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Visão Geral da Tela e Barra Superior}{9}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Aba Perfil e identidade}{10}{section.2.2}%
-\contentsline {subsection}{\numberline {2.2.1}Informações do perfil}{10}{subsection.2.2.1}%
-\contentsline {subsection}{\numberline {2.2.2}Identidade descentralizada (DID)}{11}{subsection.2.2.2}%
-\contentsline {subsubsection}{Quando a conta ainda não está pareada}{11}{subsubsection*.9}%
-\contentsline {subsubsection}{Quando a conta já está pareada}{11}{subsubsection*.10}%
-\contentsline {section}{\numberline {2.3}Aba Idioma e preferências}{12}{section.2.3}%
-\contentsline {section}{\numberline {2.4}Aba Plataforma}{14}{section.2.4}%
-\contentsline {subsection}{\numberline {2.4.1}Parâmetros configuráveis}{15}{subsection.2.4.1}%
-\contentsline {subsection}{\numberline {2.4.2}Aplicação e salvamento}{15}{subsection.2.4.2}%
-\contentsline {section}{\numberline {2.5}Aba Documento DID}{15}{section.2.5}%
-\contentsline {subsection}{\numberline {2.5.1}Estrutura do Documento DID}{16}{subsection.2.5.1}%
-\contentsline {subsection}{\numberline {2.5.2}Ações disponíveis: Copiar JSON e Publicar no IPFS}{16}{subsection.2.5.2}%
-\contentsline {section}{\numberline {2.6}Resumo Rápido das Abas de Configurações}{17}{section.2.6}%
-\contentsline {chapter}{\numberline {3}Esquemas de Credenciais (Schemas)}{18}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Listagem e Busca de Esquemas}{18}{section.3.1}%
-\contentsline {subsection}{\numberline {3.1.1}Barra superior, filtros e pesquisa}{18}{subsection.3.1.1}%
-\contentsline {subsection}{\numberline {3.1.2}Cartões e paginação}{19}{subsection.3.1.2}%
-\contentsline {section}{\numberline {3.2}Criação de um Novo Esquema}{19}{section.3.2}%
-\contentsline {section}{\numberline {3.3}Detalhes do Esquema, Visibilidade e IPFS}{21}{section.3.3}%
-\contentsline {subsection}{\numberline {3.3.1}Metadados e ações do criador}{21}{subsection.3.3.1}%
-\contentsline {subsection}{\numberline {3.3.2}Metadados do IPFS e inspeção dos campos}{22}{subsection.3.3.2}%
-\contentsline {chapter}{\numberline {4}Credenciais Verificáveis}{23}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Visão Geral do Painel e Ciclo de Vida}{23}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Emissão e Oferta Inicial (Status Oferecida)}{24}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Recebimento e Aceite pelo Titular}{25}{section.4.3}%
-\contentsline {section}{\numberline {4.4}Aguardando Assinatura do Emissor (Status Pendente)}{26}{section.4.4}%
-\contentsline {section}{\numberline {4.5}Credencial Ativa, Download Criptografado e Revogação}{28}{section.4.5}%
-\contentsline {subsection}{\numberline {4.5.1}Visão do Emissor e Revogação}{28}{subsection.4.5.1}%
-\contentsline {subsection}{\numberline {4.5.2}Visão do Titular e Download Criptografado}{29}{subsection.4.5.2}%
-\contentsline {chapter}{\numberline {5}Formato da Credencial PDF e JSON Interno}{31}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Estrutura Física do Arquivo PDF}{31}{section.5.1}%
-\contentsline {subsection}{\numberline {5.1.1}Revisão 1: PDF-Base Visual}{32}{subsection.5.1.1}%
-\contentsline {subsection}{\numberline {5.1.2}Revisão 2: Atualização Incremental e Manifesto JSON}{34}{subsection.5.1.2}%
-\contentsline {section}{\numberline {5.2}Extraindo o JSON com a Biblioteca Criptográfica}{35}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Estrutura do Manifesto JSON Extraído}{36}{section.5.3}%
-\contentsline {subsection}{\numberline {5.3.1}Detalhamento do Vínculo (\texttt {document\_binding})}{38}{subsection.5.3.1}%
-\contentsline {subsection}{\numberline {5.3.2}Detalhamento da Credencial Interna (\texttt {signed\_credential})}{38}{subsection.5.3.2}%
+\contentsline {chapter}{\numberline {1}Acesso e Login}{7}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Tela Inicial de Login}{7}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Fluxo Após a Autenticação}{8}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Conclusão de Cadastro (CPF Obrigatório)}{8}{section.1.3}%
+\contentsline {chapter}{\numberline {2}Menu de Configurações}{10}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Visão Geral da Tela e Barra Superior}{10}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Aba Perfil e identidade}{11}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Informações do perfil}{11}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Identidade descentralizada (DID)}{12}{subsection.2.2.2}%
+\contentsline {subsubsection}{Quando a conta ainda não está pareada}{12}{subsubsection*.9}%
+\contentsline {subsubsection}{Quando a conta já está pareada}{12}{subsubsection*.10}%
+\contentsline {section}{\numberline {2.3}Aba Idioma e preferências}{13}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Aba Plataforma}{15}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Parâmetros configuráveis}{16}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Aplicação e salvamento}{16}{subsection.2.4.2}%
+\contentsline {section}{\numberline {2.5}Aba Documento DID}{16}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Estrutura do Documento DID}{17}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Ações disponíveis: Copiar JSON e Publicar no IPFS}{17}{subsection.2.5.2}%
+\contentsline {section}{\numberline {2.6}Resumo Rápido das Abas de Configurações}{18}{section.2.6}%
+\contentsline {chapter}{\numberline {3}Esquemas de Credenciais (Schemas)}{19}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Listagem e Busca de Esquemas}{19}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Barra superior, filtros e pesquisa}{19}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Cartões e paginação}{20}{subsection.3.1.2}%
+\contentsline {section}{\numberline {3.2}Criação de um Novo Esquema}{20}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Detalhes do Esquema, Visibilidade e IPFS}{22}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Metadados e ações do criador}{22}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Metadados do IPFS e inspeção dos campos}{23}{subsection.3.3.2}%
+\contentsline {chapter}{\numberline {4}Credenciais Verificáveis}{24}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Visão Geral do Painel e Ciclo de Vida}{24}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Emissão e Oferta Inicial (Status Oferecida)}{25}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Recebimento e Aceite pelo Titular}{26}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Aguardando Assinatura do Emissor (Status Pendente)}{27}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Credencial Ativa, Download Criptografado e Revogação}{29}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Visão do Emissor e Revogação}{29}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}Visão do Titular e Download Criptografado}{30}{subsection.4.5.2}%
+\contentsline {chapter}{\numberline {5}Formato da Credencial PDF e JSON Interno}{32}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Estrutura Física do Arquivo PDF}{32}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}Revisão 1: PDF-Base Visual}{33}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.2}Revisão 2: Atualização Incremental e Manifesto JSON}{35}{subsection.5.1.2}%
+\contentsline {section}{\numberline {5.2}Extraindo o JSON com a Biblioteca Criptográfica}{36}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Estrutura do Manifesto JSON Extraído}{37}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Detalhamento do Vínculo (\texttt {document\_binding})}{39}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Detalhamento da Credencial Interna (\texttt {signed\_credential})}{39}{subsection.5.3.2}%
+\contentsline {chapter}{\numberline {6}Verificador Público de Credenciais}{41}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Acesso Público e Proteção Anti-Robô}{41}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Verificação por Upload de PDF}{41}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Verificação por Hash SHA-256 (Proof of Existence)}{43}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Resultados da Verificação e Tratamento de Erros}{43}{section.6.4}%
+\contentsline {subsection}{\numberline {6.4.1}Informações exibidas na validação bem-sucedida}{44}{subsection.6.4.1}%
+\contentsline {subsection}{\numberline {6.4.2}Mensagens de credencial inválida ou erro}{45}{subsection.6.4.2}%
+\contentsline {chapter}{\numberline {7}Emissão e Acompanhamento em Lote}{46}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Configuração da Emissão e Modelo CSV}{46}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Upload, Validação de Destinatários e Pré-visualização}{47}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Cartão de Lote no Painel e Acompanhamento Consolidado}{48}{section.7.3}%
+\contentsline {chapter}{\numberline {8}Emissão Padrão, Busca por CPF e E-mails Transacionais}{51}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Pesquisa Rápida por CPF no Painel}{51}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Formulário de Emissão Padrão}{52}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Conferência da Oferta e Payload W3C Gerado}{53}{section.8.3}%
+\contentsline {section}{\numberline {8.4}Serviço de E-mails Transacionais (Resend)}{54}{section.8.4}%
+\contentsline {chapter}{\numberline {9}Envelope Criptográfico do PDF Cifrado e Decifragem}{56}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Fluxo de Cifragem Ponta a Ponta no Envio}{56}{section.9.1}%
+\contentsline {section}{\numberline {9.2}Estrutura Binária do Envelope Armazenado}{57}{section.9.2}%
+\contentsline {section}{\numberline {9.3}Download e Remoção de PII no Servidor}{58}{section.9.3}%
+\contentsline {section}{\numberline {9.4}Decifragem Local pela Carteira do Titular}{58}{section.9.4}%
+\contentsline {chapter}{\numberline {10}API M2M (/api/signer/*) e Zero-Trust}{60}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Camada Dupla de Autenticação Zero-Trust}{60}{section.10.1}%
+\contentsline {section}{\numberline {10.2}Endpoints do Emissor (\textit {Issuer})}{61}{section.10.2}%
+\contentsline {subsection}{\numberline {10.2.1}\texttt {GET /api/signer/requests/pending}}{62}{subsection.10.2.1}%
+\contentsline {subsection}{\numberline {10.2.2}\texttt {GET /api/signer/recipient-key/[did]}}{62}{subsection.10.2.2}%
+\contentsline {subsection}{\numberline {10.2.3}\texttt {POST /api/signer/callback}}{62}{subsection.10.2.3}%
+\contentsline {section}{\numberline {10.3}Endpoints do Titular (\textit {Holder})}{63}{section.10.3}%
+\contentsline {chapter}{\numberline {11}Pareamento DID e APIs REST}{65}{chapter.11}%
+\contentsline {section}{\numberline {11.1}Protocolo de Pareamento DID (\texttt {/api/v1/did-pairings/*})}{65}{section.11.1}%
+\contentsline {subsection}{\numberline {11.1.1}Etapa 1 — Criação do Desafio (\texttt {POST /api/v1/did-pairings})}{65}{subsection.11.1.1}%
+\contentsline {subsection}{\numberline {11.1.2}Etapa 2 — Conclusão e Prova de Posse (\texttt {.../complete})}{66}{subsection.11.1.2}%
+\contentsline {section}{\numberline {11.2}Consulta M2M de DIDs com Desafio-Resposta}{67}{section.11.2}%
+\contentsline {subsection}{\numberline {11.2.1}Passo 1 — Solicitação do Desafio de Busca}{67}{subsection.11.2.1}%
+\contentsline {subsection}{\numberline {11.2.2}Passo 2 — Execução da Consulta Autenticada (\texttt {GET /api/dids/search})}{67}{subsection.11.2.2}%
+\contentsline {section}{\numberline {11.3}Endpoints REST de DIDs e Schemas}{68}{section.11.3}%
+\contentsline {chapter}{\numberline {12}Instalação, Ambiente e Deploy}{71}{chapter.12}%
+\contentsline {section}{\numberline {12.1}Pré-requisitos e Infraestrutura (\texttt {docker-compose.yml})}{71}{section.12.1}%
+\contentsline {subsection}{\numberline {12.1.1}Clonagem, Dependências e Banco PostgreSQL 16}{71}{subsection.12.1.1}%
+\contentsline {section}{\numberline {12.2}Configuração das Variáveis de Ambiente (\texttt {.env})}{72}{section.12.2}%
+\contentsline {subsection}{\numberline {12.2.1}Credenciais Google OAuth e Sessões em Banco (\texttt {Auth.js v5})}{74}{subsection.12.2.1}%
+\contentsline {subsection}{\numberline {12.2.2}Segurança M2M e Rotação de Chaves (\texttt {SIGNER\_SECRETS})}{74}{subsection.12.2.2}%
+\contentsline {section}{\numberline {12.3}Sincronização do Banco de Dados (\texttt {prisma/schema.prisma})}{75}{section.12.3}%
+\contentsline {section}{\numberline {12.4}Build, Scripts de Validação e Deploy em Produção}{75}{section.12.4}%
+\contentsline {subsection}{\numberline {12.4.1}Cuidados para Implantação em Produção}{75}{subsection.12.4.1}%
+\contentsline {chapter}{\numberline {13}Retenção e Limpeza (Cronjobs)}{77}{chapter.13}%
+\contentsline {section}{\numberline {13.1}Parâmetros Configuráveis pelo Emissor}{77}{section.13.1}%
+\contentsline {section}{\numberline {13.2}Camada 1 — Expiração Lógica em Tempo Real e Sanitização no Download}{78}{section.13.2}%
+\contentsline {section}{\numberline {13.3}Camada 2 — Limpeza Sob Demanda no \texttt {/dashboard}}{79}{section.13.3}%
+\contentsline {section}{\numberline {13.4}Camada 3 — Cronjobs Agendados (\texttt {/api/cron/*})}{79}{section.13.4}%
+\contentsline {subsection}{\numberline {13.4.1}Agendamento (\texttt {vercel.json}) e Execução Local}{79}{subsection.13.4.1}%
+\contentsline {chapter}{\numberline {14}Internacionalização e Scripts}{81}{chapter.14}%
+\contentsline {section}{\numberline {14.1}Auto-descoberta de Idiomas via \texttt {registry.ts}}{81}{section.14.1}%
+\contentsline {subsection}{\numberline {14.1.1}Descoberta Dinâmica e Fallback Profundo}{81}{subsection.14.1.1}%
+\contentsline {subsection}{\numberline {14.1.2}Resolução no Servidor e Contexto no Cliente}{82}{subsection.14.1.2}%
+\contentsline {section}{\numberline {14.2}Scripts de Validação e Manutenção (\texttt {scripts/})}{82}{section.14.2}%
+\contentsline {subsection}{\numberline {14.2.1}Fluxo Recomendado ao Criar Novas Telas}{83}{subsection.14.2.1}%
+\contentsline {chapter}{\numberline {15}Scripts CLI e \texttt {ssi\_pq\_core.node}}{85}{chapter.15}%
+\contentsline {section}{\numberline {15.1}Simuladores do Aplicativo Móvel e Utilitários CLI}{85}{section.15.1}%
+\contentsline {section}{\numberline {15.2}Suíte de Benchmarks Pós-Quânticos}{87}{section.15.2}%
+\contentsline {section}{\numberline {15.3}Referência de \texttt {ssi\_pq\_core.node} (\texttt {MANUAL\_CORE.md})}{87}{section.15.3}%
